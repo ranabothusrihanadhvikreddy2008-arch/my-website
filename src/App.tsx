@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Outlet, Navigate } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { FloatingActions } from './components/common/FloatingActions';
@@ -70,6 +71,7 @@ export const App: React.FC = () => {
       <DemoRibbon />
       <ToastContainer />
       <PeriodicLoginModal />
+      <Analytics />
 
       <Routes>
         {/* Public Website Routes */}
