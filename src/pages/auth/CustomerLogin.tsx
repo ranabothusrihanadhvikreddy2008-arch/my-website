@@ -18,6 +18,12 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { GoldButton } from '../../components/common/GoldButton';
+import { motion } from 'framer-motion';
+import {
+  JewelleryAuthBackdrop,
+  JewelleryCrestHalo,
+  JewelleryCardShimmer
+} from '../../components/common/JewelleryAuthAnimations';
 
 export const CustomerLogin: React.FC = () => {
   const navigate = useNavigate();
@@ -83,8 +89,15 @@ export const CustomerLogin: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] text-black flex items-center justify-center p-4 py-12">
-      <div className="w-full max-w-md bg-gradient-to-b from-[#FAF6EE] to-[#EFE6D5] border-2 border-[#B89F72] rounded-sm p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
+    <div className="min-h-screen bg-[#F5EFE6] text-black flex items-center justify-center p-4 py-12 relative overflow-hidden">
+      <JewelleryAuthBackdrop />
+      <motion.div
+        initial={{ opacity: 0, y: 18, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.45, ease: 'easeOut' }}
+        className="relative z-10 w-full max-w-md bg-gradient-to-b from-[#FAF6EE] to-[#EFE6D5] border-2 border-[#B89F72] rounded-sm p-6 sm:p-8 shadow-2xl space-y-6 overflow-hidden"
+      >
+        <JewelleryCardShimmer />
         {/* Subtle decorative gold corner notches */}
         <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-[#D4AF37]" />
         <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-[#D4AF37]" />
@@ -93,9 +106,9 @@ export const CustomerLogin: React.FC = () => {
 
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#E5D8C3] border border-[#E5B544]  mb-1 shadow-gold-glow">
+          <JewelleryCrestHalo>
             <Crown className="w-6 h-6" />
-          </div>
+          </JewelleryCrestHalo>
           <div>
             <span className="text-[10px] font-bold tracking-[0.25em]  uppercase block">
               USER PORTAL
@@ -314,7 +327,7 @@ export const CustomerLogin: React.FC = () => {
             </Link>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };

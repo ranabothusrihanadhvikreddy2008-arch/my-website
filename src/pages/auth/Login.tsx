@@ -22,6 +22,12 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { GoldButton } from '../../components/common/GoldButton';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  JewelleryAuthBackdrop,
+  JewelleryCrestHalo,
+  JewelleryCardShimmer
+} from '../../components/common/JewelleryAuthAnimations';
 
 export const Login: React.FC = () => {
   const navigate = useNavigate();
@@ -173,8 +179,15 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] text-black flex items-center justify-center p-4 py-12">
-      <div className="w-full max-w-md bg-gradient-to-b from-[#FAF6EE] to-[#EFE6D5] border-2 border-[#B89F72] rounded-sm p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
+    <div className="min-h-screen bg-[#F5EFE6] text-black flex items-center justify-center p-4 py-12 relative overflow-hidden">
+      <JewelleryAuthBackdrop />
+      <motion.div
+        initial={{ opacity: 0, y: 18, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.45, ease: 'easeOut' }}
+        className="relative z-10 w-full max-w-md bg-gradient-to-b from-[#FAF6EE] to-[#EFE6D5] border-2 border-[#B89F72] rounded-sm p-6 sm:p-8 shadow-2xl space-y-6 overflow-hidden"
+      >
+        <JewelleryCardShimmer />
         {/* Subtle decorative gold corner notches */}
         <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-[#D4AF37]" />
         <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-[#D4AF37]" />
@@ -183,6 +196,17 @@ export const Login: React.FC = () => {
 
         {/* Header */}
         <div className="text-center space-y-2">
+          <div className="flex justify-center">
+            <JewelleryCrestHalo>
+              {activeTab === 'admin' ? (
+                <Lock className="w-5 h-5" />
+              ) : activeTab === 'register' ? (
+                <UserPlus className="w-5 h-5" />
+              ) : (
+                <Crown className="w-5 h-5" />
+              )}
+            </JewelleryCrestHalo>
+          </div>
           <Link to="/home" className="inline-block group">
             <span className="text-[10px] font-bold tracking-[0.25em]  uppercase block  transition-colors">
               SRI GANESH JEWELLERY • ESTD 1978
@@ -319,8 +343,17 @@ export const Login: React.FC = () => {
         )}
 
         {/* TAB 1 & 2: LOGIN FORM WITH EMAIL VERIFIER & UNMASKED PASSWORD */}
-        {activeTab !== 'register' ? (
-          <form onSubmit={handleSubmit} className="space-y-4">
+        <AnimatePresence mode="wait">
+          {activeTab !== 'register' ? (
+            <motion.form
+              key={activeTab}
+              initial={{ opacity: 0, x: activeTab === 'admin' ? 12 : -12 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: activeTab === 'admin' ? -12 : 12 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
+              onSubmit={handleSubmit}
+              className="space-y-4"
+            >
             <div>
               <div className="flex items-center justify-between mb-1">
                 <label className="text-xs font-semibold uppercase tracking-wider ">
@@ -495,10 +528,18 @@ export const Login: React.FC = () => {
                 ? 'Authenticating...'
                 : `Enter ${activeTab === 'customer' ? 'User Portal' : 'Admin Portal'}`}
             </GoldButton>
-          </form>
-        ) : (
-          /* TAB 3: REGISTRATION FORM */
-          <form onSubmit={handleRegisterSubmit} className="space-y-3.5 animate-in fade-in duration-200">
+            </motion.form>
+          ) : (
+            /* TAB 3: REGISTRATION FORM */
+            <motion.form
+              key="register"
+              initial={{ opacity: 0, x: 14 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -14 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
+              onSubmit={handleRegisterSubmit}
+              className="space-y-3.5"
+            >
             <div className="p-2.5 bg-[#EFE6D5] border border-[#B89F72] rounded-xs text-[11px] ">
               Register your email with Sri Ganesh Jewellery to activate your digital gold passbook and start tracking Swarna Sanchay schemes.
             </div>
@@ -554,8 +595,9 @@ export const Login: React.FC = () => {
             >
               {regLoading ? 'Registering...' : 'Create & Verify Passbook'}
             </GoldButton>
-          </form>
-        )}
+          </motion.form>
+          )}
+        </AnimatePresence>
 
         {/* REGISTERED EMAILS DIRECTORY ACCORDION */}
         <div className="border border-[#D2C3AB] rounded-xs overflow-hidden bg-[#FAF6EE]">
@@ -621,7 +663,7 @@ export const Login: React.FC = () => {
             </Link>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };
