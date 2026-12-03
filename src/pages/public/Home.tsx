@@ -14,13 +14,15 @@ import {
   Gem,
   Scale,
   RefreshCw,
-  Send
+  Send,
+  Box
 } from 'lucide-react';
 import { useGold } from '../../context/GoldContext';
 import { GoldButton } from '../../components/common/GoldButton';
 import { SectionHeading } from '../../components/common/SectionHeading';
 import { ProductCard } from '../../components/common/ProductCard';
 import { GoldRateTicker } from '../../components/common/GoldRateTicker';
+import { Jewellery3DGallery } from '../../components/common/Jewellery3DGallery';
 import { initialCategories } from '../../data/categories';
 import { initialTestimonials } from '../../data/testimonials';
 import { initialShowrooms } from '../../data/showrooms';
@@ -105,12 +107,17 @@ export const Home: React.FC = () => {
               </p>
 
               {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <Link to="/catalog">
                   <GoldButton variant="primary" size="lg">
                     Explore Royal Catalog
                   </GoldButton>
                 </Link>
+                <a href="#3d-jewellery-gallery">
+                  <GoldButton variant="dark" size="lg" icon={<Box className="w-4 h-4" />}>
+                    3D Images Studio
+                  </GoldButton>
+                </a>
                 <Link to="/schemes">
                   <GoldButton variant="outline" size="lg">
                     Join Swarna Sanchay Scheme
@@ -194,6 +201,9 @@ export const Home: React.FC = () => {
 
       {/* 2. REAL-TIME MARKET TICKER */}
       <GoldRateTicker />
+
+      {/* 2B. INTERACTIVE 3D JEWELLERY GALLERY */}
+      <Jewellery3DGallery />
 
       {/* 3. ROYAL CATEGORIES (Screen 1 Match) */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -47,6 +47,7 @@ export const Navbar: React.FC = () => {
   const navLinks = [
     { name: 'Showroom Home', path: '/home' },
     { name: 'Masterpiece Collections', path: '/catalog' },
+    { name: '3D Images', path: '/home#3d-jewellery-gallery' },
     { name: 'Swarna Sanchay', path: '/schemes' },
     { name: 'Custom Design Studio', path: '/custom-bridal' },
     { name: 'Bridal Guild', path: '/catalog?category=bridal' },
