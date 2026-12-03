@@ -26,7 +26,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   JewelleryAuthBackdrop,
   JewelleryCrestHalo,
-  JewelleryCardShimmer
+  JewelleryCardShimmer,
+  JewelleryShowcaseStage
 } from '../../components/common/JewelleryAuthAnimations';
 
 export const Login: React.FC = () => {
@@ -179,14 +180,25 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] text-black flex items-center justify-center p-4 py-12 relative overflow-hidden">
+    <div className="min-h-screen bg-[#F5EFE6] text-black flex items-center justify-center p-4 py-10 relative overflow-hidden">
       <JewelleryAuthBackdrop />
-      <motion.div
-        initial={{ opacity: 0, y: 18, scale: 0.985 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
-        className="relative z-10 w-full max-w-md bg-gradient-to-b from-[#FAF6EE] to-[#EFE6D5] border-2 border-[#B89F72] rounded-sm p-6 sm:p-8 shadow-2xl space-y-6 overflow-hidden"
-      >
+      <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <JewelleryShowcaseStage
+          portalLabel={
+            activeTab === 'register'
+              ? 'NEW PASSBOOK ENROLMENT • ESTD. 1978'
+              : activeTab === 'admin'
+                ? 'BULLION CONTROLLER TERMINAL'
+                : 'SRI GANESH JEWELLERY • ESTD. 1978'
+          }
+        />
+
+        <motion.div
+          initial={{ opacity: 0, y: 18, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="relative w-full bg-gradient-to-b from-[#FAF6EE] to-[#EFE6D5] border-2 border-[#B89F72] rounded-sm p-6 sm:p-8 shadow-2xl space-y-6 overflow-hidden"
+        >
         <JewelleryCardShimmer />
         {/* Subtle decorative gold corner notches */}
         <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-[#D4AF37]" />
@@ -663,7 +675,8 @@ export const Login: React.FC = () => {
             </Link>
           </div>
         </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </div>
   );
 };
