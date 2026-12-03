@@ -22,7 +22,7 @@ import { GoldButton } from '../../components/common/GoldButton';
 export const CustomerLogin: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const redirect = searchParams.get('redirect') || '/portal';
+  const redirect = searchParams.get('redirect') || '/home';
   const { login, loginAsDemoCustomer, checkEmailExists } = useAuth();
 
   const [identifier, setIdentifier] = useState('');

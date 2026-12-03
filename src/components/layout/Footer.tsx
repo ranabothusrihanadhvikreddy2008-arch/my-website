@@ -118,10 +118,10 @@ export const Footer: React.FC = () => {
                 112, Jewellers Lane, Shivajinagar 560001
               </p>
               <a
-                href="tel:+919989171916"
+                href="tel:+919542979999"
                 className="text-[#D4AF37] hover:underline block text-xs font-semibold"
               >
-                +91 99891 71916
+                +91 95429 79999
               </a>
             </div>
 

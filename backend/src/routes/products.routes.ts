@@ -64,7 +64,7 @@ router.get(
       prisma.goldRate.findUnique({ where: { id: 'current' } })
     ]);
 
-    const activeRates = rates || { gold22k: 7350, gold24k: 8020 };
+    const activeRates = rates || { gold22k: 11614, gold24k: 12707 };
 
     res.json({
       success: true,
@@ -86,7 +86,7 @@ router.get(
       throw new AppError(404, 'Product not found.');
     }
 
-    const activeRates = rates || { gold22k: 7350, gold24k: 8020 };
+    const activeRates = rates || { gold22k: 11614, gold24k: 12707 };
     res.json({
       success: true,
       data: serializeProduct(product, activeRates)
@@ -111,7 +111,7 @@ router.post(
     const rates = await prisma.goldRate.findUnique({ where: { id: 'current' } });
     res.status(201).json({
       success: true,
-      data: serializeProduct(created, rates || { gold22k: 7350, gold24k: 8020 })
+      data: serializeProduct(created, rates || { gold22k: 11614, gold24k: 12707 })
     });
   })
 );
@@ -134,7 +134,7 @@ router.patch(
     const rates = await prisma.goldRate.findUnique({ where: { id: 'current' } });
     res.json({
       success: true,
-      data: serializeProduct(updated, rates || { gold22k: 7350, gold24k: 8020 })
+      data: serializeProduct(updated, rates || { gold22k: 11614, gold24k: 12707 })
     });
   })
 );

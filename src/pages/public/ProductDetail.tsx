@@ -11,7 +11,10 @@ import {
   Award,
   Gem,
   CheckCircle,
-  HelpCircle
+  HelpCircle,
+  ShoppingBag,
+  Plus,
+  Minus
 } from 'lucide-react';
 import { useGold } from '../../context/GoldContext';
 import { useAuth } from '../../context/AuthContext';
@@ -21,11 +24,12 @@ import { ProductCard } from '../../components/common/ProductCard';
 export const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { products, goldRates, calculateProductPrice, addEnquiry } = useGold();
+  const { products, goldRates, calculateProductPrice, addEnquiry, addToCart, cart, setIsCartOpen } = useGold();
 
   const product = products.find((p) => p.id === id) || products[0];
   const { user } = useAuth();
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
+  const [quantity, setQuantity] = useState(1);
   const [isCallbackModalOpen, setIsCallbackModalOpen] = useState(false);
   const [callbackName, setCallbackName] = useState('');
   const [callbackPhone, setCallbackPhone] = useState('');
@@ -41,7 +45,13 @@ export const ProductDetail: React.FC = () => {
   }, [user, isCallbackModalOpen]);
 
   const priceBreakup = calculateProductPrice(product);
-  const ratePerGram = product.purity === '24K' ? goldRates.gold24k : goldRates.gold22k;
+  const ratePerGram =
+    product.purity === '24K'
+      ? goldRates.gold24k
+      : product.purity === '18K'
+        ? Math.round(goldRates.gold24k * 0.75)
+        : goldRates.gold22k;
+  const cartEntry = cart.find((item) => item.productId === product.id);
 
   const relatedProducts = products
     .filter((p) => p.id !== product.id && p.category === product.category)
@@ -245,8 +255,56 @@ export const ProductDetail: React.FC = () => {
               </div>
             </div>
 
-            {/* CTAs (Required: Call to Enquire, Enquire on WhatsApp, Request Callback) */}
+            {/* CTAs (Add to Cart, WhatsApp, Call to Enquire, Request Callback) */}
             <div className="space-y-3 pt-4 border-t border-[#261E15]">
+              <div className="flex flex-col sm:flex-row items-stretch gap-3">
+                <div className="inline-flex items-center justify-between sm:justify-center border border-[#4A3B26] rounded-xs bg-[#14100C] px-2">
+                  <button
+                    type="button"
+                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                    aria-label="Decrease quantity"
+                    className="p-2 text-[#A89D8F] hover:text-[#FBF7F0] cursor-pointer"
+                  >
+                    <Minus className="w-3.5 h-3.5" />
+                  </button>
+                  <span className="px-3 text-xs font-mono font-bold text-[#FBF7F0] tabular-nums">
+                    {quantity}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setQuantity((q) => q + 1)}
+                    aria-label="Increase quantity"
+                    className="p-2 text-[#A89D8F] hover:text-[#FBF7F0] cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                <GoldButton
+                  type="button"
+                  variant="primary"
+                  size="md"
+                  className="flex-1"
+                  onClick={() => addToCart(product, quantity)}
+                  icon={<ShoppingBag className="w-4 h-4" />}
+                >
+                  {cartEntry
+                    ? `Add to Cart (${cartEntry.quantity} in Bag)`
+                    : 'Add to Jewellery Cart'}
+                </GoldButton>
+
+                {cartEntry && (
+                  <GoldButton
+                    type="button"
+                    variant="outline"
+                    size="md"
+                    onClick={() => setIsCartOpen(true)}
+                  >
+                    View Bag
+                  </GoldButton>
+                )}
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <a
                   href={`https://wa.me/919542979999?text=${whatsappMessage}`}

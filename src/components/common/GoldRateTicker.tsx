@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { Calculator, TrendingUp, Clock, RefreshCw } from 'lucide-react';
+import { Calculator, TrendingUp, Clock, RefreshCw, History } from 'lucide-react';
 import { useGold } from '../../context/GoldContext';
 import { CalculatorModal } from './CalculatorModal';
+import { GoldRateHistoryModal } from './GoldRateHistoryModal';
 
 export const GoldRateTicker: React.FC = () => {
   const { goldRates, syncLiveDailyRates } = useGold();
   const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
 
   const sovereignValue = goldRates.gold22k * 8;
@@ -47,6 +49,15 @@ export const GoldRateTicker: React.FC = () => {
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-emerald-400' : ''}`} />
                 <span>{isSyncing ? 'Syncing Live...' : 'Daily Live Sync'}</span>
+              </button>
+
+              <button
+                onClick={() => setIsHistoryOpen(true)}
+                title="View gold and silver rate history"
+                className="inline-flex items-center gap-1.5 bg-[#1C1611] hover:bg-[#281F17] text-[#FBF7F0] border border-[#3A2E1F] text-xs font-semibold px-2.5 py-1.5 rounded-xs uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                <History className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span>Rate History</span>
               </button>
 
               <button
@@ -135,6 +146,9 @@ export const GoldRateTicker: React.FC = () => {
 
       {/* Live Calculator Modal */}
       <CalculatorModal isOpen={isCalculatorOpen} onClose={() => setIsCalculatorOpen(false)} />
+
+      {/* Public Gold & Silver Rate History Modal */}
+      <GoldRateHistoryModal isOpen={isHistoryOpen} onClose={() => setIsHistoryOpen(false)} />
     </>
   );
 };

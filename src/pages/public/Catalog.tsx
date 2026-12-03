@@ -598,13 +598,13 @@ export const Catalog: React.FC = () => {
                 </GoldButton>
               </Link>
 
-              <a href="tel:+919989171916">
+              <a href="tel:+919542979999">
                 <GoldButton
                   variant="outline"
                   size="md"
                   icon={<Phone className="w-4 h-4" />}
                 >
-                  Call Karigar (+91 99891 71916)
+                  Call Karigar (+91 95429 79999)
                 </GoldButton>
               </a>
             </div>

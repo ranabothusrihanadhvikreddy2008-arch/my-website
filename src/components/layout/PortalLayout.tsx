@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useLocation, useNavigate, Outlet, Navigate } from 'react-router-dom';
 import {
   LayoutDashboard,
-  CreditCard,
+  Receipt,
   Gift,
   User as UserIcon,
   LogOut,
@@ -29,7 +29,7 @@ export const PortalLayout: React.FC = () => {
 
   const navItems = [
     { label: 'Passbook Overview', path: '/portal', icon: <LayoutDashboard className="w-4 h-4" /> },
-    { label: 'Payment Receipts', path: '/portal/payments', icon: <CreditCard className="w-4 h-4" /> },
+    { label: 'Payment History', path: '/portal/payments', icon: <Receipt className="w-4 h-4" /> },
     { label: 'Redeem Bonus', path: '/portal/redeem', icon: <Gift className="w-4 h-4" /> },
     { label: 'My KYC & Nominee', path: '/portal/profile', icon: <UserIcon className="w-4 h-4" /> }
   ];

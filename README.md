@@ -78,14 +78,14 @@ A handy **"Demo Controls"** banner is pinned at the top of the app for quick swi
 | `/showrooms` | **Showrooms** | Flagship details for Secunderabad (Pot Market) and Bengaluru (Commercial Street) with Google Maps embeds. |
 | `/login` | **Auth** | Sign in with demo credentials hint box, OTP simulation, and 1-click test buttons. |
 | `/portal` | **Customer Passbook** | Swarna Sanchay dashboard with circular progress ring, deposit passbook, Pay Now with Mock Razorpay modal, and join flow. |
-| `/portal/payments` | **Receipts History** | List of all paid instalments with printable tax receipts. |
+| `/portal/payments` | **Payment History & Passbook** | Comprehensive deposit ledger with live bullion accumulation KPIs (~grams pure gold), Ledger Table vs 12-Month Passbook Timeline view, search/filter controls, instant Mock Razorpay Pay Now integration, and printable consolidated passbook statement. |
 | `/portal/redeem` | **Redemption Desk** | Scheme maturity voucher claim with 100% making charge waiver and 12th month bonus. |
 | `/portal/profile` | **KYC & Nominee** | Aadhaar and PAN verification compliance. |
 | `/admin` | **Admin Dashboard** | Collections KPIs, Recharts charts, and bullion desk indicators. |
 | `/admin/products` | **Admin Products** | Full CRUD for catalog inventory with real-time sync. |
 | `/admin/gold-rates` | **Admin Gold Rates** | Board rate calibration (22K, 24K, Silver) with valuation sandbox. |
-| `/admin/members` | **Admin Members** | Subscriber registry, progress bars, dossier drawer, cash payments, and WhatsApp due reminders. |
-| `/admin/payments` | **Admin Payments** | Transaction register with instant CSV export and printable receipts. |
+| `/admin/members` | **Admin Members** | Subscriber registry, progress bars, interactive dossier drawer with dedicated **Member Payment History tab**, voucher printing, and WhatsApp due reminders. |
+| `/admin/payments` | **Admin Payments** | Transaction register with **Record Payment manual entry modal**, method/status/date filters, printable receipt vouchers, and instant CSV export. |
 | `/admin/enquiries` | **Admin Enquiries** | Concierge consultations with direct click-to-call and WhatsApp reply. |
 | `/admin/notifications` | **Admin Alerts** | Dispatch center with filterable alerts and real-time simulator. |
 | `/admin/settings` | **Admin Settings** | Flagship sanctum details, phone numbers, and timings. |

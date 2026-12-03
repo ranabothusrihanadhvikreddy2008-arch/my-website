@@ -15,14 +15,15 @@ import {
   ChevronDown,
   Sparkles,
   Layers,
-  ArrowRight
+  ArrowRight,
+  ShoppingBag
 } from 'lucide-react';
 import { useGold } from '../../context/GoldContext';
 import { useAuth } from '../../context/AuthContext';
 import { BookViewingModal } from '../common/BookViewingModal';
 
 export const Navbar: React.FC = () => {
-  const { goldRates } = useGold();
+  const { goldRates, cartCount, setIsCartOpen } = useGold();
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -173,6 +174,22 @@ export const Navbar: React.FC = () => {
             >
               <Search className="w-4 h-4" />
             </Link>
+
+            {/* Jewellery Cart Drawer Trigger */}
+            <button
+              type="button"
+              onClick={() => setIsCartOpen(true)}
+              aria-label="Open Jewellery Cart"
+              title="Open Jewellery Cart"
+              className="relative p-2 text-[#E5B544] hover:text-[#F3C658] bg-[#18130E] hover:bg-[#251D16] border border-[#5E4A28] rounded-xs transition-colors cursor-pointer"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              {cartCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#E5B544] text-[#0C0A09] text-[10px] font-bold flex items-center justify-center tabular-nums shadow-sm">
+                  {cartCount}
+                </span>
+              )}
+            </button>
 
             {/* Portal Actions: Customer Portal + Admin Terminal */}
             {user ? (

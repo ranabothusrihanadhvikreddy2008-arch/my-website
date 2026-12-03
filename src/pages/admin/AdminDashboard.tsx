@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   TrendingUp,
   Users,
-  CreditCard,
+  Banknote,
   Gem,
   Coins,
   ArrowUpRight,
@@ -87,7 +87,7 @@ export const AdminDashboard: React.FC = () => {
           <div className="flex items-center justify-between text-[#A89D8F]">
             <span className="text-xs font-semibold uppercase tracking-wider">Total Collections</span>
             <div className="w-8 h-8 rounded bg-[#1F1710] border border-[#4A3B24] flex items-center justify-center text-[#E5B544]">
-              <CreditCard className="w-4 h-4" />
+              <Banknote className="w-4 h-4" />
             </div>
           </div>
           <div className="text-2xl font-serif font-bold text-[#FBF7F0]">

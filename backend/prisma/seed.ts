@@ -80,29 +80,29 @@ async function main() {
     update: {},
     create: {
       id: 'current',
-      gold22k: 7350,
-      gold22kChange: 25,
-      gold24k: 8020,
-      gold24kChange: 35,
-      silver: 96.5,
-      silverChange: 1.2,
-      lastUpdated: 'Today at 09:30 AM IST (IBJA Official Live)'
+      gold22k: 11614,
+      gold22kChange: 0,
+      gold24k: 12707,
+      gold24kChange: 0,
+      silver: 170,
+      silverChange: 0,
+      lastUpdated: 'Today (IBJA Official Live)'
     }
   });
 
   const historySeed = [
     {
       id: 'rate-hist-014',
-      date: '2026-12-02',
+      date: '2026-12-03',
       time: '09:30 AM IST',
-      gold22k: 7350,
-      gold22kChange: 25,
-      gold24k: 8020,
-      gold24kChange: 35,
-      silver: 96.5,
-      silverChange: 1.2,
+      gold22k: 11614,
+      gold22kChange: 0,
+      gold24k: 12707,
+      gold24kChange: 0,
+      silver: 170,
+      silverChange: 0,
       source: GoldRateSource.IBJA_LIVE_SYNC,
-      note: 'Morning IBJA official opening benchmark'
+      note: 'Updated official daily bullion rates (22K ₹11,614/g, 24K ₹12,707/g, Silver ₹170/g)'
     },
     {
       id: 'rate-hist-013',

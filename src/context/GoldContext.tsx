@@ -2,13 +2,16 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import {
   Product,
   GoldRates,
+  GoldRateHistoryEntry,
+  GoldRateSource,
+  CartItem,
   SchemePlan,
   SchemeSubscription,
   PaymentTransaction,
   Enquiry,
   NotificationItem
 } from '../data/types';
-import { initialGoldRates } from '../data/goldRates';
+import { initialGoldRates, initialGoldRateHistory } from '../data/goldRates';
 import { initialProducts } from '../data/products';
 import { initialSchemePlans } from '../data/schemes';
 import { initialSchemeMembers } from '../data/members';
@@ -25,8 +28,13 @@ export interface ToastMessage {
 
 interface GoldContextType {
   goldRates: GoldRates;
-  updateGoldRates: (newRates: Partial<GoldRates>) => void;
+  goldRateHistory: GoldRateHistoryEntry[];
+  updateGoldRates: (
+    newRates: Partial<GoldRates>,
+    options?: { source?: GoldRateSource; note?: string }
+  ) => void;
   syncLiveDailyRates: () => void;
+  resetRateHistory: () => void;
   products: Product[];
   addProduct: (product: Omit<Product, 'id'>) => void;
   updateProduct: (id: string, product: Partial<Product>) => void;
@@ -44,6 +52,19 @@ interface GoldContextType {
   subscriptions: SchemeSubscription[];
   addSubscription: (sub: Omit<SchemeSubscription, 'id' | 'subscriptionNumber' | 'totalPaid' | 'installmentsPaid'>) => SchemeSubscription;
   payInstallment: (subscriptionId: string, amount: number, paymentMethod: 'UPI' | 'Card' | 'NetBanking' | 'Cash') => Promise<PaymentTransaction>;
+  addManualPayment: (paymentData: {
+    subscriptionId?: string;
+    subscriptionNumber?: string;
+    customerName: string;
+    customerPhone: string;
+    amount: number;
+    installmentNumber?: number;
+    paymentMethod: 'UPI' | 'Card' | 'NetBanking' | 'Cash' | 'Wallet';
+    date?: string;
+    time?: string;
+    status?: 'SUCCESS' | 'PENDING' | 'FAILED';
+    transactionRef?: string;
+  }) => PaymentTransaction;
   payments: PaymentTransaction[];
   enquiries: Enquiry[];
   addEnquiry: (enquiry: Omit<Enquiry, 'id' | 'date' | 'status'>) => void;
@@ -55,6 +76,14 @@ interface GoldContextType {
   toasts: ToastMessage[];
   addToast: (title: string, message: string, type?: ToastMessage['type']) => void;
   removeToast: (id: string) => void;
+  cart: CartItem[];
+  cartCount: number;
+  isCartOpen: boolean;
+  setIsCartOpen: (open: boolean) => void;
+  addToCart: (product: Product, quantity?: number) => void;
+  removeFromCart: (productId: string) => void;
+  updateCartQuantity: (productId: string, quantity: number) => void;
+  clearCart: () => void;
   resetAllData: () => void;
 }
 
@@ -63,15 +92,35 @@ const GoldContext = createContext<GoldContextType | undefined>(undefined);
 export const GoldProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Load from localStorage or defaults with automatic cache invalidation
   const [goldRates, setGoldRates] = useState<GoldRates>(() => {
-    const version = 'v3_live_latest_rates_ibja';
-    const lastVersion = localStorage.getItem('sgbw_rates_version_v3');
+    const version = 'v5_exact_11614_12707_170';
+    const lastVersion = localStorage.getItem('sgbw_rates_version_v5');
     if (lastVersion !== version) {
       localStorage.setItem('sgbw_gold_rates', JSON.stringify(initialGoldRates));
-      localStorage.setItem('sgbw_rates_version_v3', version);
+      localStorage.setItem('sgbw_rates_version_v5', version);
       return initialGoldRates;
     }
     const saved = localStorage.getItem('sgbw_gold_rates');
     return saved ? JSON.parse(saved) : initialGoldRates;
+  });
+
+  const [goldRateHistory, setGoldRateHistory] = useState<GoldRateHistoryEntry[]>(() => {
+    const version = 'v4_history_11614_12707_170';
+    const lastVersion = localStorage.getItem('sgbw_rate_history_version_v4');
+    if (lastVersion !== version) {
+      localStorage.setItem('sgbw_gold_rate_history', JSON.stringify(initialGoldRateHistory));
+      localStorage.setItem('sgbw_rate_history_version_v4', version);
+      return initialGoldRateHistory;
+    }
+    const saved = localStorage.getItem('sgbw_gold_rate_history');
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch {
+        return initialGoldRateHistory;
+      }
+    }
+    return initialGoldRateHistory;
   });
 
   const [products, setProducts] = useState<Product[]>(() => {
@@ -140,10 +189,28 @@ export const GoldProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    try {
+      const saved = localStorage.getItem('sgbw_cart');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [isCartOpen, setIsCartOpen] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem('sgbw_cart', JSON.stringify(cart));
+  }, [cart]);
+
   // Sync state to localStorage
   useEffect(() => {
     localStorage.setItem('sgbw_gold_rates', JSON.stringify(goldRates));
   }, [goldRates]);
+
+  useEffect(() => {
+    localStorage.setItem('sgbw_gold_rate_history', JSON.stringify(goldRateHistory));
+  }, [goldRateHistory]);
 
   useEffect(() => {
     localStorage.setItem('sgbw_products', JSON.stringify(products));
@@ -241,7 +308,12 @@ export const GoldProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Price Calculation helper
   const calculateProductPrice = (product: Product) => {
-    const ratePerGram = product.purity === '24K' ? goldRates.gold24k : goldRates.gold22k;
+    const ratePerGram =
+      product.purity === '24K'
+        ? goldRates.gold24k
+        : product.purity === '18K'
+          ? Math.round(goldRates.gold24k * 0.75)
+          : goldRates.gold22k;
     const goldValue = Math.round(product.netGoldWeight * ratePerGram);
     const makingCharges = Math.round(goldValue * (product.makingChargePercent / 100));
     const subtotal = goldValue + makingCharges;
@@ -250,12 +322,52 @@ export const GoldProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return { goldValue, makingCharges, subtotal, gst, total };
   };
 
-  const updateGoldRates = (newRates: Partial<GoldRates>) => {
-    setGoldRates((prev) => ({
-      ...prev,
+  const createRateHistoryEntry = (
+    snapshot: GoldRates,
+    source: GoldRateSource,
+    note?: string
+  ): GoldRateHistoryEntry => {
+    const now = new Date();
+    const date = now.toISOString().split('T')[0];
+    const time = `${now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })} IST`;
+    return {
+      id: `rate-hist-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      date,
+      time,
+      gold22k: snapshot.gold22k,
+      gold22kChange: snapshot.gold22kChange,
+      gold24k: snapshot.gold24k,
+      gold24kChange: snapshot.gold24kChange,
+      silver: snapshot.silver,
+      silverChange: snapshot.silverChange,
+      source,
+      note
+    };
+  };
+
+  const updateGoldRates = (
+    newRates: Partial<GoldRates>,
+    options?: { source?: GoldRateSource; note?: string }
+  ) => {
+    const source: GoldRateSource = options?.source ?? 'Admin Calibration';
+    const updatedSnapshot: GoldRates = {
+      ...goldRates,
       ...newRates,
-      lastUpdated: 'Just now (Admin Live Calibration)'
-    }));
+      lastUpdated: newRates.lastUpdated || 'Just now (Admin Live Calibration)'
+    };
+
+    setGoldRates(updatedSnapshot);
+    setGoldRateHistory((prev) => [
+      createRateHistoryEntry(
+        updatedSnapshot,
+        source,
+        options?.note ||
+          (source === 'IBJA Official Reset'
+            ? 'Board reset to official IBJA benchmark'
+            : 'Manual showroom rate calibration')
+      ),
+      ...prev
+    ]);
     addToast('Bullion Rate Calibrated', 'All catalog prices and market tickers have been dynamically updated.', 'success');
   };
 
@@ -263,27 +375,36 @@ export const GoldProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const now = new Date();
     const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
     const dateStr = now.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' });
-    // Intraday live fluctuation around official benchmark:
-    const random22k = 7350 + Math.floor(Math.random() * 20) - 10;
-    const random24k = 8020 + Math.floor(Math.random() * 25) - 10;
-    const randomSilver = +(96.5 + (Math.random() * 0.8 - 0.4)).toFixed(1);
+
+    const exact22k = initialGoldRates.gold22k;
+    const exact24k = initialGoldRates.gold24k;
+    const exactSilver = initialGoldRates.silver;
 
     const updated: GoldRates = {
-      gold22k: random22k,
-      gold22kChange: 25,
-      gold24k: random24k,
-      gold24kChange: 35,
-      silver: randomSilver,
-      silverChange: 1.2,
+      gold22k: exact22k,
+      gold22kChange: initialGoldRates.gold22kChange,
+      gold24k: exact24k,
+      gold24kChange: initialGoldRates.gold24kChange,
+      silver: exactSilver,
+      silverChange: initialGoldRates.silverChange,
       lastUpdated: `Today (${dateStr} at ${timeStr} IST - IBJA Live)`
     };
 
     setGoldRates(updated);
+    setGoldRateHistory((prev) => [
+      createRateHistoryEntry(updated, 'IBJA Live Sync', 'Live IBJA market ticker sync'),
+      ...prev
+    ]);
     addToast(
       'Live Bullion Rates Updated',
-      `Live IBJA Rates refreshed: 22K (916) ₹${random22k.toLocaleString('en-IN')}/g | 24K ₹${random24k.toLocaleString('en-IN')}/g. All catalog prices recalculated!`,
+      `Live IBJA Rates synced: 22K (916) ₹${exact22k.toLocaleString('en-IN')}/g | 24K ₹${exact24k.toLocaleString('en-IN')}/g | Silver ₹${exactSilver}/g. All catalog prices recalculated!`,
       'success'
     );
+  };
+
+  const resetRateHistory = () => {
+    setGoldRateHistory(initialGoldRateHistory);
+    addToast('Rate History Reset', 'Restored official IBJA baseline rate history.', 'info');
   };
 
   const addProduct = (productData: Omit<Product, 'id'>) => {
@@ -423,6 +544,103 @@ export const GoldProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return receipt;
   };
 
+  const addManualPayment = (paymentData: {
+    subscriptionId?: string;
+    subscriptionNumber?: string;
+    customerName: string;
+    customerPhone: string;
+    amount: number;
+    installmentNumber?: number;
+    paymentMethod: 'UPI' | 'Card' | 'NetBanking' | 'Cash' | 'Wallet';
+    date?: string;
+    time?: string;
+    status?: 'SUCCESS' | 'PENDING' | 'FAILED';
+    transactionRef?: string;
+  }): PaymentTransaction => {
+    // Match subscription by id or subscription number
+    const targetSub = subscriptions.find(
+      (s) =>
+        (paymentData.subscriptionId && s.id === paymentData.subscriptionId) ||
+        (paymentData.subscriptionNumber && s.subscriptionNumber === paymentData.subscriptionNumber)
+    );
+
+    const instNum =
+      paymentData.installmentNumber ||
+      (targetSub ? targetSub.installmentsPaid + 1 : 1);
+    const subNum =
+      paymentData.subscriptionNumber ||
+      targetSub?.subscriptionNumber ||
+      `SSY-2025-${Math.floor(1000 + Math.random() * 9000)}`;
+    const subId =
+      paymentData.subscriptionId || targetSub?.id || `sub-${Date.now()}`;
+    const pDate = paymentData.date || new Date().toISOString().split('T')[0];
+    const pTime =
+      paymentData.time ||
+      new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const pStatus = paymentData.status || 'SUCCESS';
+    const pRef =
+      paymentData.transactionRef ||
+      `${paymentData.paymentMethod.toUpperCase()}/TXN/${Date.now().toString().slice(-8)}`;
+
+    const newPayment: PaymentTransaction = {
+      id: `pay-${Date.now()}`,
+      receiptNumber: `RCPT-2025-${Math.floor(10000 + Math.random() * 90000)}`,
+      subscriptionId: subId,
+      subscriptionNumber: subNum,
+      customerName: paymentData.customerName,
+      customerPhone: paymentData.customerPhone,
+      amount: paymentData.amount,
+      installmentNumber: instNum,
+      paymentMethod: paymentData.paymentMethod,
+      date: pDate,
+      time: pTime,
+      status: pStatus,
+      transactionRef: pRef
+    };
+
+    setPayments((prev) => [newPayment, ...prev]);
+
+    // Update target subscription if status is SUCCESS
+    if (targetSub && pStatus === 'SUCCESS') {
+      setSubscriptions((prev) =>
+        prev.map((sub) => {
+          if (sub.id === targetSub.id) {
+            const newPaidCount = sub.installmentsPaid + 1;
+            const isMatured = newPaidCount >= sub.tenureMonths;
+            return {
+              ...sub,
+              installmentsPaid: newPaidCount,
+              totalPaid: sub.totalPaid + paymentData.amount,
+              status: isMatured ? 'MATURED' : 'ACTIVE',
+              nextDueDate: isMatured
+                ? 'Matured – Eligible for 12th Month Bonus'
+                : new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
+            };
+          }
+          return sub;
+        })
+      );
+    }
+
+    const notif: NotificationItem = {
+      id: `notif-${Date.now()}`,
+      title: 'Payment Recorded',
+      message: `${newPayment.customerName} deposited ₹${newPayment.amount.toLocaleString('en-IN')} via ${newPayment.paymentMethod}`,
+      time: 'Just now',
+      type: 'payment',
+      read: false,
+      actionUrl: '/admin/payments'
+    };
+    setNotifications((prev) => [notif, ...prev]);
+
+    addToast(
+      'Payment Recorded',
+      `Receipt ${newPayment.receiptNumber} generated for ${newPayment.customerName}.`,
+      'success'
+    );
+    return newPayment;
+  };
+
   const addEnquiry = (enquiryData: Omit<Enquiry, 'id' | 'date' | 'status'>) => {
     const newEnquiry: Enquiry = {
       ...enquiryData,
@@ -460,15 +678,59 @@ export const GoldProvider: React.FC<{ children: React.ReactNode }> = ({ children
     addToast('Notifications Cleared', 'All notifications marked as read', 'info');
   };
 
+  const addToCart = (product: Product, quantity = 1) => {
+    if (!product.inStock) {
+      addToast('Currently Out of Stock', `${product.name} is temporarily unavailable. Request a custom order instead.`, 'warning');
+      return;
+    }
+
+    setCart((prev) => {
+      const existing = prev.find((item) => item.productId === product.id);
+      if (existing) {
+        return prev.map((item) =>
+          item.productId === product.id
+            ? { ...item, quantity: item.quantity + quantity }
+            : item
+        );
+      }
+      return [...prev, { productId: product.id, quantity, addedAt: new Date().toISOString() }];
+    });
+
+    addToast('Added to Jewellery Cart', `${product.name} has been added to your cart.`, 'success');
+  };
+
+  const removeFromCart = (productId: string) => {
+    setCart((prev) => prev.filter((item) => item.productId !== productId));
+  };
+
+  const updateCartQuantity = (productId: string, quantity: number) => {
+    if (quantity <= 0) {
+      removeFromCart(productId);
+      return;
+    }
+    setCart((prev) =>
+      prev.map((item) => (item.productId === productId ? { ...item, quantity } : item))
+    );
+  };
+
+  const clearCart = () => {
+    setCart([]);
+    addToast('Cart Cleared', 'Your jewellery shopping bag has been emptied.', 'info');
+  };
+
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
   const resetAllData = () => {
     localStorage.clear();
     setGoldRates(initialGoldRates);
+    setGoldRateHistory(initialGoldRateHistory);
     setProducts(initialProducts);
     setSchemePlans(initialSchemePlans);
     setSubscriptions(initialSchemeMembers);
     setPayments(initialPayments);
     setEnquiries(initialEnquiries);
     setNotifications(initialNotifications);
+    setCart([]);
     addToast('Data Reset', 'Restored pristine demonstration mock data.', 'info');
   };
 
@@ -478,8 +740,10 @@ export const GoldProvider: React.FC<{ children: React.ReactNode }> = ({ children
     <GoldContext.Provider
       value={{
         goldRates,
+        goldRateHistory,
         updateGoldRates,
         syncLiveDailyRates,
+        resetRateHistory,
         products,
         addProduct,
         updateProduct,
@@ -491,6 +755,7 @@ export const GoldProvider: React.FC<{ children: React.ReactNode }> = ({ children
         subscriptions,
         addSubscription,
         payInstallment,
+        addManualPayment,
         payments,
         enquiries,
         addEnquiry,
@@ -502,6 +767,14 @@ export const GoldProvider: React.FC<{ children: React.ReactNode }> = ({ children
         toasts,
         addToast,
         removeToast,
+        cart,
+        cartCount,
+        isCartOpen,
+        setIsCartOpen,
+        addToCart,
+        removeFromCart,
+        updateCartQuantity,
+        clearCart,
         resetAllData
       }}
     >

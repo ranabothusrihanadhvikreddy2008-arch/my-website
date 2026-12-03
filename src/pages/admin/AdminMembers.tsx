@@ -14,11 +14,15 @@ import {
   CreditCard,
   ShieldCheck,
   Send,
-  Calendar
+  Calendar,
+  Receipt,
+  Printer,
+  FileText
 } from 'lucide-react';
 import { useGold } from '../../context/GoldContext';
-import { SchemeSubscription } from '../../data/types';
+import { SchemeSubscription, PaymentTransaction } from '../../data/types';
 import { GoldButton } from '../../components/common/GoldButton';
+import { ReceiptModal } from '../../components/portal/ReceiptModal';
 
 export const AdminMembers: React.FC = () => {
   const { subscriptions, payInstallment, payments, addToast } = useGold();
@@ -28,6 +32,8 @@ export const AdminMembers: React.FC = () => {
 
   // Modals & Drawer State
   const [selectedMember, setSelectedMember] = useState<SchemeSubscription | null>(null);
+  const [dossierTab, setDossierTab] = useState<'info' | 'payments'>('info');
+  const [selectedReceipt, setSelectedReceipt] = useState<PaymentTransaction | null>(null);
   const [cashPayMember, setCashPayMember] = useState<SchemeSubscription | null>(null);
   const [cashReceiptRef, setCashReceiptRef] = useState('');
   const [cashProcessing, setCashProcessing] = useState(false);
@@ -250,95 +256,285 @@ export const AdminMembers: React.FC = () => {
       </div>
 
       {/* Member Details Drawer Modal */}
-      {selectedMember && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-[#16120E] border border-[#5E4A28] rounded-sm max-w-xl w-full p-6 sm:p-8 space-y-6 shadow-2xl relative">
-            <div className="flex items-center justify-between pb-3 border-b border-[#2D2419]">
-              <div>
-                <span className="text-[10px] font-bold text-[#E5B544] uppercase tracking-widest block">
-                  SUBSCRIBER DOSSIER
-                </span>
-                <h3 className="font-serif text-xl font-bold text-[#FBF7F0]">
-                  {selectedMember.userName}
-                </h3>
+      {selectedMember && (() => {
+        const memberPayments = payments.filter(
+          (p) =>
+            p.subscriptionId === selectedMember.id ||
+            p.subscriptionNumber === selectedMember.subscriptionNumber ||
+            p.customerPhone === selectedMember.userPhone
+        );
+
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
+            <div className="bg-[#16120E] border border-[#5E4A28] rounded-sm max-w-3xl w-full p-6 sm:p-8 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#2D2419]">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-bold text-[#E5B544] uppercase tracking-widest block">
+                      SUBSCRIBER DOSSIER
+                    </span>
+                    <span className="bg-[#241A10] text-[#D4AF37] border border-[#4D3A1F] text-[10px] font-mono px-2 py-0.2 rounded-xs">
+                      {selectedMember.subscriptionNumber}
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#FBF7F0] mt-0.5">
+                    {selectedMember.userName}
+                  </h3>
+                </div>
+                <div className="flex items-center gap-2">
+                  {/* Tabs Toggle */}
+                  <div className="flex items-center bg-[#100D0B] border border-[#352B1E] rounded-xs p-0.5">
+                    <button
+                      onClick={() => setDossierTab('info')}
+                      className={`px-3 py-1 text-xs rounded-xs font-semibold uppercase tracking-wider transition-colors ${
+                        dossierTab === 'info'
+                          ? 'bg-[#291F13] text-[#E5B544] border border-[#5E4A28]'
+                          : 'text-[#8A7E70] hover:text-[#FBF7F0]'
+                      }`}
+                    >
+                      Dossier Info
+                    </button>
+                    <button
+                      onClick={() => setDossierTab('payments')}
+                      className={`px-3 py-1 text-xs rounded-xs font-semibold uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
+                        dossierTab === 'payments'
+                          ? 'bg-[#291F13] text-[#E5B544] border border-[#5E4A28]'
+                          : 'text-[#8A7E70] hover:text-[#FBF7F0]'
+                      }`}
+                    >
+                      <span>Payment History</span>
+                      <span className="bg-[#211810] text-[#E5B544] text-[10px] px-1.5 py-0.2 rounded-full border border-[#48361C]">
+                        {memberPayments.length}
+                      </span>
+                    </button>
+                  </div>
+
+                  <button
+                    onClick={() => {
+                      setSelectedMember(null);
+                      setDossierTab('info');
+                    }}
+                    className="text-[#8A7E70] hover:text-[#FBF7F0] p-1.5"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
               </div>
-              <button
-                onClick={() => setSelectedMember(null)}
-                className="text-[#8A7E70] hover:text-[#FBF7F0] p-1"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
 
-            <div className="grid grid-cols-2 gap-4 text-xs">
-              <div className="bg-[#120F0D] border border-[#2B2317] p-3 rounded-xs">
-                <span className="text-[#8A7E70] block uppercase text-[10px]">Scheme Account</span>
-                <strong className="text-sm font-mono text-[#D4AF37]">
-                  {selectedMember.subscriptionNumber}
-                </strong>
+              {dossierTab === 'info' ? (
+                /* Tab 1: Info Overview */
+                <div className="space-y-6">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                    <div className="bg-[#120F0D] border border-[#2B2317] p-3 rounded-xs">
+                      <span className="text-[#8A7E70] block uppercase text-[10px]">Plan Type</span>
+                      <strong className="text-sm text-[#FBF7F0]">{selectedMember.planName}</strong>
+                    </div>
+
+                    <div className="bg-[#120F0D] border border-[#2B2317] p-3 rounded-xs">
+                      <span className="text-[#8A7E70] block uppercase text-[10px]">Monthly Deposit</span>
+                      <strong className="text-sm font-serif text-[#E5B544]">
+                        ₹{selectedMember.monthlyAmount.toLocaleString('en-IN')}
+                      </strong>
+                    </div>
+
+                    <div className="bg-[#120F0D] border border-[#2B2317] p-3 rounded-xs">
+                      <span className="text-[#8A7E70] block uppercase text-[10px]">Tenure Progress</span>
+                      <strong className="text-sm text-[#FBF7F0]">
+                        {selectedMember.installmentsPaid} / {selectedMember.tenureMonths} Months
+                      </strong>
+                    </div>
+
+                    <div className="bg-[#120F0D] border border-[#2B2317] p-3 rounded-xs">
+                      <span className="text-[#8A7E70] block uppercase text-[10px]">Total Paid + Bonus</span>
+                      <strong className="text-sm font-serif text-[#E5B544]">
+                        ₹{(selectedMember.totalPaid + selectedMember.bonusAmount).toLocaleString('en-IN')}
+                      </strong>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <div className="bg-[#120F0D] border border-[#2B2317] p-4 rounded-xs space-y-2">
+                      <span className="text-[10px] font-bold uppercase text-[#D4AF37] tracking-wider block">
+                        Contact & Account Metadata
+                      </span>
+                      <div className="flex justify-between py-1 border-b border-[#1E1711]">
+                        <span className="text-[#8A7E70]">Registered Phone:</span>
+                        <strong className="text-[#FBF7F0]">{selectedMember.userPhone}</strong>
+                      </div>
+                      <div className="flex justify-between py-1 border-b border-[#1E1711]">
+                        <span className="text-[#8A7E70]">Enrollment Date:</span>
+                        <span className="text-[#C5B8A8]">{selectedMember.startDate}</span>
+                      </div>
+                      <div className="flex justify-between py-1">
+                        <span className="text-[#8A7E70]">Next Due Date:</span>
+                        <span className="text-[#E5B544] font-semibold">{selectedMember.nextDueDate}</span>
+                      </div>
+                    </div>
+
+                    <div className="bg-[#120F0D] border border-[#2B2317] p-4 rounded-xs space-y-2">
+                      <span className="text-[10px] font-bold uppercase text-[#D4AF37] tracking-wider block">
+                        Nominee Beneficiary Details
+                      </span>
+                      <div className="flex justify-between py-1 border-b border-[#1E1711]">
+                        <span className="text-[#8A7E70]">Nominee Name:</span>
+                        <strong className="text-[#FBF7F0]">{selectedMember.nomineeName}</strong>
+                      </div>
+                      <div className="flex justify-between py-1 border-b border-[#1E1711]">
+                        <span className="text-[#8A7E70]">Relation:</span>
+                        <span className="text-[#C5B8A8]">{selectedMember.nomineeRelation}</span>
+                      </div>
+                      <div className="flex justify-between py-1">
+                        <span className="text-[#8A7E70]">Gold Sovereign Bonus:</span>
+                        <span className="text-emerald-400 font-semibold">+₹{selectedMember.bonusAmount.toLocaleString('en-IN')} Free</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                /* Tab 2: Payment History */
+                <div className="space-y-4">
+                  {/* Payment Summary Metrics */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div className="bg-[#120F0D] border border-[#2B2317] p-3 rounded-xs">
+                      <span className="text-[#8A7E70] block uppercase text-[10px]">Total Collected</span>
+                      <strong className="text-base font-serif font-bold text-[#E5B544]">
+                        ₹{selectedMember.totalPaid.toLocaleString('en-IN')}
+                      </strong>
+                      <span className="text-[10px] text-emerald-400 block mt-0.5">
+                        {selectedMember.installmentsPaid} installments verified
+                      </span>
+                    </div>
+
+                    <div className="bg-[#120F0D] border border-[#2B2317] p-3 rounded-xs">
+                      <span className="text-[#8A7E70] block uppercase text-[10px]">Outstanding Balance</span>
+                      <strong className="text-base font-serif font-bold text-[#FBF7F0]">
+                        ₹{Math.max(0, (selectedMember.tenureMonths - selectedMember.installmentsPaid) * selectedMember.monthlyAmount).toLocaleString('en-IN')}
+                      </strong>
+                      <span className="text-[10px] text-[#8A7E70] block mt-0.5">
+                        {Math.max(0, selectedMember.tenureMonths - selectedMember.installmentsPaid)} months remaining
+                      </span>
+                    </div>
+
+                    <div className="bg-[#120F0D] border border-[#2B2317] p-3 rounded-xs flex flex-col justify-between">
+                      <span className="text-[#8A7E70] block uppercase text-[10px]">Quick Action</span>
+                      <button
+                        onClick={() => setCashPayMember(selectedMember)}
+                        className="mt-1 w-full py-1.5 px-3 bg-[#E5B544] hover:bg-[#D4A333] text-[#0C0A09] font-bold rounded-xs text-xs flex items-center justify-center gap-1.5 transition-colors"
+                      >
+                        <CreditCard className="w-3.5 h-3.5" />
+                        <span>Record New Deposit</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Payment Records Table */}
+                  <div className="bg-[#120F0D] border border-[#2D2419] rounded-xs overflow-hidden">
+                    <div className="overflow-x-auto max-h-64">
+                      <table className="w-full text-left text-xs">
+                        <thead className="bg-[#18130F] text-[#8A7E70] uppercase tracking-wider text-[10px] border-b border-[#261E15] sticky top-0">
+                          <tr>
+                            <th className="py-2.5 px-3">Instalment</th>
+                            <th className="py-2.5 px-3">Receipt #</th>
+                            <th className="py-2.5 px-3">Amount</th>
+                            <th className="py-2.5 px-3">Method</th>
+                            <th className="py-2.5 px-3">Date & Time</th>
+                            <th className="py-2.5 px-3">Status</th>
+                            <th className="py-2.5 px-3 text-right">Voucher</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#201912] text-[#C5B8A8]">
+                          {memberPayments.length === 0 ? (
+                            <tr>
+                              <td colSpan={7} className="py-8 text-center text-[#8A7E70]">
+                                <Receipt className="w-6 h-6 text-[#5E4A28] mx-auto mb-1 opacity-50" />
+                                <p className="text-xs">No payment history recorded yet for this subscriber.</p>
+                                <button
+                                  onClick={() => setCashPayMember(selectedMember)}
+                                  className="text-xs text-[#E5B544] underline mt-1"
+                                >
+                                  Record Month #1 Deposit
+                                </button>
+                              </td>
+                            </tr>
+                          ) : (
+                            memberPayments.map((p) => (
+                              <tr key={p.id} className="hover:bg-[#1A1612]">
+                                <td className="py-2.5 px-3 font-semibold text-[#FBF7F0]">
+                                  Month #{p.installmentNumber}
+                                </td>
+                                <td className="py-2.5 px-3 font-mono font-bold text-[#D4AF37]">
+                                  {p.receiptNumber}
+                                </td>
+                                <td className="py-2.5 px-3 font-bold font-mono text-[#FBF7F0]">
+                                  ₹{p.amount.toLocaleString('en-IN')}
+                                </td>
+                                <td className="py-2.5 px-3">
+                                  <span className="bg-[#1C1711] px-1.5 py-0.5 rounded border border-[#3A2E1F] text-[10px] font-mono">
+                                    {p.paymentMethod}
+                                  </span>
+                                </td>
+                                <td className="py-2.5 px-3 text-[11px] text-[#8A7E70]">
+                                  {p.date} {p.time}
+                                </td>
+                                <td className="py-2.5 px-3">
+                                  <span className="bg-emerald-950 text-emerald-400 border border-emerald-800 text-[9px] font-bold px-1.5 py-0.2 rounded-xs">
+                                    {p.status}
+                                  </span>
+                                </td>
+                                <td className="py-2.5 px-3 text-right">
+                                  <button
+                                    onClick={() => setSelectedReceipt(p)}
+                                    className="inline-flex items-center gap-1 text-[11px] text-[#E5B544] hover:underline"
+                                    title="View Printable Voucher"
+                                  >
+                                    <Printer className="w-3 h-3" />
+                                    <span>Voucher</span>
+                                  </button>
+                                </td>
+                              </tr>
+                            ))
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Bottom Footer Actions */}
+              <div className="pt-3 border-t border-[#2D2419] flex flex-wrap items-center justify-between gap-3">
+                <button
+                  onClick={() => handleSendReminder(selectedMember)}
+                  className="flex items-center gap-2 bg-[#162A1B] hover:bg-[#1E3B26] text-emerald-400 border border-emerald-700/60 px-4 py-2 rounded-xs text-xs font-semibold"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Send WhatsApp Due Reminder</span>
+                </button>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setCashPayMember(selectedMember)}
+                    className="flex items-center gap-1.5 bg-[#261E14] hover:bg-[#33281B] text-[#E5B544] border border-[#5E4A28] px-3.5 py-2 rounded-xs text-xs font-semibold"
+                  >
+                    <CreditCard className="w-3.5 h-3.5" />
+                    <span>Record Cash Payment</span>
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      setSelectedMember(null);
+                      setDossierTab('info');
+                    }}
+                    className="bg-[#241D15] hover:bg-[#33291F] text-[#C5B8A8] border border-[#3E3120] px-4 py-2 rounded-xs text-xs font-semibold"
+                  >
+                    Close Dossier
+                  </button>
+                </div>
               </div>
-
-              <div className="bg-[#120F0D] border border-[#2B2317] p-3 rounded-xs">
-                <span className="text-[#8A7E70] block uppercase text-[10px]">Plan Type</span>
-                <strong className="text-sm text-[#FBF7F0]">{selectedMember.planName}</strong>
-              </div>
-
-              <div className="bg-[#120F0D] border border-[#2B2317] p-3 rounded-xs">
-                <span className="text-[#8A7E70] block uppercase text-[10px]">Registered Phone</span>
-                <strong className="text-sm text-[#FBF7F0]">{selectedMember.userPhone}</strong>
-              </div>
-
-              <div className="bg-[#120F0D] border border-[#2B2317] p-3 rounded-xs">
-                <span className="text-[#8A7E70] block uppercase text-[10px]">Monthly Deposit</span>
-                <strong className="text-sm font-serif text-[#E5B544]">
-                  ₹{selectedMember.monthlyAmount.toLocaleString('en-IN')}
-                </strong>
-              </div>
-
-              <div className="bg-[#120F0D] border border-[#2B2317] p-3 rounded-xs">
-                <span className="text-[#8A7E70] block uppercase text-[10px]">Tenure Completed</span>
-                <strong className="text-sm text-[#FBF7F0]">
-                  {selectedMember.installmentsPaid} of {selectedMember.tenureMonths} Months
-                </strong>
-              </div>
-
-              <div className="bg-[#120F0D] border border-[#2B2317] p-3 rounded-xs">
-                <span className="text-[#8A7E70] block uppercase text-[10px]">Total Paid + Bonus</span>
-                <strong className="text-sm font-serif text-[#E5B544]">
-                  ₹{(selectedMember.totalPaid + selectedMember.bonusAmount).toLocaleString('en-IN')}
-                </strong>
-              </div>
-
-              <div className="bg-[#120F0D] border border-[#2B2317] p-3 rounded-xs">
-                <span className="text-[#8A7E70] block uppercase text-[10px]">Nominee Name</span>
-                <strong className="text-sm text-[#FBF7F0]">{selectedMember.nomineeName}</strong>
-              </div>
-
-              <div className="bg-[#120F0D] border border-[#2B2317] p-3 rounded-xs">
-                <span className="text-[#8A7E70] block uppercase text-[10px]">Nominee Relation</span>
-                <strong className="text-sm text-[#FBF7F0]">{selectedMember.nomineeRelation}</strong>
-              </div>
-            </div>
-
-            <div className="pt-2 flex items-center justify-between">
-              <button
-                onClick={() => handleSendReminder(selectedMember)}
-                className="flex items-center gap-2 bg-[#162A1B] hover:bg-[#1E3B26] text-emerald-400 border border-emerald-700/60 px-4 py-2 rounded-xs text-xs font-semibold"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Send WhatsApp Reminder</span>
-              </button>
-
-              <button
-                onClick={() => setSelectedMember(null)}
-                className="bg-[#241D15] hover:bg-[#33291F] text-[#C5B8A8] border border-[#3E3120] px-4 py-2 rounded-xs text-xs font-semibold"
-              >
-                Close Dossier
-              </button>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* Mark Cash Payment Modal */}
       {cashPayMember && (
@@ -417,6 +613,15 @@ export const AdminMembers: React.FC = () => {
             </form>
           </div>
         </div>
+      )}
+
+      {/* Printable Receipt Modal */}
+      {selectedReceipt && (
+        <ReceiptModal
+          isOpen={!!selectedReceipt}
+          payment={selectedReceipt}
+          onClose={() => setSelectedReceipt(null)}
+        />
       )}
     </div>
   );

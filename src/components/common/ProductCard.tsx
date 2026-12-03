@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle, ShieldCheck, ArrowRight } from 'lucide-react';
+import { MessageCircle, ShieldCheck, ArrowRight, ShoppingBag, Check } from 'lucide-react';
 import { Product } from '../../data/types';
 import { useGold } from '../../context/GoldContext';
 
@@ -15,8 +15,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   variant = 'catalog',
   onEnquireClick
 }) => {
-  const { calculateProductPrice } = useGold();
+  const { calculateProductPrice, addToCart, cart } = useGold();
   const priceInfo = calculateProductPrice(product);
+  const cartItem = cart.find((item) => item.productId === product.id);
 
   const badgeColorMap: Record<string, string> = {
     'BESTSELLER': 'bg-emerald-950 text-emerald-300 border-emerald-700/60',
@@ -107,24 +108,44 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </div>
 
         {/* Action Buttons */}
-        <div className="grid grid-cols-2 gap-2 mt-1 pt-1">
-          <a
-            href={`https://wa.me/919542979999?text=${whatsappMessage}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 bg-[#E5B544] hover:bg-[#F3C658] text-[#0C0A09] text-xs font-semibold py-2 px-2 rounded-xs uppercase tracking-wider transition-colors"
+        <div className="space-y-2 mt-1 pt-1">
+          <button
+            type="button"
+            onClick={() => addToCart(product)}
+            className="w-full flex items-center justify-center gap-1.5 bg-[#E5B544] hover:bg-[#F3C658] text-[#0C0A09] text-xs font-bold py-2 px-3 rounded-xs uppercase tracking-wider transition-colors cursor-pointer"
           >
-            <MessageCircle className="w-3.5 h-3.5 fill-current" />
-            <span>WhatsApp</span>
-          </a>
+            {cartItem ? (
+              <>
+                <Check className="w-3.5 h-3.5" />
+                <span>Add Another ({cartItem.quantity} in Cart)</span>
+              </>
+            ) : (
+              <>
+                <ShoppingBag className="w-3.5 h-3.5" />
+                <span>Add to Cart</span>
+              </>
+            )}
+          </button>
 
-          <Link
-            to={`/product/${product.id}`}
-            className="flex items-center justify-center gap-1.5 bg-[#14110E] hover:bg-[#201A14] text-[#E0D7C9] hover:text-white border border-[#423321] hover:border-[#8A6D3B] text-xs font-semibold py-2 px-2 rounded-xs uppercase tracking-wider transition-colors"
-          >
-            <span>Details</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+          <div className="grid grid-cols-2 gap-2">
+            <a
+              href={`https://wa.me/919542979999?text=${whatsappMessage}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-1.5 bg-[#1B1610] hover:bg-[#261E14] text-[#D4AF37] border border-[#5E4A28] text-xs font-semibold py-2 px-2 rounded-xs uppercase tracking-wider transition-colors"
+            >
+              <MessageCircle className="w-3.5 h-3.5 fill-current" />
+              <span>WhatsApp</span>
+            </a>
+
+            <Link
+              to={`/product/${product.id}`}
+              className="flex items-center justify-center gap-1.5 bg-[#14110E] hover:bg-[#201A14] text-[#E0D7C9] hover:text-white border border-[#423321] hover:border-[#8A6D3B] text-xs font-semibold py-2 px-2 rounded-xs uppercase tracking-wider transition-colors"
+            >
+              <span>Details</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </div>

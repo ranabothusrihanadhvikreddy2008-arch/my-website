@@ -309,10 +309,10 @@ export const CustomerDashboard: React.FC = () => {
           </Link>
         </div>
 
-        {enquiries.filter(e => e.type === 'CUSTOM_DESIGN' || e.customerName.toLowerCase().includes('srihan') || e.phone.includes('99891')).length > 0 ? (
+        {enquiries.filter(e => e.type === 'CUSTOM_DESIGN' || e.customerName.toLowerCase().includes('srihan') || e.phone.includes('95429')).length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {enquiries
-              .filter(e => e.type === 'CUSTOM_DESIGN' || e.customerName.toLowerCase().includes('srihan') || e.phone.includes('99891'))
+              .filter(e => e.type === 'CUSTOM_DESIGN' || e.customerName.toLowerCase().includes('srihan') || e.phone.includes('95429'))
               .map((des) => (
                 <div
                   key={des.id}

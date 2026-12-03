@@ -6,6 +6,7 @@ import { FloatingActions } from './components/common/FloatingActions';
 import { DemoRibbon } from './components/common/DemoRibbon';
 import { ToastContainer } from './components/common/ToastContainer';
 import { PeriodicLoginModal } from './components/common/PeriodicLoginModal';
+import { CartDrawer } from './components/common/CartDrawer';
 
 // Public Pages
 import { Home } from './pages/public/Home';
@@ -69,6 +70,7 @@ export const App: React.FC = () => {
       {/* Demo ribbon always visible at top */}
       <DemoRibbon />
       <ToastContainer />
+      <CartDrawer />
       <PeriodicLoginModal />
 
       <Routes>

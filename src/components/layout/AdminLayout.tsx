@@ -5,7 +5,7 @@ import {
   Gem,
   Coins,
   Users,
-  CreditCard,
+  Banknote,
   MessageSquare,
   Bell,
   Settings,
@@ -43,7 +43,7 @@ export const AdminLayout: React.FC = () => {
     { label: 'Royal Products', path: '/admin/products', icon: <Gem className="w-4 h-4" /> },
     { label: 'Live Gold Rates', path: '/admin/gold-rates', icon: <Coins className="w-4 h-4" /> },
     { label: 'Scheme Members', path: '/admin/members', icon: <Users className="w-4 h-4" /> },
-    { label: 'Transactions & CSV', path: '/admin/payments', icon: <CreditCard className="w-4 h-4" /> },
+    { label: 'Payment History & Ledger', path: '/admin/payments', icon: <Banknote className="w-4 h-4" /> },
     { label: 'Customer Enquiries', path: '/admin/enquiries', icon: <MessageSquare className="w-4 h-4" /> },
     { label: 'Live Notifications', path: '/admin/notifications', icon: <Bell className="w-4 h-4" /> },
     { label: 'Showroom Settings', path: '/admin/settings', icon: <Settings className="w-4 h-4" /> }

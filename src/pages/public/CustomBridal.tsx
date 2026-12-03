@@ -28,7 +28,7 @@ export const CustomBridal: React.FC = () => {
 
   // Form State
   const [customerName, setCustomerName] = useState(user?.name || 'Srihan');
-  const [customerPhone, setCustomerPhone] = useState(user?.phone || '+91 99891 71916');
+  const [customerPhone, setCustomerPhone] = useState(user?.phone || '+91 95429 79999');
   const [customerEmail, setCustomerEmail] = useState(user?.email || 'srihan@example.com');
   const [showroomLocation, setShowroomLocation] = useState<'Hyderabad Flagship (Pot Market)' | 'Bengaluru Flagship (Commercial St)'>(
     'Hyderabad Flagship (Pot Market)'
@@ -636,10 +636,10 @@ export const CustomBridal: React.FC = () => {
                   <span>Direct Atelier Desk:</span>
                 </div>
                 <a
-                  href="tel:+919989171916"
+                  href="tel:+919542979999"
                   className="text-xs font-bold text-[#E5B544] hover:underline"
                 >
-                  +91 99891 71916
+                  +91 95429 79999
                 </a>
               </div>
             </div>
@@ -738,13 +738,13 @@ export const CustomBridal: React.FC = () => {
 
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <a
-                href={`https://wa.me/919989171916?text=${whatsappMessage}`}
+                href={`https://wa.me/919542979999?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 inline-flex items-center justify-center gap-2 bg-[#1B2E1E] hover:bg-[#233B27] text-emerald-400 border border-emerald-700/60 font-semibold py-2.5 text-xs uppercase tracking-wider rounded-xs transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>Chat on WhatsApp (+91 99891 71916)</span>
+                <span>Chat on WhatsApp (+91 95429 79999)</span>
               </a>
 
               <button

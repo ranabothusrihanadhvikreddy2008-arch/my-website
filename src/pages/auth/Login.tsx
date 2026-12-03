@@ -136,7 +136,7 @@ export const Login: React.FC = () => {
         if (activeTab === 'admin' || identifier.toLowerCase() === 'admin@sgbw.com') {
           navigate(redirect || '/admin');
         } else {
-          navigate(redirect || '/portal');
+          navigate(redirect || '/home');
         }
       } else {
         setErrorMsg(result.message || 'Invalid credentials');
@@ -161,7 +161,7 @@ export const Login: React.FC = () => {
         phone: regPhone
       });
       if (res.success) {
-        navigate(redirect || '/portal');
+        navigate(redirect || '/home');
       } else {
         setErrorMsg(res.message || 'Registration failed');
       }

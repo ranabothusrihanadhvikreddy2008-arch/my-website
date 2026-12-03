@@ -46,13 +46,13 @@ const ensureCurrentRates = async () => {
   return prisma.goldRate.create({
     data: {
       id: 'current',
-      gold22k: 7350,
-      gold22kChange: 25,
-      gold24k: 8020,
-      gold24kChange: 35,
-      silver: 96.5,
-      silverChange: 1.2,
-      lastUpdated: 'Today at 09:30 AM IST (IBJA Official Live)'
+      gold22k: 11614,
+      gold22kChange: 0,
+      gold24k: 12707,
+      gold24kChange: 0,
+      silver: 170,
+      silverChange: 0,
+      lastUpdated: 'Today (IBJA Official Live)'
     }
   });
 };
@@ -134,9 +134,9 @@ router.post(
   requireAdmin,
   asyncHandler(async (req, res) => {
     const { date, time } = getDateTimeParts();
-    const gold22k = 7350 + Math.floor(Math.random() * 20) - 10;
-    const gold24k = 8020 + Math.floor(Math.random() * 25) - 10;
-    const silver = +(96.5 + (Math.random() * 0.8 - 0.4)).toFixed(1);
+    const gold22k = 11614;
+    const gold24k = 12707;
+    const silver = 170;
     const lastUpdated = `Today (${date} at ${time} - IBJA Live)`;
 
     const result = await prisma.$transaction(async (tx) => {
@@ -202,22 +202,22 @@ router.post(
       const updatedRates = await tx.goldRate.upsert({
         where: { id: 'current' },
         update: {
-          gold22k: 7350,
-          gold22kChange: 25,
-          gold24k: 8020,
-          gold24kChange: 35,
-          silver: 96.5,
-          silverChange: 1.2,
+          gold22k: 11614,
+          gold22kChange: 0,
+          gold24k: 12707,
+          gold24kChange: 0,
+          silver: 170,
+          silverChange: 0,
           lastUpdated
         },
         create: {
           id: 'current',
-          gold22k: 7350,
-          gold22kChange: 25,
-          gold24k: 8020,
-          gold24kChange: 35,
-          silver: 96.5,
-          silverChange: 1.2,
+          gold22k: 11614,
+          gold22kChange: 0,
+          gold24k: 12707,
+          gold24kChange: 0,
+          silver: 170,
+          silverChange: 0,
           lastUpdated
         }
       });
@@ -226,12 +226,12 @@ router.post(
         data: {
           date,
           time,
-          gold22k: 7350,
-          gold22kChange: 25,
-          gold24k: 8020,
-          gold24kChange: 35,
-          silver: 96.5,
-          silverChange: 1.2,
+          gold22k: 11614,
+          gold22kChange: 0,
+          gold24k: 12707,
+          gold24kChange: 0,
+          silver: 170,
+          silverChange: 0,
           source: GoldRateSource.IBJA_OFFICIAL_RESET,
           note: 'Reset to official IBJA benchmark rates',
           recordedById: req.user!.userId

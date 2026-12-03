@@ -28,6 +28,32 @@ export interface GoldRates {
   lastUpdated: string;
 }
 
+export type GoldRateSource =
+  | 'Market Close'
+  | 'IBJA Live Sync'
+  | 'Admin Calibration'
+  | 'IBJA Official Reset';
+
+export interface GoldRateHistoryEntry {
+  id: string;
+  date: string; // YYYY-MM-DD
+  time: string; // e.g. '09:30 AM IST'
+  gold22k: number;
+  gold22kChange: number;
+  gold24k: number;
+  gold24kChange: number;
+  silver: number;
+  silverChange: number;
+  source: GoldRateSource;
+  note?: string;
+}
+
+export interface CartItem {
+  productId: string;
+  quantity: number;
+  addedAt: string;
+}
+
 export interface Category {
   id: string;
   name: string;
