@@ -52,7 +52,7 @@ const ScrollToTop = () => {
 // Public Layout Wrapper
 const PublicLayout = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-[#0C0A09] text-[#FBF7F0]">
+    <div className="min-h-screen flex flex-col bg-[#F5EFE6] text-black">
       <Navbar />
       <main className="flex-1">
         <Outlet />

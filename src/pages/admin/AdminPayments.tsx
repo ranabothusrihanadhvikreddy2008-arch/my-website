@@ -183,15 +183,15 @@ export const AdminPayments: React.FC = () => {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#261E15]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#DDD0BC]">
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4AF37]">
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] ">
             FINANCIAL AUDIT TRAIL
           </span>
-          <h1 className="text-2xl font-serif font-bold text-[#FBF7F0]">
+          <h1 className="text-2xl font-serif font-bold ">
             Transactions & Collections Register
           </h1>
-          <p className="text-xs text-[#9E9080] mt-0.5">
+          <p className="text-xs  mt-0.5">
             Real-time ledger of online gateway deposits and in-store bullion collections with printable GST vouchers and CSV export.
           </p>
         </div>
@@ -210,7 +210,7 @@ export const AdminPayments: React.FC = () => {
             variant="outline"
             size="sm"
             onClick={handleExportCSV}
-            icon={<FileSpreadsheet className="w-4 h-4 text-emerald-400" />}
+            icon={<FileSpreadsheet className="w-4 h-4 " />}
           >
             Export to CSV ({filteredPayments.length})
           </GoldButton>
@@ -219,38 +219,38 @@ export const AdminPayments: React.FC = () => {
 
       {/* KPI Stats (3 cols) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-[#14100D] border border-[#352B1E] p-4 rounded-sm space-y-1">
-          <span className="text-[10px] uppercase tracking-wider text-[#8A7E70] font-semibold">
+        <div className="bg-[#FAF6EE] border border-[#D2C3AB] p-4 rounded-sm space-y-1">
+          <span className="text-[10px] uppercase tracking-wider  font-semibold">
             Total Collections
           </span>
-          <div className="text-2xl font-serif font-bold text-[#E5B544]">
+          <div className="text-2xl font-serif font-bold ">
             ₹{(totalAmount / 100000).toFixed(2)} Lakhs
           </div>
-          <span className="text-[10px] text-emerald-400">
+          <span className="text-[10px] ">
             {totalSuccessful.length} Successful Deposits Logged
           </span>
         </div>
 
-        <div className="bg-[#14100D] border border-[#352B1E] p-4 rounded-sm space-y-1">
-          <span className="text-[10px] uppercase tracking-wider text-[#8A7E70] font-semibold">
+        <div className="bg-[#FAF6EE] border border-[#D2C3AB] p-4 rounded-sm space-y-1">
+          <span className="text-[10px] uppercase tracking-wider  font-semibold">
             Average Ticket Size
           </span>
-          <div className="text-2xl font-serif font-bold text-[#FBF7F0]">
+          <div className="text-2xl font-serif font-bold ">
             ₹{totalSuccessful.length ? Math.round(totalAmount / totalSuccessful.length).toLocaleString('en-IN') : '0'}
           </div>
-          <span className="text-[10px] text-[#A89D8F]">
+          <span className="text-[10px] ">
             Swarna Sanchay monthly benchmark
           </span>
         </div>
 
-        <div className="bg-[#14100D] border border-[#352B1E] p-4 rounded-sm space-y-1">
-          <span className="text-[10px] uppercase tracking-wider text-[#8A7E70] font-semibold">
+        <div className="bg-[#FAF6EE] border border-[#D2C3AB] p-4 rounded-sm space-y-1">
+          <span className="text-[10px] uppercase tracking-wider  font-semibold">
             Collection Channels
           </span>
-          <div className="text-sm font-semibold text-[#FBF7F0] pt-1">
+          <div className="text-sm font-semibold  pt-1">
             UPI (60%) • Cash (25%) • NetBanking/Card (15%)
           </div>
-          <span className="text-[10px] text-emerald-400">
+          <span className="text-[10px] ">
             Zero reconciliation discrepancies
           </span>
         </div>
@@ -264,9 +264,9 @@ export const AdminPayments: React.FC = () => {
             placeholder="Search receipt #, customer, txn ref, account..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-[#14100C] border border-[#352B1E] rounded-xs pl-8 pr-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+            className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs pl-8 pr-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
           />
-          <Search className="w-3.5 h-3.5 text-[#8A7E70] absolute left-2.5 top-3" />
+          <Search className="w-3.5 h-3.5  absolute left-2.5 top-3" />
         </div>
 
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
@@ -274,7 +274,7 @@ export const AdminPayments: React.FC = () => {
           <select
             value={methodFilter}
             onChange={(e) => setMethodFilter(e.target.value)}
-            className="bg-[#14100C] border border-[#352B1E] text-xs text-[#FBF7F0] px-3 py-2 rounded-xs focus:outline-none focus:border-[#E5B544]"
+            className="bg-[#FAF6EE] border border-[#D2C3AB] text-xs  px-3 py-2 rounded-xs focus:outline-none focus:border-[#E5B544]"
           >
             <option value="All">All Methods</option>
             <option value="UPI">UPI</option>
@@ -288,7 +288,7 @@ export const AdminPayments: React.FC = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-[#14100C] border border-[#352B1E] text-xs text-[#FBF7F0] px-3 py-2 rounded-xs focus:outline-none focus:border-[#E5B544]"
+            className="bg-[#FAF6EE] border border-[#D2C3AB] text-xs  px-3 py-2 rounded-xs focus:outline-none focus:border-[#E5B544]"
           >
             <option value="All">All Statuses</option>
             <option value="SUCCESS">SUCCESS</option>
@@ -300,7 +300,7 @@ export const AdminPayments: React.FC = () => {
           <select
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value)}
-            className="bg-[#14100C] border border-[#352B1E] text-xs text-[#FBF7F0] px-3 py-2 rounded-xs focus:outline-none focus:border-[#E5B544]"
+            className="bg-[#FAF6EE] border border-[#D2C3AB] text-xs  px-3 py-2 rounded-xs focus:outline-none focus:border-[#E5B544]"
           >
             <option value="All">All Dates</option>
             <option value="Today">Today Only</option>
@@ -310,10 +310,10 @@ export const AdminPayments: React.FC = () => {
       </div>
 
       {/* Table */}
-      <div className="bg-[#14100D] border border-[#2D2419] rounded-sm overflow-hidden shadow-xl">
+      <div className="bg-[#FAF6EE] border border-[#D2C3AB] rounded-sm overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#18130F] text-[#8A7E70] uppercase tracking-wider text-[10px] border-b border-[#261E15]">
+            <thead className="bg-[#EFE6D5]  uppercase tracking-wider text-[10px] border-b border-[#DDD0BC]">
               <tr>
                 <th className="py-3 px-4">Receipt #</th>
                 <th className="py-3 px-4">Customer</th>
@@ -326,56 +326,56 @@ export const AdminPayments: React.FC = () => {
                 <th className="py-3 px-4 text-right">Receipt Voucher</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#211A12] text-[#C5B8A8]">
+            <tbody className="divide-y divide-[#DDD0BC] ">
               {filteredPayments.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="py-12 text-center text-[#8A7E70]">
-                    <Receipt className="w-8 h-8 text-[#5E4A28] mx-auto mb-2 opacity-50" />
+                  <td colSpan={9} className="py-12 text-center ">
+                    <Receipt className="w-8 h-8  mx-auto mb-2 opacity-50" />
                     <p className="text-sm">No transaction records match your filters.</p>
                   </td>
                 </tr>
               ) : (
                 filteredPayments.map((pay) => (
-                  <tr key={pay.id} className="hover:bg-[#1A1612] transition-colors">
-                    <td className="py-3.5 px-4 font-mono font-bold text-[#D4AF37]">
+                  <tr key={pay.id} className="hover:bg-[#EFE6D5] transition-colors">
+                    <td className="py-3.5 px-4 font-mono font-bold ">
                       {pay.receiptNumber}
                     </td>
                     <td className="py-3.5 px-4">
-                      <div className="font-semibold text-[#FBF7F0]">{pay.customerName}</div>
-                      <div className="text-[10px] text-[#8A7E70]">{pay.customerPhone}</div>
+                      <div className="font-semibold ">{pay.customerName}</div>
+                      <div className="text-[10px] ">{pay.customerPhone}</div>
                     </td>
                     <td className="py-3.5 px-4 font-mono text-[11px]">
                       {pay.subscriptionNumber}
                     </td>
                     <td className="py-3.5 px-4">Month #{pay.installmentNumber}</td>
-                    <td className="py-3.5 px-4 font-mono font-bold text-[#FBF7F0]">
+                    <td className="py-3.5 px-4 font-mono font-bold ">
                       ₹{pay.amount.toLocaleString('en-IN')}
                     </td>
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-1.5">
-                        <span className="bg-[#1C1711] px-2 py-0.5 rounded border border-[#3A2E1F] text-[10px] font-mono text-[#D4AF37]">
+                        <span className="bg-[#EFE6D5] px-2 py-0.5 rounded border border-[#D2C3AB] text-[10px] font-mono ">
                           {pay.paymentMethod}
                         </span>
-                        <span className="text-[10px] text-[#8A7E70] font-mono truncate max-w-[120px]" title={pay.transactionRef}>
+                        <span className="text-[10px]  font-mono truncate max-w-[120px]" title={pay.transactionRef}>
                           {pay.transactionRef}
                         </span>
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-[11px] text-[#8A7E70]">
+                    <td className="py-3.5 px-4 text-[11px] ">
                       <div>{pay.date}</div>
-                      <div className="text-[10px] text-[#5A5043]">{pay.time}</div>
+                      <div className="text-[10px] ">{pay.time}</div>
                     </td>
                     <td className="py-3.5 px-4">
                       {pay.status === 'SUCCESS' ? (
-                        <span className="bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-xs">
+                        <span className="bg-[#E3EDE0]  border border-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-xs">
                           SUCCESS
                         </span>
                       ) : pay.status === 'PENDING' ? (
-                        <span className="bg-amber-950 text-amber-400 border border-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-xs">
+                        <span className="bg-[#EFE4CE]  border border-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-xs">
                           PENDING
                         </span>
                       ) : (
-                        <span className="bg-rose-950 text-rose-400 border border-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-xs">
+                        <span className="bg-[#F3DFDD]  border border-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-xs">
                           FAILED
                         </span>
                       )}
@@ -383,7 +383,7 @@ export const AdminPayments: React.FC = () => {
                     <td className="py-3.5 px-4 text-right">
                       <button
                         onClick={() => setSelectedReceipt(pay)}
-                        className="inline-flex items-center gap-1.5 bg-[#1F1710] hover:bg-[#2A2117] text-[#E5B544] border border-[#4D3A1F] px-2.5 py-1 rounded-xs text-[11px] font-semibold transition-colors"
+                        className="inline-flex items-center gap-1.5 bg-[#E5D8C3] hover:bg-[#E5D8C3]  border border-[#B89F72] px-2.5 py-1 rounded-xs text-[11px] font-semibold transition-colors"
                       >
                         <Receipt className="w-3.5 h-3.5" />
                         <span>View Voucher</span>
@@ -399,20 +399,20 @@ export const AdminPayments: React.FC = () => {
 
       {/* Record Payment Modal */}
       {isRecordModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-[#16120E] border border-[#5E4A28] rounded-sm max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-[#2D2419]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="bg-[#EFE6D5] border border-[#B89F72] rounded-sm max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D2C3AB]">
               <div>
-                <span className="text-[10px] font-bold text-[#E5B544] uppercase tracking-widest block">
+                <span className="text-[10px] font-bold  uppercase tracking-widest block">
                   CASH COUNTER & ONLINE LEDGER
                 </span>
-                <h3 className="font-serif text-xl font-bold text-[#FBF7F0]">
+                <h3 className="font-serif text-xl font-bold ">
                   Record Bullion Deposit / Payment
                 </h3>
               </div>
               <button
                 onClick={() => setIsRecordModalOpen(false)}
-                className="text-[#8A7E70] hover:text-[#FBF7F0] p-1"
+                className="  p-1"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -421,13 +421,13 @@ export const AdminPayments: React.FC = () => {
             <form onSubmit={handleRecordPaymentSubmit} className="space-y-4 text-xs">
               {/* Select Existing Subscriber or Custom */}
               <div>
-                <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                   Select Enrolled Scheme Subscriber
                 </label>
                 <select
                   value={selectedSubId}
                   onChange={(e) => handleSubscriberSelect(e.target.value)}
-                  className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                  className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                 >
                   <optgroup label="Active Scheme Members">
                     {subscriptions.map((sub) => (
@@ -443,7 +443,7 @@ export const AdminPayments: React.FC = () => {
               {/* Customer Name & Phone */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                  <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                     Customer Name
                   </label>
                   <input
@@ -451,12 +451,12 @@ export const AdminPayments: React.FC = () => {
                     value={formCustomerName}
                     onChange={(e) => setFormCustomerName(e.target.value)}
                     required
-                    className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                  <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                     Customer Phone
                   </label>
                   <input
@@ -464,7 +464,7 @@ export const AdminPayments: React.FC = () => {
                     value={formCustomerPhone}
                     onChange={(e) => setFormCustomerPhone(e.target.value)}
                     required
-                    className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                   />
                 </div>
               </div>
@@ -472,7 +472,7 @@ export const AdminPayments: React.FC = () => {
               {/* Account Number & Installment # */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                  <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                     Scheme Account #
                   </label>
                   <input
@@ -480,12 +480,12 @@ export const AdminPayments: React.FC = () => {
                     value={formSubNumber}
                     onChange={(e) => setFormSubNumber(e.target.value)}
                     required
-                    className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs font-mono text-[#D4AF37] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs font-mono  focus:outline-none focus:border-[#E5B544]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                  <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                     Instalment Month Number
                   </label>
                   <input
@@ -495,7 +495,7 @@ export const AdminPayments: React.FC = () => {
                     value={formInstallmentNum}
                     onChange={(e) => setFormInstallmentNum(Number(e.target.value))}
                     required
-                    className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                   />
                 </div>
               </div>
@@ -503,7 +503,7 @@ export const AdminPayments: React.FC = () => {
               {/* Amount & Payment Method */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                  <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                     Deposit Amount (INR)
                   </label>
                   <input
@@ -513,18 +513,18 @@ export const AdminPayments: React.FC = () => {
                     value={formAmount}
                     onChange={(e) => setFormAmount(Number(e.target.value))}
                     required
-                    className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs font-mono font-bold text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs font-mono font-bold  focus:outline-none focus:border-[#E5B544]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                  <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                     Payment Method
                   </label>
                   <select
                     value={formPaymentMethod}
                     onChange={(e) => setFormPaymentMethod(e.target.value as any)}
-                    className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                   >
                     <option value="Cash">Cash (Showroom Counter)</option>
                     <option value="UPI">UPI (GPay / PhonePe / QR)</option>
@@ -538,7 +538,7 @@ export const AdminPayments: React.FC = () => {
               {/* Reference & Status */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                  <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                     Transaction / Counter Ref #
                   </label>
                   <input
@@ -546,18 +546,18 @@ export const AdminPayments: React.FC = () => {
                     value={formTxnRef}
                     onChange={(e) => setFormTxnRef(e.target.value)}
                     required
-                    className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs font-mono text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs font-mono  focus:outline-none focus:border-[#E5B544]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                  <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                     Transaction Status
                   </label>
                   <select
                     value={formStatus}
                     onChange={(e) => setFormStatus(e.target.value as any)}
-                    className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                   >
                     <option value="SUCCESS">SUCCESS (Deposit Verified)</option>
                     <option value="PENDING">PENDING (Awaiting Clearance)</option>
@@ -568,36 +568,36 @@ export const AdminPayments: React.FC = () => {
               {/* Date & Time */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                  <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                     Payment Date
                   </label>
                   <input
                     type="date"
                     value={formDate}
                     onChange={(e) => setFormDate(e.target.value)}
-                    className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                  <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                     Payment Time
                   </label>
                   <input
                     type="text"
                     value={formTime}
                     onChange={(e) => setFormTime(e.target.value)}
-                    className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                   />
                 </div>
               </div>
 
               {/* Modal Buttons */}
-              <div className="pt-3 border-t border-[#2D2419] flex items-center justify-end gap-3">
+              <div className="pt-3 border-t border-[#D2C3AB] flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setIsRecordModalOpen(false)}
-                  className="px-4 py-2 bg-[#1A1612] border border-[#352B1E] text-[#C5B8A8] rounded-xs font-semibold"
+                  className="px-4 py-2 bg-[#EFE6D5] border border-[#D2C3AB]  rounded-xs font-semibold"
                 >
                   Cancel
                 </button>

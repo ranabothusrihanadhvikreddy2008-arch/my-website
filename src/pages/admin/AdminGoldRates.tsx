@@ -15,10 +15,10 @@ import { GoldRateTrendChart } from '../../components/common/GoldRateTrendChart';
 import { GoldRateHistoryEntry, GoldRateSource } from '../../data/types';
 
 const SOURCE_BADGE_CLASS: Record<GoldRateSource, string> = {
-  'Admin Calibration': 'bg-amber-950/70 text-[#E5B544] border-amber-700/60',
-  'IBJA Live Sync': 'bg-emerald-950/70 text-emerald-400 border-emerald-800/60',
-  'IBJA Official Reset': 'bg-sky-950/70 text-sky-300 border-sky-800/60',
-  'Market Close': 'bg-[#211A13] text-[#C4B5A5] border-[#3D3020]'
+  'Admin Calibration': 'bg-[#EFE4CE]  border-amber-700/60',
+  'IBJA Live Sync': 'bg-[#E3EDE0]  border-emerald-800/60',
+  'IBJA Official Reset': 'bg-[#EFE4CE]  border-sky-800/60',
+  'Market Close': 'bg-[#E5D8C3]  border-[#D2C3AB]'
 };
 
 const formatSignedChange = (value: number, decimals = 0) => {
@@ -188,15 +188,15 @@ export const AdminGoldRates: React.FC = () => {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Page Title */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#261E15]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#DDD0BC]">
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4AF37]">
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] ">
             BULLION DESK TERMINAL
           </span>
-          <h1 className="text-2xl font-serif font-bold text-[#FBF7F0]">
+          <h1 className="text-2xl font-serif font-bold ">
             Live Gold & Bullion Rate Management
           </h1>
-          <p className="text-xs text-[#9E9080] mt-0.5">
+          <p className="text-xs  mt-0.5">
             Calibrate official market board rates. Changes instantly update the top ticker, product catalog estimates, and scheme valuations.
           </p>
         </div>
@@ -205,7 +205,7 @@ export const AdminGoldRates: React.FC = () => {
           <button
             type="button"
             onClick={syncLiveDailyRates}
-            className="flex items-center gap-1.5 bg-[#1F1710] hover:bg-[#2A2016] text-[#D4AF37] border border-[#5E4A28] px-3 py-1.5 rounded-xs text-xs font-semibold transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 bg-[#E5D8C3] hover:bg-[#E5D8C3]  border border-[#B89F72] px-3 py-1.5 rounded-xs text-xs font-semibold transition-colors cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Sync Live IBJA</span>
@@ -214,7 +214,7 @@ export const AdminGoldRates: React.FC = () => {
           <button
             type="button"
             onClick={handleResetToIBJA}
-            className="flex items-center gap-1.5 bg-[#1C1611] hover:bg-[#281F17] text-[#A89D8F] hover:text-[#FBF7F0] border border-[#3A2E1F] px-3 py-1.5 rounded-xs text-xs font-semibold transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 bg-[#EFE6D5] hover:bg-[#E5D8C3]   border border-[#D2C3AB] px-3 py-1.5 rounded-xs text-xs font-semibold transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset to Official IBJA</span>
@@ -225,84 +225,84 @@ export const AdminGoldRates: React.FC = () => {
       {/* Live Market Cards (3 cols) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* 22K Gold */}
-        <div className="bg-[#16120E] border border-[#4D3A1F] rounded-sm p-5 space-y-3 relative overflow-hidden shadow-lg">
+        <div className="bg-[#EFE6D5] border border-[#B89F72] rounded-sm p-5 space-y-3 relative overflow-hidden shadow-lg">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+            <span className="text-xs font-bold uppercase tracking-wider ">
               22K Hallmarked Gold (916)
             </span>
             <span
               className={`text-[10px] border px-2 py-0.5 rounded-xs font-mono font-bold tabular-nums ${
                 goldRates.gold22kChange >= 0
-                  ? 'bg-emerald-950 text-emerald-400 border-emerald-800'
-                  : 'bg-rose-950 text-rose-400 border-rose-800'
+                  ? 'bg-[#E3EDE0]  border-emerald-800'
+                  : 'bg-[#F3DFDD]  border-rose-800'
               }`}
             >
               {formatSignedChange(goldRates.gold22kChange)} today
             </span>
           </div>
-          <div className="text-3xl font-serif font-bold text-[#FBF7F0] tabular-nums">
+          <div className="text-3xl font-serif font-bold  tabular-nums">
             ₹{goldRates.gold22k.toLocaleString('en-IN')}{' '}
-            <span className="text-xs font-sans text-[#8A7E70] font-normal">/ gram</span>
+            <span className="text-xs font-sans  font-normal">/ gram</span>
           </div>
-          <div className="pt-2 border-t border-[#261E15] text-[11px] text-[#A89D8F] flex justify-between">
+          <div className="pt-2 border-t border-[#DDD0BC] text-[11px]  flex justify-between">
             <span>8 Grams (1 Sovereign):</span>
-            <strong className="text-[#FBF7F0] tabular-nums">
+            <strong className=" tabular-nums">
               ₹{(goldRates.gold22k * 8).toLocaleString('en-IN')}
             </strong>
           </div>
         </div>
 
         {/* 24K Pure Gold */}
-        <div className="bg-[#16120E] border border-[#4D3A1F] rounded-sm p-5 space-y-3 relative overflow-hidden shadow-lg">
+        <div className="bg-[#EFE6D5] border border-[#B89F72] rounded-sm p-5 space-y-3 relative overflow-hidden shadow-lg">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+            <span className="text-xs font-bold uppercase tracking-wider ">
               24K 99.9% Pure Bullion (999)
             </span>
             <span
               className={`text-[10px] border px-2 py-0.5 rounded-xs font-mono font-bold tabular-nums ${
                 goldRates.gold24kChange >= 0
-                  ? 'bg-emerald-950 text-emerald-400 border-emerald-800'
-                  : 'bg-rose-950 text-rose-400 border-rose-800'
+                  ? 'bg-[#E3EDE0]  border-emerald-800'
+                  : 'bg-[#F3DFDD]  border-rose-800'
               }`}
             >
               {formatSignedChange(goldRates.gold24kChange)} today
             </span>
           </div>
-          <div className="text-3xl font-serif font-bold text-[#FBF7F0] tabular-nums">
+          <div className="text-3xl font-serif font-bold  tabular-nums">
             ₹{goldRates.gold24k.toLocaleString('en-IN')}{' '}
-            <span className="text-xs font-sans text-[#8A7E70] font-normal">/ gram</span>
+            <span className="text-xs font-sans  font-normal">/ gram</span>
           </div>
-          <div className="pt-2 border-t border-[#261E15] text-[11px] text-[#A89D8F] flex justify-between">
+          <div className="pt-2 border-t border-[#DDD0BC] text-[11px]  flex justify-between">
             <span>10 Grams Bullion Bar:</span>
-            <strong className="text-[#FBF7F0] tabular-nums">
+            <strong className=" tabular-nums">
               ₹{(goldRates.gold24k * 10).toLocaleString('en-IN')}
             </strong>
           </div>
         </div>
 
         {/* 999 Fine Silver */}
-        <div className="bg-[#16120E] border border-[#4D3A1F] rounded-sm p-5 space-y-3 relative overflow-hidden shadow-lg">
+        <div className="bg-[#EFE6D5] border border-[#B89F72] rounded-sm p-5 space-y-3 relative overflow-hidden shadow-lg">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+            <span className="text-xs font-bold uppercase tracking-wider ">
               999 Fine Pure Silver
             </span>
             <span
               className={`text-[10px] border px-2 py-0.5 rounded-xs font-mono font-bold tabular-nums ${
                 goldRates.silverChange >= 0
-                  ? 'bg-emerald-950 text-emerald-400 border-emerald-800'
-                  : 'bg-rose-950 text-rose-400 border-rose-800'
+                  ? 'bg-[#E3EDE0]  border-emerald-800'
+                  : 'bg-[#F3DFDD]  border-rose-800'
               }`}
             >
               {formatSignedChange(goldRates.silverChange, 2)} today
             </span>
           </div>
-          <div className="text-3xl font-serif font-bold text-[#FBF7F0] tabular-nums">
+          <div className="text-3xl font-serif font-bold  tabular-nums">
             ₹{goldRates.silver.toFixed(2)}{' '}
-            <span className="text-xs font-sans text-[#8A7E70] font-normal">/ gram</span>
+            <span className="text-xs font-sans  font-normal">/ gram</span>
           </div>
-          <div className="pt-2 border-t border-[#261E15] text-[11px] text-[#A89D8F] flex justify-between">
+          <div className="pt-2 border-t border-[#DDD0BC] text-[11px]  flex justify-between">
             <span>1 Kilogram Silver Bar:</span>
-            <strong className="text-[#FBF7F0] tabular-nums">
+            <strong className=" tabular-nums">
               ₹{(goldRates.silver * 1000).toLocaleString('en-IN')}
             </strong>
           </div>
@@ -312,15 +312,15 @@ export const AdminGoldRates: React.FC = () => {
       {/* Rate Calibration Form & Sandbox Calculator Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Edit Form (7 cols) */}
-        <div className="lg:col-span-7 bg-[#14100D] border border-[#352B1E] rounded-sm p-6 sm:p-8 space-y-6 shadow-xl">
-          <div className="flex items-center justify-between pb-3 border-b border-[#261E15]">
+        <div className="lg:col-span-7 bg-[#FAF6EE] border border-[#D2C3AB] rounded-sm p-6 sm:p-8 space-y-6 shadow-xl">
+          <div className="flex items-center justify-between pb-3 border-b border-[#DDD0BC]">
             <div className="flex items-center gap-2">
-              <Coins className="w-4 h-4 text-[#E5B544]" />
-              <h3 className="font-serif text-lg font-bold text-[#FBF7F0]">
+              <Coins className="w-4 h-4 " />
+              <h3 className="font-serif text-lg font-bold ">
                 Calibrate Current Bullion Board Rates
               </h3>
             </div>
-            <span className="text-[11px] text-[#8A7E70] flex items-center gap-1 font-mono">
+            <span className="text-[11px]  flex items-center gap-1 font-mono">
               <Clock className="w-3 h-3" />
               <span>{goldRates.lastUpdated}</span>
             </span>
@@ -328,32 +328,32 @@ export const AdminGoldRates: React.FC = () => {
 
           <form onSubmit={handleSaveRates} className="space-y-6">
             {/* 22K Inputs */}
-            <div className="bg-[#18130E] border border-[#2B2317] p-4 rounded-xs space-y-3">
-              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider block">
+            <div className="bg-[#EFE6D5] border border-[#D2C3AB] p-4 rounded-xs space-y-3">
+              <span className="text-xs font-bold  uppercase tracking-wider block">
                 22 Karat (916 Hallmarked) Gold
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                  <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                     Rate per Gram (₹)
                   </label>
                   <input
                     type="number"
                     value={form22k}
                     onChange={(e) => setForm22k(Number(e.target.value))}
-                    className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-sm font-mono text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-sm font-mono  focus:outline-none focus:border-[#E5B544]"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                  <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                     Daily Fluctuation (₹)
                   </label>
                   <input
                     type="number"
                     value={form22kChange}
                     onChange={(e) => setForm22kChange(Number(e.target.value))}
-                    className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-sm font-mono text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-sm font-mono  focus:outline-none focus:border-[#E5B544]"
                     required
                   />
                 </div>
@@ -361,32 +361,32 @@ export const AdminGoldRates: React.FC = () => {
             </div>
 
             {/* 24K Inputs */}
-            <div className="bg-[#18130E] border border-[#2B2317] p-4 rounded-xs space-y-3">
-              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider block">
+            <div className="bg-[#EFE6D5] border border-[#D2C3AB] p-4 rounded-xs space-y-3">
+              <span className="text-xs font-bold  uppercase tracking-wider block">
                 24 Karat (999 Pure Bullion) Gold
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                  <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                     Rate per Gram (₹)
                   </label>
                   <input
                     type="number"
                     value={form24k}
                     onChange={(e) => setForm24k(Number(e.target.value))}
-                    className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-sm font-mono text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-sm font-mono  focus:outline-none focus:border-[#E5B544]"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                  <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                     Daily Fluctuation (₹)
                   </label>
                   <input
                     type="number"
                     value={form24kChange}
                     onChange={(e) => setForm24kChange(Number(e.target.value))}
-                    className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-sm font-mono text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-sm font-mono  focus:outline-none focus:border-[#E5B544]"
                     required
                   />
                 </div>
@@ -394,13 +394,13 @@ export const AdminGoldRates: React.FC = () => {
             </div>
 
             {/* Silver Inputs */}
-            <div className="bg-[#18130E] border border-[#2B2317] p-4 rounded-xs space-y-3">
-              <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider block">
+            <div className="bg-[#EFE6D5] border border-[#D2C3AB] p-4 rounded-xs space-y-3">
+              <span className="text-xs font-bold  uppercase tracking-wider block">
                 999 Fine Pure Silver
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                  <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                     Rate per Gram (₹)
                   </label>
                   <input
@@ -408,12 +408,12 @@ export const AdminGoldRates: React.FC = () => {
                     step="0.01"
                     value={formSilver}
                     onChange={(e) => setFormSilver(Number(e.target.value))}
-                    className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-sm font-mono text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-sm font-mono  focus:outline-none focus:border-[#E5B544]"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                  <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                     Daily Fluctuation (₹)
                   </label>
                   <input
@@ -421,7 +421,7 @@ export const AdminGoldRates: React.FC = () => {
                     step="0.1"
                     value={formSilverChange}
                     onChange={(e) => setFormSilverChange(Number(e.target.value))}
-                    className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-sm font-mono text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-sm font-mono  focus:outline-none focus:border-[#E5B544]"
                     required
                   />
                 </div>
@@ -429,7 +429,7 @@ export const AdminGoldRates: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+              <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                 Audit Note (Optional)
               </label>
               <input
@@ -437,7 +437,7 @@ export const AdminGoldRates: React.FC = () => {
                 value={calibrationNote}
                 onChange={(e) => setCalibrationNote(e.target.value)}
                 placeholder="e.g., Afternoon IBJA desk adjustment for Hyderabad & Bengaluru"
-                className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] placeholder:text-[#6E6254] focus:outline-none focus:border-[#E5B544]"
+                className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  placeholder:text-black/60 focus:outline-none focus:border-[#E5B544]"
               />
             </div>
 
@@ -450,21 +450,21 @@ export const AdminGoldRates: React.FC = () => {
         </div>
 
         {/* Right Column: Live Price Simulator Sandbox (5 cols) */}
-        <div className="lg:col-span-5 bg-[#14100D] border border-[#352B1E] rounded-sm p-6 sm:p-8 space-y-6 shadow-xl">
-          <div className="flex items-center gap-2 pb-3 border-b border-[#261E15]">
-            <Calculator className="w-4 h-4 text-[#E5B544]" />
-            <h3 className="font-serif text-lg font-bold text-[#FBF7F0]">
+        <div className="lg:col-span-5 bg-[#FAF6EE] border border-[#D2C3AB] rounded-sm p-6 sm:p-8 space-y-6 shadow-xl">
+          <div className="flex items-center gap-2 pb-3 border-b border-[#DDD0BC]">
+            <Calculator className="w-4 h-4 " />
+            <h3 className="font-serif text-lg font-bold ">
               Instant Valuation Sandbox
             </h3>
           </div>
 
-          <p className="text-xs text-[#9E9080]">
+          <p className="text-xs ">
             Simulate exact retail price calculations using currently active calibrated board rates.
           </p>
 
           <div className="space-y-4">
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+              <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                 Metal / Purity
               </label>
               <div className="grid grid-cols-3 gap-2">
@@ -475,8 +475,8 @@ export const AdminGoldRates: React.FC = () => {
                     onClick={() => setCalcPurity(p)}
                     className={`py-1.5 text-xs font-semibold rounded-xs border transition-colors ${
                       calcPurity === p
-                        ? 'bg-[#2E2214] text-[#E5B544] border-[#E5B544]'
-                        : 'bg-[#18130E] text-[#A89D8F] border-[#2D2419]'
+                        ? 'bg-[#E5D8C3]  border-[#E5B544]'
+                        : 'bg-[#EFE6D5]  border-[#D2C3AB]'
                     }`}
                   >
                     {p}
@@ -486,19 +486,19 @@ export const AdminGoldRates: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+              <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                 Gross Net Weight (Grams)
               </label>
               <input
                 type="number"
                 value={calcWeight}
                 onChange={(e) => setCalcWeight(Number(e.target.value))}
-                className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs font-mono text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs font-mono  focus:outline-none focus:border-[#E5B544]"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+              <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                 Making / Wastage Charge ({calcMaking}%)
               </label>
               <input
@@ -512,22 +512,22 @@ export const AdminGoldRates: React.FC = () => {
             </div>
 
             {/* Calculated Breakdown Card */}
-            <div className="bg-[#1A1510] border border-[#4A3B24] p-4 rounded-xs space-y-2 text-xs">
-              <div className="flex justify-between text-[#A89D8F]">
+            <div className="bg-[#EFE6D5] border border-[#B89F72] p-4 rounded-xs space-y-2 text-xs">
+              <div className="flex justify-between ">
                 <span>Metal Purity Value ({calcWeight}g @ ₹{currentRate}):</span>
                 <span>₹{rawMetalValue.toLocaleString('en-IN')}</span>
               </div>
-              <div className="flex justify-between text-[#A89D8F]">
+              <div className="flex justify-between ">
                 <span>Making Charges ({calcMaking}% VA):</span>
                 <span>₹{makingValue.toLocaleString('en-IN')}</span>
               </div>
-              <div className="flex justify-between text-[#A89D8F]">
+              <div className="flex justify-between ">
                 <span>GST (3% Indian Bullion Tax):</span>
                 <span>₹{gst.toLocaleString('en-IN')}</span>
               </div>
-              <div className="pt-2 border-t border-[#352B1E] flex justify-between items-center text-sm font-bold text-[#FBF7F0]">
-                <span className="text-[#E5B544]">Approx Retail Price:</span>
-                <span className="text-lg font-serif text-[#E5B544]">
+              <div className="pt-2 border-t border-[#D2C3AB] flex justify-between items-center text-sm font-bold ">
+                <span className="">Approx Retail Price:</span>
+                <span className="text-lg font-serif ">
                   ₹{grandTotal.toLocaleString('en-IN')}
                 </span>
               </div>
@@ -537,19 +537,19 @@ export const AdminGoldRates: React.FC = () => {
       </div>
 
       {/* Bullion Rate History & Audit Log */}
-      <section className="bg-[#14100D] border border-[#352B1E] rounded-sm p-6 sm:p-8 space-y-6 shadow-xl">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#261E15]">
+      <section className="bg-[#FAF6EE] border border-[#D2C3AB] rounded-sm p-6 sm:p-8 space-y-6 shadow-xl">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#DDD0BC]">
           <div>
             <div className="flex items-center gap-2">
-              <History className="w-4 h-4 text-[#E5B544]" />
-              <h2 className="font-serif text-lg font-bold text-[#FBF7F0]">
+              <History className="w-4 h-4 " />
+              <h2 className="font-serif text-lg font-bold ">
                 Bullion Rate History & Calibration Log
               </h2>
-              <span className="text-[10px] font-mono bg-[#1E1711] text-[#D4AF37] border border-[#4A3B24] px-2 py-0.5 rounded-xs">
+              <span className="text-[10px] font-mono bg-[#E5D8C3]  border border-[#B89F72] px-2 py-0.5 rounded-xs">
                 {goldRateHistory.length} records
               </span>
             </div>
-            <p className="text-xs text-[#9E9080] mt-1">
+            <p className="text-xs  mt-1">
               Historical benchmark trend and full audit trail of manual calibrations, IBJA live syncs, and resets.
             </p>
           </div>
@@ -558,7 +558,7 @@ export const AdminGoldRates: React.FC = () => {
             <button
               type="button"
               onClick={handleExportHistoryCsv}
-              className="inline-flex items-center gap-1.5 bg-[#1C1611] hover:bg-[#281F17] text-[#E5B544] border border-[#5E4A28] px-3 py-1.5 rounded-xs text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-[#EFE6D5] hover:bg-[#E5D8C3]  border border-[#B89F72] px-3 py-1.5 rounded-xs text-xs font-semibold transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export CSV</span>
@@ -566,7 +566,7 @@ export const AdminGoldRates: React.FC = () => {
             <button
               type="button"
               onClick={resetRateHistory}
-              className="inline-flex items-center gap-1.5 bg-[#1C1611] hover:bg-[#281F17] text-[#A89D8F] hover:text-[#FBF7F0] border border-[#3A2E1F] px-3 py-1.5 rounded-xs text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-[#EFE6D5] hover:bg-[#E5D8C3]   border border-[#D2C3AB] px-3 py-1.5 rounded-xs text-xs font-semibold transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Restore Baseline Log</span>
@@ -580,13 +580,13 @@ export const AdminGoldRates: React.FC = () => {
         {/* Search & Source Filter */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
           <div className="relative flex-1 max-w-sm">
-            <Search className="w-3.5 h-3.5 text-[#8A7E70] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5  absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               value={historySearch}
               onChange={(e) => setHistorySearch(e.target.value)}
               placeholder="Search date, rate, or calibration note..."
-              className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs pl-8 pr-3 py-1.5 text-xs text-[#FBF7F0] placeholder:text-[#6E6254] focus:outline-none focus:border-[#E5B544]"
+              className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs pl-8 pr-3 py-1.5 text-xs  placeholder:text-black/60 focus:outline-none focus:border-[#E5B544]"
             />
           </div>
 
@@ -600,8 +600,8 @@ export const AdminGoldRates: React.FC = () => {
                 onClick={() => setSourceFilter(src)}
                 className={`px-2.5 py-1 rounded-xs text-[11px] font-semibold border transition-colors cursor-pointer ${
                   sourceFilter === src
-                    ? 'bg-[#2E2214] text-[#E5B544] border-[#E5B544]'
-                    : 'bg-[#18130E] text-[#A89D8F] border-[#2D2419] hover:text-[#FBF7F0]'
+                    ? 'bg-[#E5D8C3]  border-[#E5B544]'
+                    : 'bg-[#EFE6D5]  border-[#D2C3AB] '
                 }`}
               >
                 {src}
@@ -611,10 +611,10 @@ export const AdminGoldRates: React.FC = () => {
         </div>
 
         {/* History Table */}
-        <div className="overflow-x-auto border border-[#2B2317] rounded-xs">
+        <div className="overflow-x-auto border border-[#D2C3AB] rounded-xs">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#18130E] border-b border-[#2B2317] text-[11px] uppercase tracking-wider text-[#A89D8F]">
+              <tr className="bg-[#EFE6D5] border-b border-[#D2C3AB] text-[11px] uppercase tracking-wider ">
                 <th scope="col" className="py-3 px-4 font-semibold">Date & Time</th>
                 <th scope="col" className="py-3 px-4 font-semibold">Source</th>
                 <th scope="col" className="py-3 px-4 font-semibold text-right">22K (916)</th>
@@ -624,13 +624,13 @@ export const AdminGoldRates: React.FC = () => {
                 <th scope="col" className="py-3 px-4 font-semibold text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#231B13]">
+            <tbody className="divide-y divide-[#DDD0BC]">
               {filteredHistory.length > 0 ? (
                 filteredHistory.map((entry) => (
-                  <tr key={entry.id} className="hover:bg-[#19140F] transition-colors">
+                  <tr key={entry.id} className="hover:bg-[#EFE6D5] transition-colors">
                     <td className="py-3 px-4 whitespace-nowrap">
-                      <div className="font-mono font-semibold text-[#FBF7F0] tabular-nums">{entry.date}</div>
-                      <div className="text-[11px] text-[#8A7E70] font-mono">{entry.time}</div>
+                      <div className="font-mono font-semibold  tabular-nums">{entry.date}</div>
+                      <div className="text-[11px]  font-mono">{entry.time}</div>
                     </td>
                     <td className="py-3 px-4 whitespace-nowrap">
                       <span
@@ -640,49 +640,49 @@ export const AdminGoldRates: React.FC = () => {
                       </span>
                     </td>
                     <td className="py-3 px-4 text-right whitespace-nowrap font-mono tabular-nums">
-                      <div className="text-[#FBF7F0] font-semibold">
+                      <div className=" font-semibold">
                         ₹{entry.gold22k.toLocaleString('en-IN')}
                       </div>
                       <div
                         className={`text-[10px] ${
-                          entry.gold22kChange >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                          entry.gold22kChange >= 0 ? '' : ''
                         }`}
                       >
                         {formatSignedChange(entry.gold22kChange)}
                       </div>
                     </td>
                     <td className="py-3 px-4 text-right whitespace-nowrap font-mono tabular-nums">
-                      <div className="text-[#FBF7F0] font-semibold">
+                      <div className=" font-semibold">
                         ₹{entry.gold24k.toLocaleString('en-IN')}
                       </div>
                       <div
                         className={`text-[10px] ${
-                          entry.gold24kChange >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                          entry.gold24kChange >= 0 ? '' : ''
                         }`}
                       >
                         {formatSignedChange(entry.gold24kChange)}
                       </div>
                     </td>
                     <td className="py-3 px-4 text-right whitespace-nowrap font-mono tabular-nums">
-                      <div className="text-[#FBF7F0] font-semibold">
+                      <div className=" font-semibold">
                         ₹{entry.silver.toFixed(2)}
                       </div>
                       <div
                         className={`text-[10px] ${
-                          entry.silverChange >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                          entry.silverChange >= 0 ? '' : ''
                         }`}
                       >
                         {formatSignedChange(entry.silverChange, 2)}
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-[#9E9080] max-w-xs">
+                    <td className="py-3 px-4  max-w-xs">
                       {entry.note || '—'}
                     </td>
                     <td className="py-3 px-4 text-right whitespace-nowrap">
                       <button
                         type="button"
                         onClick={() => handleRestoreSnapshot(entry)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xs bg-[#1E1710] hover:bg-[#2E2214] text-[#D4AF37] border border-[#4A3B24] text-[11px] font-semibold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xs bg-[#E5D8C3] hover:bg-[#E5D8C3]  border border-[#B89F72] text-[11px] font-semibold transition-colors cursor-pointer"
                         title={`Restore rates from ${entry.date}`}
                       >
                         <RotateCcw className="w-3 h-3" />
@@ -693,7 +693,7 @@ export const AdminGoldRates: React.FC = () => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-[#8A7E70]">
+                  <td colSpan={7} className="py-8 text-center ">
                     No rate history entries match your current filter.
                   </td>
                 </tr>

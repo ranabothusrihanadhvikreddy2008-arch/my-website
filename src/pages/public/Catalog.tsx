@@ -32,6 +32,7 @@ export const Catalog: React.FC = () => {
   const [selectedPriceRange, setSelectedPriceRange] = useState<string[]>([]);
   const [selectedOccasion, setSelectedOccasion] = useState<string>('All');
   const [selectedCraftsmanship, setSelectedCraftsmanship] = useState<string[]>([]);
+  const [selectedAvailability, setSelectedAvailability] = useState<'All' | 'inStock' | 'outOfStock'>('All');
   const [sortBy, setSortBy] = useState('popularity');
   const [currentPage, setCurrentPage] = useState(1);
   const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
@@ -47,6 +48,7 @@ export const Catalog: React.FC = () => {
     setSelectedPriceRange([]);
     setSelectedOccasion('All');
     setSelectedCraftsmanship([]);
+    setSelectedAvailability('All');
     setSortBy('popularity');
     setCurrentPage(1);
   };
@@ -154,6 +156,14 @@ export const Catalog: React.FC = () => {
         return false;
       }
 
+      // Stock Availability
+      if (selectedAvailability === 'inStock' && !product.inStock) {
+        return false;
+      }
+      if (selectedAvailability === 'outOfStock' && product.inStock) {
+        return false;
+      }
+
       return true;
     }).sort((a, b) => {
       const priceA = calculateProductPrice(a).total;
@@ -173,6 +183,7 @@ export const Catalog: React.FC = () => {
     selectedPriceRange,
     selectedOccasion,
     selectedCraftsmanship,
+    selectedAvailability,
     sortBy,
     goldRates
   ]);
@@ -212,22 +223,22 @@ export const Catalog: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0C0A09] text-[#FBF7F0]">
+    <div className="min-h-screen bg-[#F5EFE6] ">
       {/* 1. Live Gold Rate Sub-banner (Screen 2 Match) */}
-      <div className="bg-[#14100C] border-b border-[#2D2419] py-2.5 px-4 sm:px-6">
+      <div className="bg-[#FAF6EE] border-b border-[#D2C3AB] py-2.5 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div>
-            <span className="font-semibold text-[#E5B544]">
+            <span className="font-semibold ">
               Live Gold Rate Today: ₹{goldRates.gold22k.toLocaleString('en-IN')}/g (22K 916) | ₹{goldRates.gold24k.toLocaleString('en-IN')}/g (24K 999)
             </span>
-            <p className="text-[11px] text-[#9E9080] mt-0.5">
+            <p className="text-[11px]  mt-0.5">
               All catalog prices are dynamically calculated with transparent making charges and BIS Hallmark guarantee.
             </p>
           </div>
 
           <button
             onClick={() => setIsCalculatorOpen(true)}
-            className="self-start sm:self-auto bg-[#E5B544] hover:bg-[#F3C658] text-[#0C0A09] text-[11px] font-bold px-3 py-1.5 rounded-xs uppercase tracking-wider transition-colors shrink-0"
+            className="self-start sm:self-auto bg-[#E5B544] hover:bg-[#F3C658]  text-[11px] font-bold px-3 py-1.5 rounded-xs uppercase tracking-wider transition-colors shrink-0"
           >
             View Rate Break...
           </button>
@@ -235,19 +246,19 @@ export const Catalog: React.FC = () => {
       </div>
 
       {/* 2. Page Header & PDF Brochure (Screen 2 Match) */}
-      <div className="py-8 border-b border-[#261E15] px-4 sm:px-6 lg:px-8">
+      <div className="py-8 border-b border-[#DDD0BC] px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#FBF7F0] tracking-wide">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold  tracking-wide">
               Curated Royal Collections
             </h1>
-            <p className="text-xs sm:text-sm text-[#B3A696] mt-2 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm  mt-2 max-w-2xl leading-relaxed">
               Handcrafted South Indian temple jewellery, antique kadas, bridal harams, and fine gold ornaments.
             </p>
             <div className="mt-4">
               <button
                 onClick={handleDownloadBrochure}
-                className="inline-flex items-center gap-2 bg-[#1A1612] hover:bg-[#251F19] text-[#D4AF37] border border-[#5E4A28] px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-xs transition-colors"
+                className="inline-flex items-center gap-2 bg-[#EFE6D5] hover:bg-[#E5D8C3]  border border-[#B89F72] px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-xs transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download PDF Brochure</span>
@@ -258,7 +269,7 @@ export const Catalog: React.FC = () => {
       </div>
 
       {/* 3. Search Bar & Quick Category Filters (Screen 2 Match) */}
-      <div className="py-5 bg-[#100D0B] border-b border-[#261E15] px-4 sm:px-6 lg:px-8">
+      <div className="py-5 bg-[#FAF6EE] border-b border-[#DDD0BC] px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-4">
           {/* Big Search Bar */}
           <div className="relative">
@@ -267,9 +278,9 @@ export const Catalog: React.FC = () => {
               placeholder="Search bangles, temple sets, kadas, chokers, necklaces, rings..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#18130F] border border-[#3A2E1F] rounded-xs pl-11 pr-4 py-3 text-sm text-[#FBF7F0] placeholder-[#7A6E60] focus:outline-none focus:border-[#E5B544] transition-colors"
+              className="w-full bg-[#EFE6D5] border border-[#D2C3AB] rounded-xs pl-11 pr-4 py-3 text-sm  placeholder:text-black/60 focus:outline-none focus:border-[#E5B544] transition-colors"
             />
-            <Search className="w-5 h-5 text-[#8A7E70] absolute left-3.5 top-3.5" />
+            <Search className="w-5 h-5  absolute left-3.5 top-3.5" />
           </div>
 
           {/* Quick Category Dropdown Pills */}
@@ -287,8 +298,8 @@ export const Catalog: React.FC = () => {
                 onClick={() => setSelectedCategory(cat.value)}
                 className={`px-3.5 py-1.5 rounded-xs font-semibold uppercase tracking-wider transition-colors shrink-0 flex items-center gap-1.5 border ${
                   selectedCategory === cat.value
-                    ? 'bg-[#E5B544] text-[#0C0A09] border-[#E5B544]'
-                    : 'bg-[#18130F] text-[#A89D8F] border-[#302619] hover:border-[#6E5325]'
+                    ? 'bg-[#E5B544]  border-[#E5B544]'
+                    : 'bg-[#EFE6D5]  border-[#D2C3AB] hover:border-[#B89F72]'
                 }`}
               >
                 <span>{cat.label}</span>
@@ -302,24 +313,24 @@ export const Catalog: React.FC = () => {
       {/* 4. Main Body: Left Sidebar Filters + Product Grid (Screen 2 Match) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Controls Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#261E15] mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#DDD0BC] mb-8">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4AF37] block">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em]  block">
               Explore Gold Masterpieces
             </span>
-            <h2 className="text-sm font-semibold tracking-wider text-[#C4B5A5] uppercase mt-0.5">
+            <h2 className="text-sm font-semibold tracking-wider  uppercase mt-0.5">
               SHOWING {paginatedProducts.length} OF {filteredProducts.length} EXCLUSIVE HALLMARKED DESIGNS
             </h2>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 text-xs text-[#A89D8F]">
+            <div className="flex items-center gap-2 text-xs ">
               <span className="uppercase tracking-wider font-semibold">SORT BY:</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
                 aria-label="Sort products by"
-                className="bg-[#18130F] border border-[#3A2E1F] text-[#FBF7F0] text-xs rounded-xs px-2.5 py-1.5 focus:outline-none focus:border-[#E5B544]"
+                className="bg-[#EFE6D5] border border-[#D2C3AB]  text-xs rounded-xs px-2.5 py-1.5 focus:outline-none focus:border-[#E5B544]"
               >
                 <option value="popularity">Popularity</option>
                 <option value="price-low">Price: Low to High</option>
@@ -334,14 +345,14 @@ export const Catalog: React.FC = () => {
         {/* 2 Columns: Sidebar + Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Sidebar Filters (Screen 2 Match) */}
-          <aside className="lg:col-span-3 bg-[#14100C] border border-[#2D2419] rounded-sm p-5 space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#261E15]">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#FBF7F0]">
+          <aside className="lg:col-span-3 bg-[#FAF6EE] border border-[#D2C3AB] rounded-sm p-5 space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#DDD0BC]">
+              <span className="text-xs font-bold uppercase tracking-wider ">
                 Filter Selection
               </span>
               <button
                 onClick={handleResetFilters}
-                className="text-xs text-[#E5B544] hover:underline font-semibold uppercase tracking-wider flex items-center gap-1"
+                className="text-xs  hover:underline font-semibold uppercase tracking-wider flex items-center gap-1"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>RESET ALL</span>
@@ -350,7 +361,7 @@ export const Catalog: React.FC = () => {
 
             {/* GOLD PURITY (BIS) */}
             <div className="space-y-2.5">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#C4B5A5]">
+              <h4 className="text-xs font-bold uppercase tracking-wider ">
                 GOLD PURITY (BIS)
               </h4>
               <div className="space-y-2 text-xs">
@@ -365,19 +376,19 @@ export const Catalog: React.FC = () => {
                         type="checkbox"
                         checked={selectedPurity.includes(item.value)}
                         onChange={() => toggleArrayFilter(selectedPurity, setSelectedPurity, item.value)}
-                        className="rounded-xs accent-[#E5B544] bg-[#120F0D] border-[#3A2E1F]"
+                        className="rounded-xs accent-[#E5B544] bg-[#FAF6EE] border-[#D2C3AB]"
                       />
-                      <span className="text-[#A89D8F] group-hover:text-[#FBF7F0]">{item.label}</span>
+                      <span className=" ">{item.label}</span>
                     </div>
-                    <span className="text-[10px] text-[#6E5D4B]">{item.count}</span>
+                    <span className="text-[10px] ">{item.count}</span>
                   </label>
                 ))}
               </div>
             </div>
 
             {/* NET WEIGHT (GRAMS) */}
-            <div className="space-y-2.5 pt-4 border-t border-[#261E15]">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#C4B5A5]">
+            <div className="space-y-2.5 pt-4 border-t border-[#DDD0BC]">
+              <h4 className="text-xs font-bold uppercase tracking-wider ">
                 NET WEIGHT (GRAMS)
               </h4>
               <div className="space-y-2 text-xs">
@@ -394,19 +405,19 @@ export const Catalog: React.FC = () => {
                         type="checkbox"
                         checked={selectedWeightRange.includes(item.value)}
                         onChange={() => toggleArrayFilter(selectedWeightRange, setSelectedWeightRange, item.value)}
-                        className="rounded-xs accent-[#E5B544] bg-[#120F0D] border-[#3A2E1F]"
+                        className="rounded-xs accent-[#E5B544] bg-[#FAF6EE] border-[#D2C3AB]"
                       />
-                      <span className="text-[#A89D8F] group-hover:text-[#FBF7F0]">{item.label}</span>
+                      <span className=" ">{item.label}</span>
                     </div>
-                    <span className="text-[10px] text-[#6E5D4B]">{item.count}</span>
+                    <span className="text-[10px] ">{item.count}</span>
                   </label>
                 ))}
               </div>
             </div>
 
             {/* PRICE RANGE (₹) */}
-            <div className="space-y-2.5 pt-4 border-t border-[#261E15]">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#C4B5A5]">
+            <div className="space-y-2.5 pt-4 border-t border-[#DDD0BC]">
+              <h4 className="text-xs font-bold uppercase tracking-wider ">
                 PRICE RANGE (₹)
               </h4>
               <div className="space-y-2 text-xs">
@@ -423,19 +434,19 @@ export const Catalog: React.FC = () => {
                         type="checkbox"
                         checked={selectedPriceRange.includes(item.value)}
                         onChange={() => toggleArrayFilter(selectedPriceRange, setSelectedPriceRange, item.value)}
-                        className="rounded-xs accent-[#E5B544] bg-[#120F0D] border-[#3A2E1F]"
+                        className="rounded-xs accent-[#E5B544] bg-[#FAF6EE] border-[#D2C3AB]"
                       />
-                      <span className="text-[#A89D8F] group-hover:text-[#FBF7F0]">{item.label}</span>
+                      <span className=" ">{item.label}</span>
                     </div>
-                    <span className="text-[10px] text-[#6E5D4B]">{item.count}</span>
+                    <span className="text-[10px] ">{item.count}</span>
                   </label>
                 ))}
               </div>
             </div>
 
             {/* OCCASION */}
-            <div className="space-y-2.5 pt-4 border-t border-[#261E15]">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#C4B5A5]">
+            <div className="space-y-2.5 pt-4 border-t border-[#DDD0BC]">
+              <h4 className="text-xs font-bold uppercase tracking-wider ">
                 OCCASION
               </h4>
               <div className="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -451,8 +462,8 @@ export const Catalog: React.FC = () => {
                     onClick={() => setSelectedOccasion(occ)}
                     className={`py-1.5 px-2 text-left rounded-xs border transition-colors ${
                       selectedOccasion === occ
-                        ? 'bg-[#2B2014] text-[#E5B544] border-[#E5B544]'
-                        : 'bg-[#18130F] text-[#8C7E6F] border-[#2D2317] hover:border-[#5E4A28]'
+                        ? 'bg-[#E5D8C3]  border-[#E5B544]'
+                        : 'bg-[#EFE6D5]  border-[#D2C3AB] hover:border-[#B89F72]'
                     }`}
                   >
                     {occ}
@@ -462,8 +473,8 @@ export const Catalog: React.FC = () => {
             </div>
 
             {/* CRAFTSMANSHIP */}
-            <div className="space-y-2.5 pt-4 border-t border-[#261E15]">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#C4B5A5]">
+            <div className="space-y-2.5 pt-4 border-t border-[#DDD0BC]">
+              <h4 className="text-xs font-bold uppercase tracking-wider ">
                 CRAFTSMANSHIP
               </h4>
               <div className="space-y-2 text-xs">
@@ -479,22 +490,52 @@ export const Catalog: React.FC = () => {
                       type="checkbox"
                       checked={selectedCraftsmanship.includes(craft)}
                       onChange={() => toggleArrayFilter(selectedCraftsmanship, setSelectedCraftsmanship, craft)}
-                      className="rounded-xs accent-[#E5B544] bg-[#120F0D] border-[#3A2E1F]"
+                      className="rounded-xs accent-[#E5B544] bg-[#FAF6EE] border-[#D2C3AB]"
                     />
-                    <span className="text-[#A89D8F] group-hover:text-[#FBF7F0]">{craft}</span>
+                    <span className=" ">{craft}</span>
                   </label>
                 ))}
               </div>
             </div>
 
+            {/* AVAILABILITY */}
+            <div className="space-y-2.5 pt-4 border-t border-[#DDD0BC]">
+              <h4 className="text-xs font-bold uppercase tracking-wider ">
+                AVAILABILITY
+              </h4>
+              <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+                {[
+                  { label: 'All', value: 'All' as const },
+                  { label: 'In Stock', value: 'inStock' as const },
+                  { label: 'Out of Stock', value: 'outOfStock' as const }
+                ].map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => {
+                      setSelectedAvailability(opt.value);
+                      setCurrentPage(1);
+                    }}
+                    className={`py-1.5 px-2 text-center rounded-xs border transition-colors cursor-pointer ${
+                      selectedAvailability === opt.value
+                        ? 'bg-[#E5D8C3]  border-[#E5B544] font-semibold'
+                        : 'bg-[#EFE6D5]  border-[#D2C3AB] hover:border-[#B89F72]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* Trust Box (Screen 2 Bottom Sidebar Card) */}
-            <div className="pt-4 border-t border-[#261E15]">
-              <div className="bg-[#100D0A] border border-[#3A2E1F] p-3.5 rounded-xs space-y-1.5">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#E5B544]">
-                  <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
+            <div className="pt-4 border-t border-[#DDD0BC]">
+              <div className="bg-[#FAF6EE] border border-[#D2C3AB] p-3.5 rounded-xs space-y-1.5">
+                <div className="flex items-center gap-1.5 text-xs font-bold ">
+                  <ShieldCheck className="w-4 h-4 " />
                   <span>100% Transparent Billing</span>
                 </div>
-                <p className="text-[11px] text-[#8A7E70] leading-relaxed">
+                <p className="text-[11px]  leading-relaxed">
                   Every piece includes standard gold weight certificate, gemstone certificate & laser engraved HUID seal.
                 </p>
               </div>
@@ -504,10 +545,10 @@ export const Catalog: React.FC = () => {
           {/* Product Grid Area (9 cols) */}
           <main className="lg:col-span-9 space-y-8">
             {paginatedProducts.length === 0 ? (
-              <div className="bg-[#14100C] border border-[#2D2419] p-12 text-center rounded-sm space-y-3">
-                <Sparkles className="w-10 h-10 text-[#8A7E70] mx-auto" />
-                <h3 className="font-serif text-xl text-[#FBF7F0]">No Masterpieces Found</h3>
-                <p className="text-xs text-[#A89D8F] max-w-sm mx-auto">
+              <div className="bg-[#FAF6EE] border border-[#D2C3AB] p-12 text-center rounded-sm space-y-3">
+                <Sparkles className="w-10 h-10  mx-auto" />
+                <h3 className="font-serif text-xl ">No Masterpieces Found</h3>
+                <p className="text-xs  max-w-sm mx-auto">
                   Try clearing some filter criteria or search terms to view our extensive hallmarked collection.
                 </p>
                 <GoldButton variant="outline" size="sm" onClick={handleResetFilters}>
@@ -524,7 +565,7 @@ export const Catalog: React.FC = () => {
 
             {/* Pagination (Screen 2 Match) */}
             {totalPages > 1 && (
-              <div className="pt-6 border-t border-[#261E15] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A89D8F]">
+              <div className="pt-6 border-t border-[#DDD0BC] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs ">
                 <div>
                   Showing {(currentPage - 1) * itemsPerPage + 1} –{' '}
                   {Math.min(currentPage * itemsPerPage, filteredProducts.length)} of{' '}
@@ -535,7 +576,7 @@ export const Catalog: React.FC = () => {
                   <button
                     disabled={currentPage === 1}
                     onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-                    className="px-3 py-1.5 bg-[#18130F] border border-[#302619] rounded-xs disabled:opacity-40 hover:border-[#6E5325] text-[#FBF7F0]"
+                    className="px-3 py-1.5 bg-[#EFE6D5] border border-[#D2C3AB] rounded-xs disabled:opacity-40 hover:border-[#B89F72] "
                   >
                     ‹
                   </button>
@@ -546,8 +587,8 @@ export const Catalog: React.FC = () => {
                       onClick={() => setCurrentPage(idx + 1)}
                       className={`px-3 py-1.5 rounded-xs font-bold border transition-colors ${
                         currentPage === idx + 1
-                          ? 'bg-[#E5B544] text-[#0C0A09] border-[#E5B544]'
-                          : 'bg-[#18130F] text-[#A89D8F] border-[#302619] hover:border-[#6E5325]'
+                          ? 'bg-[#E5B544]  border-[#E5B544]'
+                          : 'bg-[#EFE6D5]  border-[#D2C3AB] hover:border-[#B89F72]'
                       }`}
                     >
                       {idx + 1}
@@ -557,7 +598,7 @@ export const Catalog: React.FC = () => {
                   <button
                     disabled={currentPage === totalPages}
                     onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
-                    className="px-3 py-1.5 bg-[#18130F] border border-[#302619] rounded-xs disabled:opacity-40 hover:border-[#6E5325] text-[#FBF7F0]"
+                    className="px-3 py-1.5 bg-[#EFE6D5] border border-[#D2C3AB] rounded-xs disabled:opacity-40 hover:border-[#B89F72] "
                   >
                     ›
                   </button>
@@ -570,20 +611,20 @@ export const Catalog: React.FC = () => {
 
       {/* 5. BESPOKE CRAFTSMANSHIP DESK BANNER (Screen 2 Bottom Match) */}
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#16120E] border border-[#4D3A1F] rounded-sm p-8 sm:p-12 relative overflow-hidden shadow-2xl">
+        <div className="bg-[#EFE6D5] border border-[#B89F72] rounded-sm p-8 sm:p-12 relative overflow-hidden shadow-2xl">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 border border-[#6E5325] bg-[#120E0A] px-3.5 py-1 rounded-full">
-              <Sparkles className="w-3.5 h-3.5 text-[#E5B544]" />
-              <span className="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-[#E5B544] uppercase">
+            <div className="inline-flex items-center gap-2 border border-[#B89F72] bg-[#FAF6EE] px-3.5 py-1 rounded-full">
+              <Sparkles className="w-3.5 h-3.5 " />
+              <span className="text-[10px] sm:text-xs font-bold tracking-[0.2em]  uppercase">
                 BESPOKE CRAFTSMANSHIP DESK
               </span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#FBF7F0] leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold  leading-tight">
               Have a Custom Bridal or Temple Jewellery Design in Mind?
             </h2>
 
-            <p className="text-xs sm:text-sm text-[#C5B8A8] leading-relaxed">
+            <p className="text-xs sm:text-sm  leading-relaxed">
               Bring your grandmother's heirlooms or reference sketches. Our master goldsmiths in Telangana provide 3D CAD blueprints, transparent gold purity melting evaluations, and customized weight targets.
             </p>
 

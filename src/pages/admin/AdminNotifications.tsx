@@ -70,30 +70,30 @@ export const AdminNotifications: React.FC = () => {
   const getIcon = (type: NotificationItem['type']) => {
     switch (type) {
       case 'payment':
-        return <CreditCard className="w-4 h-4 text-emerald-400" />;
+        return <CreditCard className="w-4 h-4 " />;
       case 'enquiry':
-        return <MessageSquare className="w-4 h-4 text-[#E5B544]" />;
+        return <MessageSquare className="w-4 h-4 " />;
       case 'scheme':
-        return <Gift className="w-4 h-4 text-purple-400" />;
+        return <Gift className="w-4 h-4 " />;
       case 'rate':
-        return <Coins className="w-4 h-4 text-amber-400" />;
+        return <Coins className="w-4 h-4 " />;
       default:
-        return <Bell className="w-4 h-4 text-blue-400" />;
+        return <Bell className="w-4 h-4 " />;
     }
   };
 
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#261E15]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#DDD0BC]">
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4AF37]">
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] ">
             LIVE DISPATCH FEED
           </span>
-          <h1 className="text-2xl font-serif font-bold text-[#FBF7F0]">
+          <h1 className="text-2xl font-serif font-bold ">
             System Notifications & Alerts
           </h1>
-          <p className="text-xs text-[#9E9080] mt-0.5">
+          <p className="text-xs  mt-0.5">
             Real-time activity dispatch feed for online deposits, enquiries, and scheme due alerts.
           </p>
         </div>
@@ -101,7 +101,7 @@ export const AdminNotifications: React.FC = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={handleSimulateEvent}
-            className="flex items-center gap-1.5 bg-[#1F1710] hover:bg-[#2A2117] text-[#E5B544] border border-[#6E5325] px-3 py-1.5 rounded-xs text-xs font-semibold transition-colors"
+            className="flex items-center gap-1.5 bg-[#E5D8C3] hover:bg-[#E5D8C3]  border border-[#B89F72] px-3 py-1.5 rounded-xs text-xs font-semibold transition-colors"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Simulate Real-Time Event</span>
@@ -109,9 +109,9 @@ export const AdminNotifications: React.FC = () => {
 
           <button
             onClick={markAllNotificationsAsRead}
-            className="flex items-center gap-1.5 bg-[#16120E] hover:bg-[#201811] text-[#A89D8F] hover:text-[#FBF7F0] border border-[#352B1E] px-3 py-1.5 rounded-xs text-xs font-semibold transition-colors"
+            className="flex items-center gap-1.5 bg-[#EFE6D5] hover:bg-[#E5D8C3]   border border-[#D2C3AB] px-3 py-1.5 rounded-xs text-xs font-semibold transition-colors"
           >
-            <CheckCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <CheckCheck className="w-3.5 h-3.5 " />
             <span>Mark All Read</span>
           </button>
         </div>
@@ -132,8 +132,8 @@ export const AdminNotifications: React.FC = () => {
             onClick={() => setCategoryFilter(tab.id)}
             className={`px-3 py-1.5 rounded-xs text-xs font-semibold transition-colors shrink-0 ${
               categoryFilter === tab.id
-                ? 'bg-[#2E2214] text-[#E5B544] border border-[#E5B544]'
-                : 'bg-[#14100D] text-[#8A7E70] border border-[#261E15] hover:text-[#FBF7F0]'
+                ? 'bg-[#E5D8C3]  border border-[#E5B544]'
+                : 'bg-[#FAF6EE]  border border-[#DDD0BC] '
             }`}
           >
             {tab.label}
@@ -144,7 +144,7 @@ export const AdminNotifications: React.FC = () => {
       {/* Notification List */}
       <div className="space-y-3">
         {filteredNotifications.length === 0 ? (
-          <div className="p-12 text-center bg-[#14100D] border border-[#261E15] rounded-sm text-[#8A7E70] text-xs">
+          <div className="p-12 text-center bg-[#FAF6EE] border border-[#DDD0BC] rounded-sm  text-xs">
             No notifications in this filter category.
           </div>
         ) : (
@@ -153,25 +153,25 @@ export const AdminNotifications: React.FC = () => {
               key={notif.id}
               className={`p-4 rounded-sm border transition-all flex items-start justify-between gap-4 ${
                 !notif.read
-                  ? 'bg-[#18130E] border-[#5E4A28] shadow-md'
-                  : 'bg-[#120F0D] border-[#261E15] opacity-80 hover:opacity-100'
+                  ? 'bg-[#EFE6D5] border-[#B89F72] shadow-md'
+                  : 'bg-[#FAF6EE] border-[#DDD0BC] opacity-80 hover:opacity-100'
               }`}
             >
               <div className="flex items-start gap-3.5">
-                <div className="w-8 h-8 rounded-full bg-[#1C1611] border border-[#3A2E1F] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-full bg-[#EFE6D5] border border-[#D2C3AB] flex items-center justify-center shrink-0 mt-0.5">
                   {getIcon(notif.type)}
                 </div>
 
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <h4 className="text-sm font-bold text-[#FBF7F0]">{notif.title}</h4>
+                    <h4 className="text-sm font-bold ">{notif.title}</h4>
                     {!notif.read && (
                       <span className="w-2 h-2 rounded-full bg-[#E5B544] shrink-0" />
                     )}
-                    <span className="text-[10px] text-[#7A6E60] font-mono">• {notif.time}</span>
+                    <span className="text-[10px]  font-mono">• {notif.time}</span>
                   </div>
 
-                  <p className="text-xs text-[#A89D8F] leading-relaxed max-w-2xl">
+                  <p className="text-xs  leading-relaxed max-w-2xl">
                     {notif.message}
                   </p>
                 </div>
@@ -181,7 +181,7 @@ export const AdminNotifications: React.FC = () => {
                 {!notif.read && (
                   <button
                     onClick={() => markNotificationAsRead(notif.id)}
-                    className="p-1.5 text-[#8A7E70] hover:text-[#E5B544] hover:bg-[#1C1611] rounded-xs transition-colors"
+                    className="p-1.5   hover:bg-[#EFE6D5] rounded-xs transition-colors"
                     title="Mark as Read"
                   >
                     <Check className="w-4 h-4" />
@@ -194,7 +194,7 @@ export const AdminNotifications: React.FC = () => {
                       markNotificationAsRead(notif.id);
                       navigate(notif.actionUrl!);
                     }}
-                    className="p-1.5 text-[#A89D8F] hover:text-[#FBF7F0] hover:bg-[#1C1611] rounded-xs transition-colors"
+                    className="p-1.5   hover:bg-[#EFE6D5] rounded-xs transition-colors"
                     title="Navigate to Details"
                   >
                     <ExternalLink className="w-4 h-4" />

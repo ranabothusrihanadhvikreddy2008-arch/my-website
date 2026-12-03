@@ -38,35 +38,35 @@ export const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClos
   const grandTotal = subtotal + gst;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-xl bg-[#16120E] border border-[#5E4A28] rounded-sm p-6 sm:p-8 shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="relative w-full max-w-xl bg-[#EFE6D5] border border-[#B89F72] rounded-sm p-6 sm:p-8 shadow-2xl overflow-hidden">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-[#A89D8F] hover:text-[#FBF7F0] transition-colors p-1"
+          className="absolute top-4 right-4   transition-colors p-1"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Modal Header */}
         <div className="text-center mb-6">
-          <div className="flex items-center justify-center gap-1.5 text-xs text-[#D4AF37] uppercase tracking-widest font-semibold mb-1">
+          <div className="flex items-center justify-center gap-1.5 text-xs  uppercase tracking-widest font-semibold mb-1">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Sri Ganesh Precision Tools</span>
           </div>
-          <h3 className="text-2xl font-serif font-bold text-[#FBF7F0]">
+          <h3 className="text-2xl font-serif font-bold ">
             Interactive Bullion & Scheme Calculator
           </h3>
         </div>
 
         {/* Tabs */}
-        <div className="grid grid-cols-2 gap-2 mb-6 p-1 bg-[#100D0B] border border-[#2D2419] rounded-xs">
+        <div className="grid grid-cols-2 gap-2 mb-6 p-1 bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs">
           <button
             onClick={() => setTab('scheme')}
             className={`py-2 text-xs font-semibold uppercase tracking-wider rounded-xs transition-colors ${
               tab === 'scheme'
-                ? 'bg-[#E5B544] text-[#0C0A09]'
-                : 'text-[#A89D8F] hover:text-[#FBF7F0]'
+                ? 'bg-[#E5B544] '
+                : ' '
             }`}
           >
             Swarna Sanchay (11+1)
@@ -75,8 +75,8 @@ export const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClos
             onClick={() => setTab('weight')}
             className={`py-2 text-xs font-semibold uppercase tracking-wider rounded-xs transition-colors ${
               tab === 'weight'
-                ? 'bg-[#E5B544] text-[#0C0A09]'
-                : 'text-[#A89D8F] hover:text-[#FBF7F0]'
+                ? 'bg-[#E5B544] '
+                : ' '
             }`}
           >
             Gold Weight & Estimate
@@ -86,7 +86,7 @@ export const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClos
         {tab === 'scheme' ? (
           <div>
             <div className="mb-5">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#C4B5A5] mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider  mb-2">
                 Select Monthly Installment Amount (₹)
               </label>
               <div className="grid grid-cols-5 gap-2 mb-3">
@@ -96,8 +96,8 @@ export const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClos
                     onClick={() => setMonthlyAmount(amt)}
                     className={`py-2 text-xs font-semibold rounded-xs border transition-colors ${
                       monthlyAmount === amt
-                        ? 'border-[#E5B544] bg-[#291F13] text-[#E5B544]'
-                        : 'border-[#302619] bg-[#14100C] text-[#A89D8F] hover:border-[#6E5325]'
+                        ? 'border-[#E5B544] bg-[#E5D8C3] '
+                        : 'border-[#D2C3AB] bg-[#FAF6EE]  hover:border-[#B89F72]'
                     }`}
                   >
                     ₹{(amt / 1000).toFixed(0)}k
@@ -111,27 +111,27 @@ export const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClos
                 step="1000"
                 value={monthlyAmount}
                 onChange={(e) => setMonthlyAmount(Number(e.target.value))}
-                className="w-full accent-[#E5B544] bg-[#2A2117] h-1.5 rounded-full cursor-pointer"
+                className="w-full accent-[#E5B544] bg-[#E5D8C3] h-1.5 rounded-full cursor-pointer"
               />
             </div>
 
             {/* Calculations Breakdown */}
-            <div className="bg-[#120F0D] border border-[#352B1E] rounded-xs p-4 space-y-2.5 mb-6 text-sm">
-              <div className="flex justify-between text-[#C5B8A8]">
+            <div className="bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs p-4 space-y-2.5 mb-6 text-sm">
+              <div className="flex justify-between ">
                 <span>Your 11 Month Deposit:</span>
-                <strong className="text-[#FBF7F0]">₹{totalDeposit.toLocaleString('en-IN')}</strong>
+                <strong className="">₹{totalDeposit.toLocaleString('en-IN')}</strong>
               </div>
-              <div className="flex justify-between text-[#C5B8A8]">
+              <div className="flex justify-between ">
                 <span>Free 12th Month from Sri Ganesh:</span>
-                <strong className="text-[#D4AF37]">+ ₹{bonusAmount.toLocaleString('en-IN')}</strong>
+                <strong className="">+ ₹{bonusAmount.toLocaleString('en-IN')}</strong>
               </div>
-              <div className="flex justify-between text-[#C5B8A8]">
+              <div className="flex justify-between ">
                 <span>Making Charges Waived (up to 18%):</span>
-                <strong className="text-emerald-400">~ ₹{waivedChargesApprox.toLocaleString('en-IN')} SAVED</strong>
+                <strong className="">~ ₹{waivedChargesApprox.toLocaleString('en-IN')} SAVED</strong>
               </div>
-              <div className="pt-2 border-t border-[#261E15] flex justify-between items-center text-base font-bold">
-                <span className="text-[#FBF7F0]">Total Jewellery Value:</span>
-                <span className="text-xl text-[#E5B544]">₹{totalJewelleryValue.toLocaleString('en-IN')}</span>
+              <div className="pt-2 border-t border-[#DDD0BC] flex justify-between items-center text-base font-bold">
+                <span className="">Total Jewellery Value:</span>
+                <span className="text-xl ">₹{totalJewelleryValue.toLocaleString('en-IN')}</span>
               </div>
             </div>
 
@@ -147,7 +147,7 @@ export const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClos
           <div>
             <div className="grid grid-cols-2 gap-3 mb-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#C4B5A5] mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider  mb-1.5">
                   Weight in Grams
                 </label>
                 <div className="relative">
@@ -157,14 +157,14 @@ export const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClos
                     max="500"
                     value={weightGrams}
                     onChange={(e) => setWeightGrams(Number(e.target.value))}
-                    className="w-full bg-[#120F0D] border border-[#3A2E1F] rounded-xs px-3 py-2 text-sm text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-sm  focus:outline-none focus:border-[#E5B544]"
                   />
-                  <Scale className="w-4 h-4 text-[#8A7E70] absolute right-3 top-2.5" />
+                  <Scale className="w-4 h-4  absolute right-3 top-2.5" />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#C4B5A5] mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider  mb-1.5">
                   Gold Purity
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -174,8 +174,8 @@ export const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClos
                       onClick={() => setPurity(p)}
                       className={`py-2 text-xs font-bold rounded-xs border transition-colors ${
                         purity === p
-                          ? 'border-[#E5B544] bg-[#291F13] text-[#E5B544]'
-                          : 'border-[#302619] bg-[#14100C] text-[#A89D8F]'
+                          ? 'border-[#E5B544] bg-[#E5D8C3] '
+                          : 'border-[#D2C3AB] bg-[#FAF6EE] '
                       }`}
                     >
                       {p}
@@ -186,9 +186,9 @@ export const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClos
             </div>
 
             <div className="mb-4">
-              <div className="flex justify-between text-xs text-[#C4B5A5] mb-1">
+              <div className="flex justify-between text-xs  mb-1">
                 <span>Making Charges (VA %):</span>
-                <strong className="text-[#E5B544]">{makingPercent}%</strong>
+                <strong className="">{makingPercent}%</strong>
               </div>
               <input
                 type="range"
@@ -197,27 +197,27 @@ export const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClos
                 step="1"
                 value={makingPercent}
                 onChange={(e) => setMakingPercent(Number(e.target.value))}
-                className="w-full accent-[#E5B544] bg-[#2A2117] h-1.5 rounded-full cursor-pointer"
+                className="w-full accent-[#E5B544] bg-[#E5D8C3] h-1.5 rounded-full cursor-pointer"
               />
             </div>
 
             {/* Calculations Breakdown */}
-            <div className="bg-[#120F0D] border border-[#352B1E] rounded-xs p-4 space-y-2 mb-6 text-sm">
-              <div className="flex justify-between text-[#C5B8A8]">
+            <div className="bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs p-4 space-y-2 mb-6 text-sm">
+              <div className="flex justify-between ">
                 <span>Pure Gold Value ({weightGrams}g @ ₹{ratePerGram}/g):</span>
-                <strong className="text-[#FBF7F0]">₹{goldValue.toLocaleString('en-IN')}</strong>
+                <strong className="">₹{goldValue.toLocaleString('en-IN')}</strong>
               </div>
-              <div className="flex justify-between text-[#C5B8A8]">
+              <div className="flex justify-between ">
                 <span>Making Charges ({makingPercent}%):</span>
-                <strong className="text-[#FBF7F0]">₹{makingCharge.toLocaleString('en-IN')}</strong>
+                <strong className="">₹{makingCharge.toLocaleString('en-IN')}</strong>
               </div>
-              <div className="flex justify-between text-[#C5B8A8]">
+              <div className="flex justify-between ">
                 <span>Govt. GST (3%):</span>
-                <strong className="text-[#FBF7F0]">₹{gst.toLocaleString('en-IN')}</strong>
+                <strong className="">₹{gst.toLocaleString('en-IN')}</strong>
               </div>
-              <div className="pt-2 border-t border-[#261E15] flex justify-between items-center text-base font-bold">
-                <span className="text-[#FBF7F0]">Approx. Total Estimate:</span>
-                <span className="text-xl text-[#E5B544]">₹{grandTotal.toLocaleString('en-IN')}*</span>
+              <div className="pt-2 border-t border-[#DDD0BC] flex justify-between items-center text-base font-bold">
+                <span className="">Approx. Total Estimate:</span>
+                <span className="text-xl ">₹{grandTotal.toLocaleString('en-IN')}*</span>
               </div>
             </div>
 

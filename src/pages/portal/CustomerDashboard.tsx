@@ -79,15 +79,15 @@ export const CustomerDashboard: React.FC = () => {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Welcome & Overview Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#261E15]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#DDD0BC]">
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4AF37]">
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] ">
             USER PORTAL & PASSBOOK
           </span>
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#FBF7F0] mt-0.5">
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold  mt-0.5">
             Welcome back, {user?.name || 'Srihan'}
           </h1>
-          <p className="text-xs text-[#9E9080] mt-1">
+          <p className="text-xs  mt-1">
             Registered Mobile: {user?.phone || '+91 95429 79999'} • Pot Market Atelier KYC Verified
           </p>
         </div>
@@ -95,7 +95,7 @@ export const CustomerDashboard: React.FC = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setIsJoinModalOpen(true)}
-            className="inline-flex items-center gap-1.5 bg-[#1C1611] hover:bg-[#281F17] text-[#D4AF37] border border-[#5E4A28] px-3.5 py-2 rounded-xs text-xs font-semibold uppercase tracking-wider transition-colors"
+            className="inline-flex items-center gap-1.5 bg-[#EFE6D5] hover:bg-[#E5D8C3]  border border-[#B89F72] px-3.5 py-2 rounded-xs text-xs font-semibold uppercase tracking-wider transition-colors"
           >
             <PlusCircle className="w-4 h-4" />
             <span>Join New Scheme</span>
@@ -104,58 +104,58 @@ export const CustomerDashboard: React.FC = () => {
       </div>
 
       {/* Active Scheme Main Card with Circular Progress Ring */}
-      <div className="bg-[#16120E] border border-[#5E4A28] rounded-sm p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+      <div className="bg-[#EFE6D5] border border-[#B89F72] rounded-sm p-6 sm:p-8 shadow-2xl relative overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Info (7 cols) */}
           <div className="lg:col-span-7 space-y-5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="bg-[#261D12] text-[#E5B544] text-[10px] font-bold px-2 py-0.5 rounded-xs border border-[#6E5325] uppercase tracking-wider">
+              <span className="bg-[#E5D8C3]  text-[10px] font-bold px-2 py-0.5 rounded-xs border border-[#B89F72] uppercase tracking-wider">
                 {activeSub?.planName || 'Swarna Sanchay 11+1'}
               </span>
-              <span className="text-xs text-[#A89D8F] font-mono">
+              <span className="text-xs  font-mono">
                 A/C: {activeSub?.subscriptionNumber}
               </span>
-              <span className="bg-emerald-950/80 text-emerald-400 border border-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-xs uppercase">
+              <span className="bg-[#E3EDE0]  border border-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-xs uppercase">
                 {activeSub?.status}
               </span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-1">
               <div>
-                <span className="text-[10px] uppercase tracking-wider text-[#8A7E70] block">
+                <span className="text-[10px] uppercase tracking-wider  block">
                   Total Saved
                 </span>
-                <span className="text-2xl font-serif font-bold text-[#FBF7F0]">
+                <span className="text-2xl font-serif font-bold ">
                   ₹{activeSub?.totalPaid.toLocaleString('en-IN')}
                 </span>
               </div>
 
               <div>
-                <span className="text-[10px] uppercase tracking-wider text-[#8A7E70] block">
+                <span className="text-[10px] uppercase tracking-wider  block">
                   Monthly Installment
                 </span>
-                <span className="text-2xl font-serif font-bold text-[#E5B544]">
+                <span className="text-2xl font-serif font-bold ">
                   ₹{activeSub?.monthlyAmount.toLocaleString('en-IN')}
                 </span>
               </div>
 
               <div>
-                <span className="text-[10px] uppercase tracking-wider text-[#8A7E70] block">
+                <span className="text-[10px] uppercase tracking-wider  block">
                   Next Due Date
                 </span>
-                <span className="text-base font-semibold text-[#FBF7F0] block mt-1">
+                <span className="text-base font-semibold  block mt-1">
                   {activeSub?.nextDueDate}
                 </span>
               </div>
             </div>
 
             {/* Bonus Reminder */}
-            <div className="bg-[#120F0D] border border-[#2D2419] p-3 rounded-xs text-xs text-[#C5B8A8] flex items-center justify-between">
+            <div className="bg-[#FAF6EE] border border-[#D2C3AB] p-3 rounded-xs text-xs  flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Gift className="w-4 h-4 text-[#E5B544]" />
+                <Gift className="w-4 h-4 " />
                 <span>Promised 12th Month Bonus from Sri Ganesh:</span>
               </div>
-              <strong className="text-[#E5B544] font-bold text-sm">
+              <strong className=" font-bold text-sm">
                 + ₹{activeSub?.bonusAmount.toLocaleString('en-IN')} Free
               </strong>
             </div>
@@ -180,7 +180,7 @@ export const CustomerDashboard: React.FC = () => {
           </div>
 
           {/* Right Circular Progress Ring (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center p-4 bg-[#120E0A] rounded-sm border border-[#2B2317]">
+          <div className="lg:col-span-5 flex flex-col items-center justify-center p-4 bg-[#FAF6EE] rounded-sm border border-[#D2C3AB]">
             <div className="relative w-36 h-36 flex items-center justify-center">
               <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
                 {/* Background Circle */}
@@ -188,7 +188,7 @@ export const CustomerDashboard: React.FC = () => {
                   cx="50"
                   cy="50"
                   r={radius}
-                  className="text-[#261E15] stroke-current"
+                  className=" stroke-current"
                   strokeWidth="8"
                   fill="transparent"
                 />
@@ -197,7 +197,7 @@ export const CustomerDashboard: React.FC = () => {
                   cx="50"
                   cy="50"
                   r={radius}
-                  className="text-[#E5B544] stroke-current transition-all duration-1000 ease-out"
+                  className=" stroke-current transition-all duration-1000 ease-out"
                   strokeWidth="8"
                   strokeDasharray={circumference}
                   strokeDashoffset={strokeDashoffset}
@@ -208,19 +208,19 @@ export const CustomerDashboard: React.FC = () => {
 
               {/* Center Counter */}
               <div className="absolute flex flex-col items-center text-center">
-                <span className="text-3xl font-serif font-bold text-[#FBF7F0]">
+                <span className="text-3xl font-serif font-bold ">
                   {paidCount} / {totalMonths}
                 </span>
-                <span className="text-[10px] uppercase tracking-wider text-[#A89D8F] font-semibold">
+                <span className="text-[10px] uppercase tracking-wider  font-semibold">
                   Instalments
                 </span>
               </div>
             </div>
 
-            <span className="text-xs text-[#E5B544] font-semibold mt-3">
+            <span className="text-xs  font-semibold mt-3">
               {progressPercent}% Complete
             </span>
-            <span className="text-[11px] text-[#8A7E70] mt-0.5">
+            <span className="text-[11px]  mt-0.5">
               {totalMonths - paidCount} months remaining to unlock 12th Month Bonus
             </span>
           </div>
@@ -228,18 +228,18 @@ export const CustomerDashboard: React.FC = () => {
       </div>
 
       {/* Recent Payments Table */}
-      <div className="bg-[#14100D] border border-[#2D2419] rounded-sm p-6 space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-[#261E15]">
+      <div className="bg-[#FAF6EE] border border-[#D2C3AB] rounded-sm p-6 space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-[#DDD0BC]">
           <div className="flex items-center gap-2">
-            <Receipt className="w-4 h-4 text-[#D4AF37]" />
-            <h3 className="font-serif text-base font-bold text-[#FBF7F0] uppercase tracking-wider">
+            <Receipt className="w-4 h-4 " />
+            <h3 className="font-serif text-base font-bold  uppercase tracking-wider">
               Recent Installment Payments
             </h3>
           </div>
 
           <Link
             to="/portal/payments"
-            className="text-xs text-[#E5B544] hover:underline flex items-center gap-1 font-semibold"
+            className="text-xs  hover:underline flex items-center gap-1 font-semibold"
           >
             <span>View All ({subPayments.length})</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -248,7 +248,7 @@ export const CustomerDashboard: React.FC = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#18130F] text-[#8A7E70] uppercase tracking-wider text-[10px] border-b border-[#261E15]">
+            <thead className="bg-[#EFE6D5]  uppercase tracking-wider text-[10px] border-b border-[#DDD0BC]">
               <tr>
                 <th className="py-2.5 px-3">Receipt No</th>
                 <th className="py-2.5 px-3">Instalment</th>
@@ -259,27 +259,27 @@ export const CustomerDashboard: React.FC = () => {
                 <th className="py-2.5 px-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#211A12] text-[#C5B8A8]">
+            <tbody className="divide-y divide-[#DDD0BC] ">
               {subPayments.slice(0, 5).map((pay) => (
-                <tr key={pay.id} className="hover:bg-[#1A1612] transition-colors">
-                  <td className="py-3 px-3 font-mono text-[#D4AF37] font-semibold">
+                <tr key={pay.id} className="hover:bg-[#EFE6D5] transition-colors">
+                  <td className="py-3 px-3 font-mono  font-semibold">
                     {pay.receiptNumber}
                   </td>
                   <td className="py-3 px-3">Month #{pay.installmentNumber}</td>
-                  <td className="py-3 px-3 font-bold text-[#FBF7F0]">
+                  <td className="py-3 px-3 font-bold ">
                     ₹{pay.amount.toLocaleString('en-IN')}
                   </td>
                   <td className="py-3 px-3">{pay.paymentMethod}</td>
                   <td className="py-3 px-3">{pay.date}</td>
                   <td className="py-3 px-3">
-                    <span className="bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-xs">
+                    <span className="bg-[#E3EDE0]  border border-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-xs">
                       {pay.status}
                     </span>
                   </td>
                   <td className="py-3 px-3 text-right">
                     <button
                       onClick={() => setSelectedReceipt(pay)}
-                      className="inline-flex items-center gap-1 text-[11px] text-[#E5B544] hover:underline"
+                      className="inline-flex items-center gap-1 text-[11px]  hover:underline"
                     >
                       <Download className="w-3 h-3" />
                       <span>Receipt</span>
@@ -293,11 +293,11 @@ export const CustomerDashboard: React.FC = () => {
       </div>
 
       {/* My Custom Designs & Uploads Section */}
-      <div className="bg-[#14100D] border border-[#2D2419] rounded-sm p-6 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#261E15]">
+      <div className="bg-[#FAF6EE] border border-[#D2C3AB] rounded-sm p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#DDD0BC]">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-            <h3 className="font-serif text-base font-bold text-[#FBF7F0] uppercase tracking-wider">
+            <Sparkles className="w-4 h-4 " />
+            <h3 className="font-serif text-base font-bold  uppercase tracking-wider">
               My Custom Designs & Uploads
             </h3>
           </div>
@@ -316,48 +316,48 @@ export const CustomerDashboard: React.FC = () => {
               .map((des) => (
                 <div
                   key={des.id}
-                  className="bg-[#18130F] border border-[#302619] rounded-sm p-4 flex gap-4 items-start hover:border-[#6E5325] transition-colors"
+                  className="bg-[#EFE6D5] border border-[#D2C3AB] rounded-sm p-4 flex gap-4 items-start hover:border-[#B89F72] transition-colors"
                 >
                   {des.customDesignImage ? (
                     <img
                       src={des.customDesignImage}
                       alt={des.productName || 'Custom Design'}
-                      className="w-20 h-20 object-cover rounded-sm border border-[#4D3A1F] shrink-0"
+                      className="w-20 h-20 object-cover rounded-sm border border-[#B89F72] shrink-0"
                     />
                   ) : (
-                    <div className="w-20 h-20 bg-[#120E0B] rounded-sm border border-[#352718] flex items-center justify-center text-[#5E4A28] shrink-0">
+                    <div className="w-20 h-20 bg-[#FAF6EE] rounded-sm border border-[#D2C3AB] flex items-center justify-center  shrink-0">
                       <ImageIcon className="w-7 h-7" />
                     </div>
                   )}
                   <div className="space-y-1.5 flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
-                      <h4 className="font-serif text-sm font-bold text-[#FBF7F0] truncate">
+                      <h4 className="font-serif text-sm font-bold  truncate">
                         {des.productName || des.customCategory || 'Custom Bespoke Ornament'}
                       </h4>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-xs uppercase bg-emerald-950 text-emerald-400 border border-emerald-800 shrink-0">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-xs uppercase bg-[#E3EDE0]  border border-emerald-800 shrink-0">
                         CAD REVIEW
                       </span>
                     </div>
 
-                    <div className="text-xs text-[#A89D8F] flex flex-wrap gap-x-3 gap-y-1">
+                    <div className="text-xs  flex flex-wrap gap-x-3 gap-y-1">
                       {des.customWeightGrams && (
-                        <span>Weight: <strong className="text-[#FBF7F0]">{des.customWeightGrams}g</strong></span>
+                        <span>Weight: <strong className="">{des.customWeightGrams}g</strong></span>
                       )}
                       {des.customPurity && (
-                        <span>Purity: <strong className="text-[#FBF7F0]">{des.customPurity}</strong></span>
+                        <span>Purity: <strong className="">{des.customPurity}</strong></span>
                       )}
                       {des.estimatedBudget && (
-                        <span>Quote: <strong className="text-[#E5B544]">{des.estimatedBudget}</strong></span>
+                        <span>Quote: <strong className="">{des.estimatedBudget}</strong></span>
                       )}
                     </div>
 
                     {des.notes && (
-                      <p className="text-[11px] text-[#8A7E70] line-clamp-1 italic">
+                      <p className="text-[11px]  line-clamp-1 italic">
                         "{des.notes}"
                       </p>
                     )}
 
-                    <div className="pt-1 flex items-center justify-between text-[10px] text-[#6E6050]">
+                    <div className="pt-1 flex items-center justify-between text-[10px] ">
                       <span>Atelier: {des.showroomLocation.split(' ')[0]}</span>
                       <span>Date: {des.date}</span>
                     </div>
@@ -366,11 +366,11 @@ export const CustomerDashboard: React.FC = () => {
               ))}
           </div>
         ) : (
-          <div className="text-center py-8 space-y-3 bg-[#110D0A] rounded-sm border border-dashed border-[#2D2316]">
-            <ImageIcon className="w-10 h-10 text-[#5E4A28] mx-auto" />
+          <div className="text-center py-8 space-y-3 bg-[#FAF6EE] rounded-sm border border-dashed border-[#D2C3AB]">
+            <ImageIcon className="w-10 h-10  mx-auto" />
             <div>
-              <h4 className="text-sm font-serif font-bold text-[#FBF7F0]">No custom jewellery designs uploaded yet</h4>
-              <p className="text-xs text-[#8A7E70] max-w-md mx-auto mt-1">
+              <h4 className="text-sm font-serif font-bold ">No custom jewellery designs uploaded yet</h4>
+              <p className="text-xs  max-w-md mx-auto mt-1">
                 Upload sketches, Pinterest references, or heirloom photos. Our Telangana master karigars will build you a 3D CAD blueprint with transparent live gold pricing.
               </p>
             </div>
@@ -404,23 +404,23 @@ export const CustomerDashboard: React.FC = () => {
 
       {/* Join New Scheme Modal Flow */}
       {isJoinModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="relative w-full max-w-lg bg-[#16120E] border border-[#5E4A28] rounded-sm p-6 sm:p-8 shadow-2xl space-y-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-md animate-in fade-in duration-200">
+          <div className="relative w-full max-w-lg bg-[#EFE6D5] border border-[#B89F72] rounded-sm p-6 sm:p-8 shadow-2xl space-y-6">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4AF37]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] ">
                 ENROLLMENT FLOW
               </span>
-              <h3 className="font-serif text-2xl font-bold text-[#FBF7F0]">
+              <h3 className="font-serif text-2xl font-bold ">
                 Join Swarna Sanchay Yojana
               </h3>
-              <p className="text-xs text-[#9E9080] mt-1">
+              <p className="text-xs  mt-1">
                 Choose monthly savings amount and designate legal nominee.
               </p>
             </div>
 
             <form onSubmit={handleJoinNewScheme} className="space-y-4">
               <div>
-                <label className="block text-xs uppercase tracking-wider text-[#C4B5A5] mb-2 font-semibold">
+                <label className="block text-xs uppercase tracking-wider  mb-2 font-semibold">
                   Select Monthly Installment
                 </label>
                 <div className="grid grid-cols-4 gap-2 mb-2">
@@ -431,8 +431,8 @@ export const CustomerDashboard: React.FC = () => {
                       onClick={() => setJoinMonthly(amt)}
                       className={`py-2 text-xs font-bold rounded-xs border transition-colors ${
                         joinMonthly === amt
-                          ? 'border-[#E5B544] bg-[#291F13] text-[#E5B544]'
-                          : 'border-[#302619] bg-[#120F0D] text-[#8A7E70]'
+                          ? 'border-[#E5B544] bg-[#E5D8C3] '
+                          : 'border-[#D2C3AB] bg-[#FAF6EE] '
                       }`}
                     >
                       ₹{(amt / 1000).toFixed(0)}k
@@ -442,7 +442,7 @@ export const CustomerDashboard: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-wider text-[#C4B5A5] mb-1 font-semibold">
+                <label className="block text-xs uppercase tracking-wider  mb-1 font-semibold">
                   Nominee Full Name *
                 </label>
                 <input
@@ -450,18 +450,18 @@ export const CustomerDashboard: React.FC = () => {
                   required
                   value={joinNomineeName}
                   onChange={(e) => setJoinNomineeName(e.target.value)}
-                  className="w-full bg-[#120F0D] border border-[#3A2E1F] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                  className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-wider text-[#C4B5A5] mb-1 font-semibold">
+                <label className="block text-xs uppercase tracking-wider  mb-1 font-semibold">
                   Relationship to Subscriber *
                 </label>
                 <select
                   value={joinNomineeRel}
                   onChange={(e) => setJoinNomineeRel(e.target.value)}
-                  className="w-full bg-[#120F0D] border border-[#3A2E1F] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                  className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                 >
                   <option value="Spouse">Spouse</option>
                   <option value="Father">Father</option>
@@ -471,18 +471,18 @@ export const CustomerDashboard: React.FC = () => {
                 </select>
               </div>
 
-              <div className="bg-[#120F0D] border border-[#2D2419] p-3 text-xs text-[#A89D8F] space-y-1">
+              <div className="bg-[#FAF6EE] border border-[#D2C3AB] p-3 text-xs  space-y-1">
                 <div className="flex justify-between">
                   <span>11 Months Deposit:</span>
-                  <strong className="text-[#FBF7F0]">₹{(joinMonthly * 11).toLocaleString('en-IN')}</strong>
+                  <strong className="">₹{(joinMonthly * 11).toLocaleString('en-IN')}</strong>
                 </div>
                 <div className="flex justify-between">
                   <span>12th Month Bonus by Sri Ganesh:</span>
-                  <strong className="text-[#E5B544]">+ ₹{joinMonthly.toLocaleString('en-IN')}</strong>
+                  <strong className="">+ ₹{joinMonthly.toLocaleString('en-IN')}</strong>
                 </div>
-                <div className="pt-1 border-t border-[#261E15] flex justify-between font-bold">
+                <div className="pt-1 border-t border-[#DDD0BC] flex justify-between font-bold">
                   <span>Total Redeemable Gold Value:</span>
-                  <span className="text-[#E5B544]">₹{(joinMonthly * 12).toLocaleString('en-IN')}</span>
+                  <span className="">₹{(joinMonthly * 12).toLocaleString('en-IN')}</span>
                 </div>
               </div>
 
@@ -490,7 +490,7 @@ export const CustomerDashboard: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsJoinModalOpen(false)}
-                  className="w-1/3 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#A89D8F] bg-[#120F0D] border border-[#352B1E] rounded-xs"
+                  className="w-1/3 py-2.5 text-xs font-semibold uppercase tracking-wider  bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs"
                 >
                   Cancel
                 </button>

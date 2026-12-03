@@ -57,21 +57,21 @@ export const AdminSettings: React.FC = () => {
   return (
     <div className="space-y-8 animate-in fade-in duration-300 max-w-5xl">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#261E15]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#DDD0BC]">
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4AF37]">
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] ">
             BUSINESS PARAMETERS & SANCTUM PROFILES
           </span>
-          <h1 className="text-2xl font-serif font-bold text-[#FBF7F0]">
+          <h1 className="text-2xl font-serif font-bold ">
             Showroom & Atelier Settings
           </h1>
-          <p className="text-xs text-[#9E9080] mt-0.5">
+          <p className="text-xs  mt-0.5">
             Manage store addresses, click-to-call numbers, WhatsApp lines, and official hallmarking credentials.
           </p>
         </div>
 
         {isSaved && (
-          <span className="text-xs text-emerald-400 flex items-center gap-1 font-semibold">
+          <span className="text-xs  flex items-center gap-1 font-semibold">
             <CheckCircle2 className="w-4 h-4" />
             <span>Saved to Local Storage</span>
           </span>
@@ -80,208 +80,208 @@ export const AdminSettings: React.FC = () => {
 
       <form onSubmit={handleSave} className="space-y-8">
         {/* Section 1: Business Identity & Hallmarking */}
-        <div className="bg-[#14100D] border border-[#352B1E] rounded-sm p-6 sm:p-8 space-y-6 shadow-xl">
-          <div className="flex items-center gap-2 pb-3 border-b border-[#261E15]">
-            <Crown className="w-4 h-4 text-[#E5B544]" />
-            <h3 className="font-serif text-lg font-bold text-[#FBF7F0]">
+        <div className="bg-[#FAF6EE] border border-[#D2C3AB] rounded-sm p-6 sm:p-8 space-y-6 shadow-xl">
+          <div className="flex items-center gap-2 pb-3 border-b border-[#DDD0BC]">
+            <Crown className="w-4 h-4 " />
+            <h3 className="font-serif text-lg font-bold ">
               Brand Identity & Hallmarking Registrations
             </h3>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+              <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                 Store Name
               </label>
               <input
                 type="text"
                 value={settings.storeName}
                 onChange={(e) => setSettings({ ...settings, storeName: e.target.value })}
-                className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+              <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                 Brand Tagline
               </label>
               <input
                 type="text"
                 value={settings.tagline}
                 onChange={(e) => setSettings({ ...settings, tagline: e.target.value })}
-                className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+              <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                 BIS Hallmarking License #
               </label>
               <input
                 type="text"
                 value={settings.bisRegistration}
                 onChange={(e) => setSettings({ ...settings, bisRegistration: e.target.value })}
-                className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs font-mono text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs font-mono  focus:outline-none focus:border-[#E5B544]"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+              <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                 HUID Laser Engraving Registration
               </label>
               <input
                 type="text"
                 value={settings.huidAccreditation}
                 onChange={(e) => setSettings({ ...settings, huidAccreditation: e.target.value })}
-                className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs font-mono text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs font-mono  focus:outline-none focus:border-[#E5B544]"
               />
             </div>
           </div>
         </div>
 
         {/* Section 2: Hyderabad Flagship */}
-        <div className="bg-[#14100D] border border-[#352B1E] rounded-sm p-6 sm:p-8 space-y-6 shadow-xl">
-          <div className="flex items-center gap-2 pb-3 border-b border-[#261E15]">
-            <Store className="w-4 h-4 text-[#E5B544]" />
-            <h3 className="font-serif text-lg font-bold text-[#FBF7F0]">
+        <div className="bg-[#FAF6EE] border border-[#D2C3AB] rounded-sm p-6 sm:p-8 space-y-6 shadow-xl">
+          <div className="flex items-center gap-2 pb-3 border-b border-[#DDD0BC]">
+            <Store className="w-4 h-4 " />
+            <h3 className="font-serif text-lg font-bold ">
               Secunderabad / Hyderabad Flagship (Pot Market Sanctum)
             </h3>
           </div>
 
           <div className="space-y-4 text-xs">
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+              <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                 Full Physical Address
               </label>
               <textarea
                 rows={2}
                 value={settings.hyderabadAddress}
                 onChange={(e) => setSettings({ ...settings, hyderabadAddress: e.target.value })}
-                className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                   Primary Mobile
                 </label>
                 <input
                   type="text"
                   value={settings.hyderabadPhone1}
                   onChange={(e) => setSettings({ ...settings, hyderabadPhone1: e.target.value })}
-                  className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                  className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                   Landline Phone
                 </label>
                 <input
                   type="text"
                   value={settings.hyderabadPhone2}
                   onChange={(e) => setSettings({ ...settings, hyderabadPhone2: e.target.value })}
-                  className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                  className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                   WhatsApp Concierge Line
                 </label>
                 <input
                   type="text"
                   value={settings.hyderabadWhatsapp}
                   onChange={(e) => setSettings({ ...settings, hyderabadWhatsapp: e.target.value })}
-                  className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                  className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+              <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                 Store Timings
               </label>
               <input
                 type="text"
                 value={settings.hyderabadTimings}
                 onChange={(e) => setSettings({ ...settings, hyderabadTimings: e.target.value })}
-                className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
               />
             </div>
           </div>
         </div>
 
         {/* Section 3: Bengaluru Flagship */}
-        <div className="bg-[#14100D] border border-[#352B1E] rounded-sm p-6 sm:p-8 space-y-6 shadow-xl">
-          <div className="flex items-center gap-2 pb-3 border-b border-[#261E15]">
-            <Store className="w-4 h-4 text-[#E5B544]" />
-            <h3 className="font-serif text-lg font-bold text-[#FBF7F0]">
+        <div className="bg-[#FAF6EE] border border-[#D2C3AB] rounded-sm p-6 sm:p-8 space-y-6 shadow-xl">
+          <div className="flex items-center gap-2 pb-3 border-b border-[#DDD0BC]">
+            <Store className="w-4 h-4 " />
+            <h3 className="font-serif text-lg font-bold ">
               Bengaluru Flagship (Commercial Street Sanctum)
             </h3>
           </div>
 
           <div className="space-y-4 text-xs">
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+              <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                 Full Physical Address
               </label>
               <textarea
                 rows={2}
                 value={settings.bengaluruAddress}
                 onChange={(e) => setSettings({ ...settings, bengaluruAddress: e.target.value })}
-                className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                   Primary Mobile
                 </label>
                 <input
                   type="text"
                   value={settings.bengaluruPhone1}
                   onChange={(e) => setSettings({ ...settings, bengaluruPhone1: e.target.value })}
-                  className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                  className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                   Landline Phone
                 </label>
                 <input
                   type="text"
                   value={settings.bengaluruPhone2}
                   onChange={(e) => setSettings({ ...settings, bengaluruPhone2: e.target.value })}
-                  className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                  className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+                <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                   WhatsApp Concierge Line
                 </label>
                 <input
                   type="text"
                   value={settings.bengaluruWhatsapp}
                   onChange={(e) => setSettings({ ...settings, bengaluruWhatsapp: e.target.value })}
-                  className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                  className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#A89D8F] mb-1 font-semibold">
+              <label className="block text-[11px] uppercase tracking-wider  mb-1 font-semibold">
                 Store Timings
               </label>
               <input
                 type="text"
                 value={settings.bengaluruTimings}
                 onChange={(e) => setSettings({ ...settings, bengaluruTimings: e.target.value })}
-                className="w-full bg-[#120F0D] border border-[#3D3020] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
               />
             </div>
           </div>

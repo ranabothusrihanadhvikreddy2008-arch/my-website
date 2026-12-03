@@ -12,8 +12,8 @@ export const AdminLogout: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#080706] text-[#FBF7F0] flex items-center justify-center p-4 py-12">
-      <div className="w-full max-w-md bg-gradient-to-b from-[#16120D] to-[#0D0A08] border-2 border-[#8A6D3B] rounded-sm p-6 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.95)] text-center space-y-6 relative overflow-hidden">
+    <div className="min-h-screen bg-[#F5EFE6] text-black flex items-center justify-center p-4 py-12">
+      <div className="w-full max-w-md bg-gradient-to-b from-[#FAF6EE] to-[#EFE6D5] border-2 border-[#B89F72] rounded-sm p-6 sm:p-8 shadow-2xl text-center space-y-6 relative overflow-hidden">
         {/* Decorative corner accents */}
         <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-[#E5B544]" />
         <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-[#E5B544]" />
@@ -21,26 +21,26 @@ export const AdminLogout: React.FC = () => {
         <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-[#E5B544]" />
 
         {/* Security Lock Icon */}
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#20170F] border border-[#A68038] text-[#E5B544] mb-1 shadow-gold-glow">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#E5D8C3] border border-[#B89F72]  mb-1 shadow-gold-glow">
           <Lock className="w-8 h-8" />
         </div>
 
         {/* Message */}
         <div className="space-y-2">
-          <span className="text-[10px] font-bold tracking-[0.25em] text-[#E5B544] uppercase block">
+          <span className="text-[10px] font-bold tracking-[0.25em]  uppercase block">
             ADMINISTRATIVE TERMINAL
           </span>
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#FBF7F0]">
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold ">
             Terminal Session Closed
           </h1>
-          <p className="text-xs text-[#A89D8F] max-w-xs mx-auto leading-relaxed">
+          <p className="text-xs  max-w-xs mx-auto leading-relaxed">
             Staff credentials and administrative privileges have been revoked for this session. Inventory database and rate modification keys are securely locked.
           </p>
         </div>
 
         {/* Security badge */}
-        <div className="inline-flex items-center gap-2 bg-[#1B140D] border border-[#4A381E] px-3.5 py-1.5 rounded-full text-[11px] text-[#D4AF37]">
-          <ShieldCheck className="w-4 h-4 text-emerald-400" />
+        <div className="inline-flex items-center gap-2 bg-[#EFE6D5] border border-[#B89F72] px-3.5 py-1.5 rounded-full text-[11px] ">
+          <ShieldCheck className="w-4 h-4 " />
           <span>Vault Locked • TLS 1.3 Certified</span>
         </div>
 
@@ -61,7 +61,7 @@ export const AdminLogout: React.FC = () => {
           <div className="pt-2">
             <Link
               to="/portal/login"
-              className="text-xs text-[#A89D8F] hover:text-[#E5B544] hover:underline"
+              className="text-xs   hover:underline"
             >
               Need Customer Passbook? Switch to Customer Login
             </Link>

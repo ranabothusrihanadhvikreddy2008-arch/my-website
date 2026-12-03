@@ -67,54 +67,54 @@ export const BookViewingModal: React.FC<BookViewingModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg bg-[#16120E] border border-[#5E4A28] rounded-sm p-6 sm:p-8 shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="relative w-full max-w-lg bg-[#EFE6D5] border border-[#B89F72] rounded-sm p-6 sm:p-8 shadow-2xl overflow-hidden">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-[#A89D8F] hover:text-[#FBF7F0] transition-colors p-1"
+          className="absolute top-4 right-4   transition-colors p-1"
         >
           <X className="w-5 h-5" />
         </button>
 
         {isSubmitted ? (
           <div className="text-center py-8 space-y-3">
-            <div className="w-12 h-12 bg-emerald-950 border border-emerald-600 rounded-full flex items-center justify-center mx-auto text-emerald-400">
+            <div className="w-12 h-12 bg-[#E3EDE0] border border-emerald-600 rounded-full flex items-center justify-center mx-auto ">
               <Sparkles className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-serif font-bold text-[#FBF7F0]">
+            <h3 className="text-xl font-serif font-bold ">
               Sanctum Viewing Reserved!
             </h3>
-            <p className="text-xs text-[#B3A696] max-w-xs mx-auto">
+            <p className="text-xs  max-w-xs mx-auto">
               Our Senior Karigar and Flagship Manager have confirmed your slot at {formData.showroomLocation}. A confirmation email and WhatsApp message have been dispatched directly to {formData.email || user?.email || 'your contact'}.
             </p>
           </div>
         ) : (
           <div>
             <div className="text-center mb-6">
-              <div className="flex items-center justify-center gap-1.5 text-xs text-[#D4AF37] uppercase tracking-widest font-semibold mb-1">
+              <div className="flex items-center justify-center gap-1.5 text-xs  uppercase tracking-widest font-semibold mb-1">
                 <Calendar className="w-3.5 h-3.5" />
                 <span>Private Viewing Suite</span>
               </div>
-              <h3 className="text-2xl font-serif font-bold text-[#FBF7F0]">
+              <h3 className="text-2xl font-serif font-bold ">
                 Book Showroom Viewing
               </h3>
-              <p className="text-xs text-[#A89D8F] mt-1">
+              <p className="text-xs  mt-1">
                 Experience heritage nakshi masterworks in private luxury suites with certified live Karatmeter testing.
               </p>
             </div>
 
             {/* Email & Login Order Notice */}
             {user ? (
-              <div className="mb-4 p-2.5 bg-emerald-950/40 border border-emerald-800/80 rounded-xs flex items-center gap-2 text-xs text-emerald-300">
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+              <div className="mb-4 p-2.5 bg-[#E3EDE0] border border-emerald-800/80 rounded-xs flex items-center gap-2 text-xs ">
+                <CheckCircle2 className="w-4 h-4 shrink-0 " />
                 <span>
                   Logged in as <strong>{user.name}</strong> ({user.email}). Viewing confirmation and bullion slip will be sent directly to your email.
                 </span>
               </div>
             ) : (
-              <div className="mb-4 p-2.5 bg-[#1C1610] border border-[#6E5325] rounded-xs flex items-start justify-between gap-2 text-xs text-[#C5B8A8]">
+              <div className="mb-4 p-2.5 bg-[#EFE6D5] border border-[#B89F72] rounded-xs flex items-start justify-between gap-2 text-xs ">
                 <div className="flex items-start gap-2">
-                  <Mail className="w-4 h-4 text-[#E5B544] shrink-0 mt-0.5" />
+                  <Mail className="w-4 h-4  shrink-0 mt-0.5" />
                   <span>
                     <strong>Important:</strong> Sign in or enter your email so that booking confirmations, gold invoices, and bullion dispatch updates are sent directly to your email.
                   </span>
@@ -122,7 +122,7 @@ export const BookViewingModal: React.FC<BookViewingModalProps> = ({
                 <Link
                   to="/login"
                   onClick={onClose}
-                  className="text-[10px] bg-[#2E2214] hover:bg-[#E5B544] text-[#E5B544] hover:text-[#0C0A09] font-bold px-2 py-1 rounded-xs border border-[#8A6D3B] uppercase tracking-wider shrink-0 transition-colors"
+                  className="text-[10px] bg-[#E5D8C3] hover:bg-[#E5B544]   font-bold px-2 py-1 rounded-xs border border-[#B89F72] uppercase tracking-wider shrink-0 transition-colors"
                 >
                   Sign In
                 </Link>
@@ -131,7 +131,7 @@ export const BookViewingModal: React.FC<BookViewingModalProps> = ({
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#C4B5A5] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider  mb-1">
                   Full Name *
                 </label>
                 <input
@@ -140,13 +140,13 @@ export const BookViewingModal: React.FC<BookViewingModalProps> = ({
                   placeholder="e.g. Smt. Gayatri Rao"
                   value={formData.customerName}
                   onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
-                  className="w-full bg-[#120F0D] border border-[#3A2E1F] rounded-xs px-3.5 py-2.5 text-sm text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                  className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3.5 py-2.5 text-sm  focus:outline-none focus:border-[#E5B544]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#C4B5A5] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-wider  mb-1">
                     WhatsApp Phone *
                   </label>
                   <input
@@ -155,12 +155,12 @@ export const BookViewingModal: React.FC<BookViewingModalProps> = ({
                     placeholder="+91 98490 00000"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full bg-[#120F0D] border border-[#3A2E1F] rounded-xs px-3.5 py-2.5 text-sm text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3.5 py-2.5 text-sm  focus:outline-none focus:border-[#E5B544]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#C4B5A5] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-wider  mb-1">
                     Email (Optional)
                   </label>
                   <input
@@ -168,20 +168,20 @@ export const BookViewingModal: React.FC<BookViewingModalProps> = ({
                     placeholder="name@domain.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full bg-[#120F0D] border border-[#3A2E1F] rounded-xs px-3.5 py-2.5 text-sm text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3.5 py-2.5 text-sm  focus:outline-none focus:border-[#E5B544]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#C4B5A5] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-wider  mb-1">
                     Showroom Location
                   </label>
                   <select
                     value={formData.showroomLocation}
                     onChange={(e) => setFormData({ ...formData, showroomLocation: e.target.value as any })}
-                    className="w-full bg-[#120F0D] border border-[#3A2E1F] rounded-xs px-3 py-2.5 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2.5 text-xs  focus:outline-none focus:border-[#E5B544]"
                   >
                     <option value="Hyderabad Flagship (Pot Market)">Hyderabad (Pot Market)</option>
                     <option value="Bengaluru Flagship (Commercial St)">Bengaluru (Commercial St)</option>
@@ -189,13 +189,13 @@ export const BookViewingModal: React.FC<BookViewingModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#C4B5A5] mb-1">
+                  <label className="block text-xs font-semibold uppercase tracking-wider  mb-1">
                     Occasion / Requirement
                   </label>
                   <select
                     value={formData.occasion}
                     onChange={(e) => setFormData({ ...formData, occasion: e.target.value })}
-                    className="w-full bg-[#120F0D] border border-[#3A2E1F] rounded-xs px-3 py-2.5 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                    className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2.5 text-xs  focus:outline-none focus:border-[#E5B544]"
                   >
                     <option value="Bridal Wedding Trousseau (Heavy Sets)">Bridal Wedding Trousseau</option>
                     <option value="Antique Nakshi Bangles (Pairs / Sets)">Antique Nakshi Bangles</option>
@@ -207,7 +207,7 @@ export const BookViewingModal: React.FC<BookViewingModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#C4B5A5] mb-1">
+                <label className="block text-xs font-semibold uppercase tracking-wider  mb-1">
                   Specific Notes or Custom Design References (Optional)
                 </label>
                 <textarea
@@ -215,7 +215,7 @@ export const BookViewingModal: React.FC<BookViewingModalProps> = ({
                   placeholder="Tell us if you have a target gold weight in mind or specific Muhurtham dates..."
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  className="w-full bg-[#120F0D] border border-[#3A2E1F] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                  className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                 />
               </div>
 

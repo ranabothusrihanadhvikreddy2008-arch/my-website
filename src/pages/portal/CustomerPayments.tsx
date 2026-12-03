@@ -114,15 +114,15 @@ export const CustomerPayments: React.FC = () => {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#261E15]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#DDD0BC]">
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4AF37]">
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] ">
             TAX PASSBOOK & LEDGER
           </span>
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#FBF7F0] mt-0.5">
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold  mt-0.5">
             Payment History & Passbook
           </h1>
-          <p className="text-xs text-[#9E9080] mt-1 max-w-2xl">
+          <p className="text-xs  mt-1 max-w-2xl">
             Verified audit trail of all monthly deposits for your Swarna Sanchay 11+1 bullion scheme with downloadable GST invoices.
           </p>
         </div>
@@ -132,7 +132,7 @@ export const CustomerPayments: React.FC = () => {
             variant="outline"
             size="sm"
             onClick={() => setIsStatementModalOpen(true)}
-            icon={<FileText className="w-3.5 h-3.5 text-[#E5B544]" />}
+            icon={<FileText className="w-3.5 h-3.5 " />}
           >
             Passbook Statement
           </GoldButton>
@@ -153,7 +153,7 @@ export const CustomerPayments: React.FC = () => {
       {/* Subscription Selector (if user has accounts) */}
       {userSubs.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 pb-2">
-          <span className="text-xs text-[#8A7E70] font-semibold uppercase tracking-wider mr-1">
+          <span className="text-xs  font-semibold uppercase tracking-wider mr-1">
             Active Scheme Account:
           </span>
           {userSubs.map((sub) => (
@@ -162,8 +162,8 @@ export const CustomerPayments: React.FC = () => {
               onClick={() => setSelectedSubId(sub.id)}
               className={`px-3 py-1.5 rounded-xs text-xs font-semibold tracking-wider transition-colors ${
                 selectedSubId === sub.id
-                  ? 'bg-[#291F13] text-[#E5B544] border border-[#6E5325]'
-                  : 'bg-[#14100D] text-[#8A7E70] border border-[#2D2419] hover:text-[#FBF7F0]'
+                  ? 'bg-[#E5D8C3]  border border-[#B89F72]'
+                  : 'bg-[#FAF6EE]  border border-[#D2C3AB] '
               }`}
             >
               <span className="font-mono">{sub.subscriptionNumber}</span> ({sub.planName} • ₹{sub.monthlyAmount.toLocaleString('en-IN')}/mo)
@@ -174,8 +174,8 @@ export const CustomerPayments: React.FC = () => {
               onClick={() => setSelectedSubId('ALL')}
               className={`px-3 py-1.5 rounded-xs text-xs font-semibold tracking-wider transition-colors ${
                 selectedSubId === 'ALL'
-                  ? 'bg-[#291F13] text-[#E5B544] border border-[#6E5325]'
-                  : 'bg-[#14100D] text-[#8A7E70] border border-[#2D2419] hover:text-[#FBF7F0]'
+                  ? 'bg-[#E5D8C3]  border border-[#B89F72]'
+                  : 'bg-[#FAF6EE]  border border-[#D2C3AB] '
               }`}
             >
               All Schemes ({relevantPayments.length})
@@ -187,31 +187,31 @@ export const CustomerPayments: React.FC = () => {
       {/* 4 Summary KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Deposited */}
-        <div className="bg-[#14100D] border border-[#2D2419] p-5 rounded-sm space-y-2">
-          <div className="flex items-center justify-between text-[#8A7E70]">
+        <div className="bg-[#FAF6EE] border border-[#D2C3AB] p-5 rounded-sm space-y-2">
+          <div className="flex items-center justify-between ">
             <span className="text-[10px] uppercase tracking-wider font-semibold">Total Deposited</span>
-            <TrendingUp className="w-4 h-4 text-emerald-400" />
+            <TrendingUp className="w-4 h-4 " />
           </div>
-          <div className="text-2xl font-serif font-bold text-[#FBF7F0]">
+          <div className="text-2xl font-serif font-bold ">
             ₹{totalPaid.toLocaleString('en-IN')}
           </div>
-          <div className="text-[11px] text-[#A89D8F] flex items-center gap-1">
-            <span className="text-[#E5B544] font-semibold">~{approxGramsAccumulated}g</span>
+          <div className="text-[11px]  flex items-center gap-1">
+            <span className=" font-semibold">~{approxGramsAccumulated}g</span>
             <span>22K Pure Bullion Backed</span>
           </div>
         </div>
 
         {/* Tenure Progress */}
-        <div className="bg-[#14100D] border border-[#2D2419] p-5 rounded-sm space-y-2">
-          <div className="flex items-center justify-between text-[#8A7E70]">
+        <div className="bg-[#FAF6EE] border border-[#D2C3AB] p-5 rounded-sm space-y-2">
+          <div className="flex items-center justify-between ">
             <span className="text-[10px] uppercase tracking-wider font-semibold">Instalments Paid</span>
-            <span className="text-xs font-mono font-bold text-[#E5B544]">{progressPercent}%</span>
+            <span className="text-xs font-mono font-bold ">{progressPercent}%</span>
           </div>
-          <div className="text-2xl font-serif font-bold text-[#FBF7F0]">
-            {installmentsPaidCount} / {tenureMonths} <span className="text-xs text-[#8A7E70] font-sans font-normal">Months</span>
+          <div className="text-2xl font-serif font-bold ">
+            {installmentsPaidCount} / {tenureMonths} <span className="text-xs  font-sans font-normal">Months</span>
           </div>
           {/* Progress bar */}
-          <div className="w-full bg-[#201811] h-1.5 rounded-full overflow-hidden">
+          <div className="w-full bg-[#E5D8C3] h-1.5 rounded-full overflow-hidden">
             <div
               className="bg-gradient-to-r from-[#D4AF37] to-[#E5B544] h-full rounded-full transition-all duration-500"
               style={{ width: `${progressPercent}%` }}
@@ -220,36 +220,36 @@ export const CustomerPayments: React.FC = () => {
         </div>
 
         {/* Next Due */}
-        <div className="bg-[#14100D] border border-[#2D2419] p-5 rounded-sm space-y-2">
-          <div className="flex items-center justify-between text-[#8A7E70]">
+        <div className="bg-[#FAF6EE] border border-[#D2C3AB] p-5 rounded-sm space-y-2">
+          <div className="flex items-center justify-between ">
             <span className="text-[10px] uppercase tracking-wider font-semibold">Next Due Date</span>
-            <Calendar className="w-4 h-4 text-[#E5B544]" />
+            <Calendar className="w-4 h-4 " />
           </div>
-          <div className="text-lg font-serif font-bold text-[#E5B544]">
+          <div className="text-lg font-serif font-bold ">
             {activeSub?.status === 'MATURED' ? 'Scheme Matured' : activeSub?.nextDueDate || '15th of next month'}
           </div>
-          <div className="text-[11px] text-[#A89D8F]">
-            Amount: <strong className="text-[#FBF7F0]">₹{monthlyInstAmount.toLocaleString('en-IN')}</strong>
+          <div className="text-[11px] ">
+            Amount: <strong className="">₹{monthlyInstAmount.toLocaleString('en-IN')}</strong>
           </div>
         </div>
 
         {/* 12th Month Bonus */}
-        <div className="bg-[#14100D] border border-[#2D2419] p-5 rounded-sm space-y-2">
-          <div className="flex items-center justify-between text-[#8A7E70]">
+        <div className="bg-[#FAF6EE] border border-[#D2C3AB] p-5 rounded-sm space-y-2">
+          <div className="flex items-center justify-between ">
             <span className="text-[10px] uppercase tracking-wider font-semibold">12th Month Bonus</span>
-            <Gift className="w-4 h-4 text-[#D4AF37]" />
+            <Gift className="w-4 h-4 " />
           </div>
-          <div className="text-2xl font-serif font-bold text-[#E5B544]">
+          <div className="text-2xl font-serif font-bold ">
             + ₹{bonusAmount.toLocaleString('en-IN')}
           </div>
-          <div className="text-[11px] text-emerald-400 font-semibold">
+          <div className="text-[11px]  font-semibold">
             100% Making Charge Waiver
           </div>
         </div>
       </div>
 
       {/* Toolbar: Search, Method Filter, Status Filter, View Toggle */}
-      <div className="bg-[#14100D] border border-[#2D2419] p-4 rounded-sm flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-[#FAF6EE] border border-[#D2C3AB] p-4 rounded-sm flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Search */}
         <div className="relative w-full md:w-72">
           <input
@@ -257,9 +257,9 @@ export const CustomerPayments: React.FC = () => {
             placeholder="Search receipt #, ref, amount..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-[#100D0B] border border-[#352B1E] rounded-xs pl-8 pr-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+            className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs pl-8 pr-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
           />
-          <Search className="w-3.5 h-3.5 text-[#8A7E70] absolute left-2.5 top-3" />
+          <Search className="w-3.5 h-3.5  absolute left-2.5 top-3" />
         </div>
 
         {/* Filter dropdowns & View Mode Toggle */}
@@ -268,7 +268,7 @@ export const CustomerPayments: React.FC = () => {
           <select
             value={methodFilter}
             onChange={(e) => setMethodFilter(e.target.value)}
-            className="bg-[#100D0B] border border-[#352B1E] text-xs text-[#FBF7F0] px-3 py-2 rounded-xs focus:outline-none focus:border-[#E5B544]"
+            className="bg-[#FAF6EE] border border-[#D2C3AB] text-xs  px-3 py-2 rounded-xs focus:outline-none focus:border-[#E5B544]"
           >
             <option value="All">All Methods</option>
             <option value="UPI">UPI</option>
@@ -281,7 +281,7 @@ export const CustomerPayments: React.FC = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-[#100D0B] border border-[#352B1E] text-xs text-[#FBF7F0] px-3 py-2 rounded-xs focus:outline-none focus:border-[#E5B544]"
+            className="bg-[#FAF6EE] border border-[#D2C3AB] text-xs  px-3 py-2 rounded-xs focus:outline-none focus:border-[#E5B544]"
           >
             <option value="All">All Statuses</option>
             <option value="SUCCESS">Success</option>
@@ -293,7 +293,7 @@ export const CustomerPayments: React.FC = () => {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
-            className="bg-[#100D0B] border border-[#352B1E] text-xs text-[#FBF7F0] px-3 py-2 rounded-xs focus:outline-none focus:border-[#E5B544]"
+            className="bg-[#FAF6EE] border border-[#D2C3AB] text-xs  px-3 py-2 rounded-xs focus:outline-none focus:border-[#E5B544]"
           >
             <option value="newest">Newest First</option>
             <option value="oldest">Oldest First</option>
@@ -301,11 +301,11 @@ export const CustomerPayments: React.FC = () => {
           </select>
 
           {/* View Toggle (Table vs Timeline) */}
-          <div className="flex items-center bg-[#100D0B] border border-[#352B1E] rounded-xs p-0.5">
+          <div className="flex items-center bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs p-0.5">
             <button
               onClick={() => setViewMode('table')}
               className={`px-2.5 py-1 text-xs rounded-xs font-semibold transition-colors ${
-                viewMode === 'table' ? 'bg-[#291F13] text-[#E5B544]' : 'text-[#8A7E70] hover:text-[#FBF7F0]'
+                viewMode === 'table' ? 'bg-[#E5D8C3] ' : ' '
               }`}
             >
               Ledger
@@ -313,7 +313,7 @@ export const CustomerPayments: React.FC = () => {
             <button
               onClick={() => setViewMode('timeline')}
               className={`px-2.5 py-1 text-xs rounded-xs font-semibold transition-colors ${
-                viewMode === 'timeline' ? 'bg-[#291F13] text-[#E5B544]' : 'text-[#8A7E70] hover:text-[#FBF7F0]'
+                viewMode === 'timeline' ? 'bg-[#E5D8C3] ' : ' '
               }`}
             >
               Passbook
@@ -324,10 +324,10 @@ export const CustomerPayments: React.FC = () => {
 
       {/* VIEW MODE 1: LEDGER TABLE */}
       {viewMode === 'table' ? (
-        <div className="bg-[#14100D] border border-[#2D2419] rounded-sm overflow-hidden shadow-xl">
+        <div className="bg-[#FAF6EE] border border-[#D2C3AB] rounded-sm overflow-hidden shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#18130F] text-[#8A7E70] uppercase tracking-wider text-[10px] border-b border-[#261E15]">
+              <thead className="bg-[#EFE6D5]  uppercase tracking-wider text-[10px] border-b border-[#DDD0BC]">
                 <tr>
                   <th className="py-3.5 px-4">Receipt #</th>
                   <th className="py-3.5 px-4">Scheme Account</th>
@@ -339,11 +339,11 @@ export const CustomerPayments: React.FC = () => {
                   <th className="py-3.5 px-4 text-right">Tax Voucher</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#211A12] text-[#C5B8A8]">
+              <tbody className="divide-y divide-[#DDD0BC] ">
                 {filteredPayments.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="py-12 text-center text-[#8A7E70]">
-                      <Receipt className="w-8 h-8 text-[#5E4A28] mx-auto mb-2 opacity-50" />
+                    <td colSpan={8} className="py-12 text-center ">
+                      <Receipt className="w-8 h-8  mx-auto mb-2 opacity-50" />
                       <p className="text-sm">No payment records found matching your filters.</p>
                       <button
                         onClick={() => {
@@ -351,7 +351,7 @@ export const CustomerPayments: React.FC = () => {
                           setMethodFilter('All');
                           setStatusFilter('All');
                         }}
-                        className="text-xs text-[#E5B544] underline mt-2"
+                        className="text-xs  underline mt-2"
                       >
                         Reset filters
                       </button>
@@ -359,44 +359,44 @@ export const CustomerPayments: React.FC = () => {
                   </tr>
                 ) : (
                   filteredPayments.map((pay) => (
-                    <tr key={pay.id} className="hover:bg-[#1A1612] transition-colors">
-                      <td className="py-3.5 px-4 font-mono font-bold text-[#D4AF37]">
+                    <tr key={pay.id} className="hover:bg-[#EFE6D5] transition-colors">
+                      <td className="py-3.5 px-4 font-mono font-bold ">
                         {pay.receiptNumber}
                       </td>
                       <td className="py-3.5 px-4 font-mono text-[11px]">
                         {pay.subscriptionNumber}
                       </td>
-                      <td className="py-3.5 px-4 font-semibold text-[#FBF7F0]">
+                      <td className="py-3.5 px-4 font-semibold ">
                         Month #{pay.installmentNumber}
                       </td>
-                      <td className="py-3.5 px-4 font-mono font-bold text-[#FBF7F0]">
+                      <td className="py-3.5 px-4 font-mono font-bold ">
                         ₹{pay.amount.toLocaleString('en-IN')}
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-1.5">
-                          <span className="bg-[#1C1711] px-2 py-0.5 rounded border border-[#3A2E1F] text-[10px] font-mono text-[#D4AF37]">
+                          <span className="bg-[#EFE6D5] px-2 py-0.5 rounded border border-[#D2C3AB] text-[10px] font-mono ">
                             {pay.paymentMethod}
                           </span>
-                          <span className="text-[10px] text-[#8A7E70] truncate max-w-[130px]" title={pay.transactionRef}>
+                          <span className="text-[10px]  truncate max-w-[130px]" title={pay.transactionRef}>
                             {pay.transactionRef}
                           </span>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-[11px] text-[#8A7E70]">
+                      <td className="py-3.5 px-4 text-[11px] ">
                         <div>{pay.date}</div>
-                        <div className="text-[10px] text-[#5A5043]">{pay.time}</div>
+                        <div className="text-[10px] ">{pay.time}</div>
                       </td>
                       <td className="py-3.5 px-4">
                         {pay.status === 'SUCCESS' ? (
-                          <span className="bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-xs">
+                          <span className="bg-[#E3EDE0]  border border-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-xs">
                             SUCCESS
                           </span>
                         ) : pay.status === 'PENDING' ? (
-                          <span className="bg-amber-950 text-amber-400 border border-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-xs">
+                          <span className="bg-[#EFE4CE]  border border-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-xs">
                             PENDING
                           </span>
                         ) : (
-                          <span className="bg-rose-950 text-rose-400 border border-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-xs">
+                          <span className="bg-[#F3DFDD]  border border-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-xs">
                             FAILED
                           </span>
                         )}
@@ -404,7 +404,7 @@ export const CustomerPayments: React.FC = () => {
                       <td className="py-3.5 px-4 text-right">
                         <button
                           onClick={() => setSelectedReceipt(pay)}
-                          className="inline-flex items-center gap-1.5 bg-[#1F1710] hover:bg-[#2A2117] text-[#E5B544] border border-[#4D3A1F] px-2.5 py-1 rounded-xs text-[11px] font-semibold transition-colors"
+                          className="inline-flex items-center gap-1.5 bg-[#E5D8C3] hover:bg-[#E5D8C3]  border border-[#B89F72] px-2.5 py-1 rounded-xs text-[11px] font-semibold transition-colors"
                         >
                           <Printer className="w-3 h-3" />
                           <span>Print Voucher</span>
@@ -419,17 +419,17 @@ export const CustomerPayments: React.FC = () => {
         </div>
       ) : (
         /* VIEW MODE 2: PASSBOOK TIMELINE (Month 1 to 12) */
-        <div className="bg-[#14100D] border border-[#2D2419] rounded-sm p-6 sm:p-8 space-y-6">
-          <div className="flex items-center justify-between border-b border-[#261E15] pb-4">
+        <div className="bg-[#FAF6EE] border border-[#D2C3AB] rounded-sm p-6 sm:p-8 space-y-6">
+          <div className="flex items-center justify-between border-b border-[#DDD0BC] pb-4">
             <div>
-              <h3 className="font-serif text-lg font-bold text-[#FBF7F0]">
+              <h3 className="font-serif text-lg font-bold ">
                 Swarna Sanchay 11+1 Passbook Journey
               </h3>
-              <p className="text-xs text-[#8A7E70] mt-0.5">
+              <p className="text-xs  mt-0.5">
                 11 systematic monthly installments unlock the 12th month bonus with 100% making charges waived.
               </p>
             </div>
-            <span className="text-xs font-mono font-bold text-[#D4AF37] bg-[#201811] px-3 py-1 rounded border border-[#4A3B23]">
+            <span className="text-xs font-mono font-bold  bg-[#E5D8C3] px-3 py-1 rounded border border-[#B89F72]">
               {installmentsPaidCount} of {tenureMonths} Completed
             </span>
           </div>
@@ -447,61 +447,61 @@ export const CustomerPayments: React.FC = () => {
                   key={monthNum}
                   className={`p-4 rounded-sm border transition-all ${
                     isBonusMonth
-                      ? 'bg-[#1C160F] border-[#E5B544]/60 shadow-lg'
+                      ? 'bg-[#EFE6D5] border-[#E5B544]/60 shadow-lg'
                       : isPaid
-                      ? 'bg-[#110E0B] border-emerald-900/60'
+                      ? 'bg-[#FAF6EE] border-emerald-900/60'
                       : isNextDue
-                      ? 'bg-[#18130E] border-[#E5B544] ring-1 ring-[#E5B544]/40'
-                      : 'bg-[#0E0C0A] border-[#221B13] opacity-60'
+                      ? 'bg-[#EFE6D5] border-[#E5B544] ring-1 ring-[#E5B544]/40'
+                      : 'bg-[#F5EFE6] border-[#DDD0BC] opacity-60'
                   }`}
                 >
-                  <div className="flex items-center justify-between pb-2 border-b border-[#201A13]">
-                    <span className="text-xs font-serif font-bold text-[#FBF7F0]">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#DDD0BC]">
+                    <span className="text-xs font-serif font-bold ">
                       {isBonusMonth ? '★ Month #12 Bonus' : `Month #${monthNum}`}
                     </span>
                     {isPaid ? (
-                      <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-400">
+                      <span className="flex items-center gap-1 text-[10px] font-bold ">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Paid</span>
                       </span>
                     ) : isNextDue ? (
-                      <span className="text-[10px] font-bold text-[#E5B544] bg-[#2E2214] px-1.5 py-0.5 rounded border border-[#6E5325]">
+                      <span className="text-[10px] font-bold  bg-[#E5D8C3] px-1.5 py-0.5 rounded border border-[#B89F72]">
                         Due Now
                       </span>
                     ) : isBonusMonth ? (
-                      <span className="text-[10px] font-bold text-[#E5B544] flex items-center gap-1">
+                      <span className="text-[10px] font-bold  flex items-center gap-1">
                         <Sparkles className="w-3 h-3" />
                         <span>Gifted</span>
                       </span>
                     ) : (
-                      <span className="text-[10px] text-[#5A5043]">Scheduled</span>
+                      <span className="text-[10px] ">Scheduled</span>
                     )}
                   </div>
 
                   <div className="py-3 space-y-1">
-                    <div className="text-lg font-serif font-bold text-[#FBF7F0]">
+                    <div className="text-lg font-serif font-bold ">
                       {isBonusMonth ? (
-                        <span className="text-[#E5B544]">+ ₹{bonusAmount.toLocaleString('en-IN')} Free</span>
+                        <span className="">+ ₹{bonusAmount.toLocaleString('en-IN')} Free</span>
                       ) : (
                         `₹${(paidRecord?.amount || monthlyInstAmount).toLocaleString('en-IN')}`
                       )}
                     </div>
 
                     {isPaid && paidRecord ? (
-                      <div className="text-[11px] text-[#8A7E70] space-y-0.5 pt-1">
-                        <div className="font-mono text-[#D4AF37]">{paidRecord.receiptNumber}</div>
+                      <div className="text-[11px]  space-y-0.5 pt-1">
+                        <div className="font-mono ">{paidRecord.receiptNumber}</div>
                         <div>{paidRecord.date} • {paidRecord.paymentMethod}</div>
                       </div>
                     ) : isNextDue ? (
-                      <div className="text-[11px] text-[#A89D8F] pt-1">
+                      <div className="text-[11px]  pt-1">
                         Due: {activeSub?.nextDueDate || 'This Month'}
                       </div>
                     ) : isBonusMonth ? (
-                      <div className="text-[11px] text-[#A89D8F] pt-1">
+                      <div className="text-[11px]  pt-1">
                         Credited by Sri Ganesh upon 11 instalments
                       </div>
                     ) : (
-                      <div className="text-[11px] text-[#5A5043] pt-1">
+                      <div className="text-[11px]  pt-1">
                         Upcoming systematic deposit
                       </div>
                     )}
@@ -510,7 +510,7 @@ export const CustomerPayments: React.FC = () => {
                   {isPaid && paidRecord && (
                     <button
                       onClick={() => setSelectedReceipt(paidRecord)}
-                      className="w-full mt-2 text-center text-[10px] text-[#E5B544] hover:underline flex items-center justify-center gap-1 font-semibold py-1 bg-[#1A140E] rounded border border-[#3E3120]"
+                      className="w-full mt-2 text-center text-[10px]  hover:underline flex items-center justify-center gap-1 font-semibold py-1 bg-[#EFE6D5] rounded border border-[#D2C3AB]"
                     >
                       <Printer className="w-3 h-3" />
                       <span>View Receipt</span>
@@ -520,7 +520,7 @@ export const CustomerPayments: React.FC = () => {
                   {isNextDue && (
                     <button
                       onClick={() => setIsRazorpayOpen(true)}
-                      className="w-full mt-2 text-center text-[11px] bg-[#E5B544] hover:bg-[#D4A333] text-[#0C0A09] font-bold py-1.5 rounded-xs transition-colors flex items-center justify-center gap-1"
+                      className="w-full mt-2 text-center text-[11px] bg-[#E5B544] hover:bg-[#D4A333]  font-bold py-1.5 rounded-xs transition-colors flex items-center justify-center gap-1"
                     >
                       <CreditCard className="w-3.5 h-3.5" />
                       <span>Pay Month #{monthNum}</span>
@@ -556,23 +556,23 @@ export const CustomerPayments: React.FC = () => {
 
       {/* Consolidated Passbook Statement Modal */}
       {isStatementModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-2xl bg-[#14100C] border border-[#5E4A28] rounded-sm p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-[#2D2419] mb-5">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#E5B544]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="relative w-full max-w-2xl bg-[#FAF6EE] border border-[#B89F72] rounded-sm p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D2C3AB] mb-5">
+              <span className="text-xs font-bold uppercase tracking-wider ">
                 CONSOLIDATED PASSBOOK STATEMENT
               </span>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => window.print()}
-                  className="px-3 py-1 bg-[#1E1711] text-[#E5B544] hover:bg-[#2A2117] border border-[#4D3A1F] rounded-xs text-xs font-semibold flex items-center gap-1.5"
+                  className="px-3 py-1 bg-[#E5D8C3]  hover:bg-[#E5D8C3] border border-[#B89F72] rounded-xs text-xs font-semibold flex items-center gap-1.5"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print Statement</span>
                 </button>
                 <button
                   onClick={() => setIsStatementModalOpen(false)}
-                  className="p-1 text-[#8A7E70] hover:text-[#FBF7F0]"
+                  className="p-1  "
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -580,18 +580,18 @@ export const CustomerPayments: React.FC = () => {
             </div>
 
             {/* Printable Passbook Paper */}
-            <div className="bg-[#FAF7F2] text-[#1C1611] p-6 sm:p-8 rounded-xs space-y-6 border border-[#D5C7B2] font-sans">
+            <div className="bg-[#FAF7F2]  p-6 sm:p-8 rounded-xs space-y-6 border border-[#D5C7B2] font-sans">
               <div className="text-center border-b border-[#D5C7B2] pb-4 space-y-1">
                 <div className="flex items-center justify-center gap-2">
-                  <Crown className="w-5 h-5 text-[#9E7B35]" />
-                  <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-wider uppercase text-[#1C1611]">
+                  <Crown className="w-5 h-5 " />
+                  <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-wider uppercase ">
                     Sri Ganesh Jewellery
                   </h2>
                 </div>
-                <p className="text-[10px] tracking-widest uppercase text-[#736352] font-semibold">
+                <p className="text-[10px] tracking-widest uppercase  font-semibold">
                   Swarna Sanchay Systematic Gold Accumulation Passbook
                 </p>
-                <div className="inline-block bg-[#EFE8DD] px-2.5 py-0.5 rounded text-[9px] font-bold text-[#5C4933] border border-[#D1C2AD]">
+                <div className="inline-block bg-[#EFE8DD] px-2.5 py-0.5 rounded text-[9px] font-bold  border border-[#D1C2AD]">
                   GSTIN: 36AAACG1978B1Z4 • BIS Hallmarked 916
                 </div>
               </div>
@@ -599,14 +599,14 @@ export const CustomerPayments: React.FC = () => {
               {/* Subscriber Dossier */}
               <div className="grid grid-cols-2 gap-4 text-xs border border-[#D5C7B2] p-3 rounded-xs bg-[#F7F2E9]">
                 <div>
-                  <span className="text-[#736352] block text-[10px] uppercase font-bold">Subscriber Name</span>
+                  <span className=" block text-[10px] uppercase font-bold">Subscriber Name</span>
                   <strong className="text-sm font-semibold">{user?.name || activeSub?.userName}</strong>
-                  <div className="text-[11px] text-[#736352]">{user?.phone || activeSub?.userPhone}</div>
+                  <div className="text-[11px] ">{user?.phone || activeSub?.userPhone}</div>
                 </div>
                 <div className="text-right">
-                  <span className="text-[#736352] block text-[10px] uppercase font-bold">Scheme Account #</span>
-                  <strong className="text-sm font-mono text-[#9E7B35]">{activeSub?.subscriptionNumber}</strong>
-                  <div className="text-[10px] text-[#736352]">
+                  <span className=" block text-[10px] uppercase font-bold">Scheme Account #</span>
+                  <strong className="text-sm font-mono ">{activeSub?.subscriptionNumber}</strong>
+                  <div className="text-[10px] ">
                     Tenure: {activeSub?.installmentsPaid} of {activeSub?.tenureMonths} Months
                   </div>
                 </div>
@@ -616,7 +616,7 @@ export const CustomerPayments: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="bg-[#EFE8DD] text-[#5C4933] font-bold border-b border-[#D5C7B2]">
+                    <tr className="bg-[#EFE8DD]  font-bold border-b border-[#D5C7B2]">
                       <th className="py-2 px-2">Month</th>
                       <th className="py-2 px-2">Receipt #</th>
                       <th className="py-2 px-2">Date</th>
@@ -630,7 +630,7 @@ export const CustomerPayments: React.FC = () => {
                       .map((pay) => (
                         <tr key={pay.id}>
                           <td className="py-2 px-2 font-semibold">#{pay.installmentNumber}</td>
-                          <td className="py-2 px-2 font-mono text-[11px] text-[#9E7B35] font-semibold">
+                          <td className="py-2 px-2 font-mono text-[11px]  font-semibold">
                             {pay.receiptNumber}
                           </td>
                           <td className="py-2 px-2 text-[11px]">{pay.date}</td>
@@ -646,15 +646,15 @@ export const CustomerPayments: React.FC = () => {
                       <td colSpan={4} className="py-2.5 px-2 text-right uppercase text-[10px]">
                         Total Deposited to Date:
                       </td>
-                      <td className="py-2.5 px-2 text-right font-mono text-[#9E7B35] text-sm">
+                      <td className="py-2.5 px-2 text-right font-mono  text-sm">
                         ₹{totalPaid.toLocaleString('en-IN')}
                       </td>
                     </tr>
                     <tr className="border-t border-[#D5C7B2] font-bold bg-[#EFE8DD]">
-                      <td colSpan={4} className="py-2 px-2 text-right uppercase text-[10px] text-emerald-800">
+                      <td colSpan={4} className="py-2 px-2 text-right uppercase text-[10px] ">
                         12th Month Bonus (Upon Maturity):
                       </td>
-                      <td className="py-2 px-2 text-right font-mono text-emerald-800 text-sm">
+                      <td className="py-2 px-2 text-right font-mono  text-sm">
                         + ₹{bonusAmount.toLocaleString('en-IN')}
                       </td>
                     </tr>
@@ -663,14 +663,14 @@ export const CustomerPayments: React.FC = () => {
               </div>
 
               {/* Certified Seal */}
-              <div className="pt-4 border-t border-[#D5C7B2] flex items-center justify-between text-[10px] text-[#736352]">
-                <div className="flex items-center gap-1.5 font-bold text-[#5C4933]">
-                  <ShieldCheck className="w-4 h-4 text-[#9E7B35]" />
+              <div className="pt-4 border-t border-[#D5C7B2] flex items-center justify-between text-[10px] ">
+                <div className="flex items-center gap-1.5 font-bold ">
+                  <ShieldCheck className="w-4 h-4 " />
                   <span>100% Sovereign Gold Reserve Backed • Pot Market Flagship Atelier</span>
                 </div>
-                <div className="text-center font-serif italic text-xs font-bold text-[#382C1E]">
+                <div className="text-center font-serif italic text-xs font-bold ">
                   Srihari Achary <br />
-                  <span className="font-sans text-[9px] font-normal text-[#736352] not-italic uppercase">
+                  <span className="font-sans text-[9px] font-normal  not-italic uppercase">
                     Authorized Controller
                   </span>
                 </div>
@@ -680,7 +680,7 @@ export const CustomerPayments: React.FC = () => {
             <div className="mt-5 flex justify-end">
               <button
                 onClick={() => setIsStatementModalOpen(false)}
-                className="px-4 py-2 bg-[#1A1612] text-[#A89D8F] text-xs font-semibold uppercase tracking-wider rounded-xs hover:text-white"
+                className="px-4 py-2 bg-[#EFE6D5]  text-xs font-semibold uppercase tracking-wider rounded-xs "
               >
                 Close Statement
               </button>

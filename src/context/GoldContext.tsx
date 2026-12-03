@@ -434,9 +434,17 @@ export const GoldProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const toggleProductStock = (id: string) => {
+    const target = products.find((p) => p.id === id);
     setProducts((prev) =>
       prev.map((p) => (p.id === id ? { ...p, inStock: !p.inStock } : p))
     );
+    if (target) {
+      addToast(
+        target.inStock ? 'Marked Out of Stock' : 'Marked In Stock',
+        `${target.name} is now ${target.inStock ? 'Out of Stock' : 'In Stock'} across the storefront.`,
+        target.inStock ? 'warning' : 'success'
+      );
+    }
   };
 
   const addSubscription = (data: Omit<SchemeSubscription, 'id' | 'subscriptionNumber' | 'totalPaid' | 'installmentsPaid'>) => {

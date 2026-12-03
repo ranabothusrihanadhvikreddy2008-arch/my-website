@@ -111,8 +111,8 @@ export const GoldRateTrendChart: React.FC<GoldRateTrendChartProps> = ({
                 onClick={() => setSelectedMetal(key)}
                 className={`px-3 py-1.5 rounded-xs text-xs font-semibold border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#2E2214] text-[#E5B544] border-[#E5B544]'
-                    : 'bg-[#18130E] text-[#A89D8F] border-[#2D2419] hover:text-[#FBF7F0]'
+                    ? 'bg-[#E5D8C3]  border-[#E5B544]'
+                    : 'bg-[#EFE6D5]  border-[#D2C3AB] '
                 }`}
               >
                 {METAL_CONFIG[key].shortLabel}
@@ -135,8 +135,8 @@ export const GoldRateTrendChart: React.FC<GoldRateTrendChartProps> = ({
               onClick={() => setRange(opt.key)}
               className={`px-2.5 py-1 rounded-xs text-[11px] font-semibold border transition-colors cursor-pointer ${
                 range === opt.key
-                  ? 'bg-[#E5B544] text-[#0C0A09] border-[#E5B544]'
-                  : 'bg-[#14100D] text-[#A89D8F] border-[#2D2419] hover:text-[#FBF7F0]'
+                  ? 'bg-[#E5B544]  border-[#E5B544]'
+                  : 'bg-[#FAF6EE]  border-[#D2C3AB] '
               }`}
             >
               {opt.label}
@@ -147,23 +147,23 @@ export const GoldRateTrendChart: React.FC<GoldRateTrendChartProps> = ({
 
       {/* Period Summary Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-[#18130E] border border-[#2B2317] rounded-xs px-3 py-2.5">
-          <span className="text-[10px] uppercase tracking-wider text-[#8A7E70] block">Period High</span>
-          <strong className="text-sm font-mono text-[#FBF7F0] tabular-nums">{formatRate(stats.high)}</strong>
+        <div className="bg-[#EFE6D5] border border-[#D2C3AB] rounded-xs px-3 py-2.5">
+          <span className="text-[10px] uppercase tracking-wider  block">Period High</span>
+          <strong className="text-sm font-mono  tabular-nums">{formatRate(stats.high)}</strong>
         </div>
-        <div className="bg-[#18130E] border border-[#2B2317] rounded-xs px-3 py-2.5">
-          <span className="text-[10px] uppercase tracking-wider text-[#8A7E70] block">Period Low</span>
-          <strong className="text-sm font-mono text-[#FBF7F0] tabular-nums">{formatRate(stats.low)}</strong>
+        <div className="bg-[#EFE6D5] border border-[#D2C3AB] rounded-xs px-3 py-2.5">
+          <span className="text-[10px] uppercase tracking-wider  block">Period Low</span>
+          <strong className="text-sm font-mono  tabular-nums">{formatRate(stats.low)}</strong>
         </div>
-        <div className="bg-[#18130E] border border-[#2B2317] rounded-xs px-3 py-2.5">
-          <span className="text-[10px] uppercase tracking-wider text-[#8A7E70] block">Period Average</span>
-          <strong className="text-sm font-mono text-[#D4AF37] tabular-nums">{formatRate(stats.avg)}</strong>
+        <div className="bg-[#EFE6D5] border border-[#D2C3AB] rounded-xs px-3 py-2.5">
+          <span className="text-[10px] uppercase tracking-wider  block">Period Average</span>
+          <strong className="text-sm font-mono  tabular-nums">{formatRate(stats.avg)}</strong>
         </div>
-        <div className="bg-[#18130E] border border-[#2B2317] rounded-xs px-3 py-2.5">
-          <span className="text-[10px] uppercase tracking-wider text-[#8A7E70] block">Net Movement</span>
+        <div className="bg-[#EFE6D5] border border-[#D2C3AB] rounded-xs px-3 py-2.5">
+          <span className="text-[10px] uppercase tracking-wider  block">Net Movement</span>
           <strong
             className={`text-sm font-mono tabular-nums inline-flex items-center gap-1 ${
-              stats.delta >= 0 ? 'text-emerald-400' : 'text-rose-400'
+              stats.delta >= 0 ? '' : ''
             }`}
           >
             {stats.delta >= 0 ? <TrendingUp className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}
@@ -176,7 +176,7 @@ export const GoldRateTrendChart: React.FC<GoldRateTrendChartProps> = ({
 
       {/* Recharts Area Chart */}
       {chartData.length > 0 ? (
-        <div className={`w-full bg-[#110E0B] border border-[#2B2317] rounded-xs p-3 ${compact ? 'h-56' : 'h-72'}`}>
+        <div className={`w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs p-3 ${compact ? 'h-56' : 'h-72'}`}>
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={chartData} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
               <defs>
@@ -185,28 +185,28 @@ export const GoldRateTrendChart: React.FC<GoldRateTrendChartProps> = ({
                   <stop offset="95%" stopColor={meta.color} stopOpacity={0.02} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#261E15" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#DDD0BC" />
               <XAxis
                 dataKey="label"
-                stroke="#8A7E70"
-                tick={{ fill: '#9E9080', fontSize: 11 }}
-                axisLine={{ stroke: '#352B1E' }}
+                stroke="#000000"
+                tick={{ fill: '#000000', fontSize: 11 }}
+                axisLine={{ stroke: '#B89F72' }}
               />
               <YAxis
-                stroke="#8A7E70"
-                tick={{ fill: '#9E9080', fontSize: 11 }}
-                axisLine={{ stroke: '#352B1E' }}
+                stroke="#000000"
+                tick={{ fill: '#000000', fontSize: 11 }}
+                axisLine={{ stroke: '#B89F72' }}
                 domain={['auto', 'auto']}
                 tickFormatter={(v) => `₹${v}`}
                 width={64}
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#16120E',
-                  border: '1px solid #5E4A28',
+                  backgroundColor: '#FAF6EE',
+                  border: '1px solid #B89F72',
                   borderRadius: '4px',
                   fontSize: '12px',
-                  color: '#FBF7F0'
+                  color: '#000000'
                 }}
                 formatter={(val: number) => [`${formatRate(val)}${meta.unit}`, meta.label]}
                 labelFormatter={(_, payload) => {
@@ -217,18 +217,18 @@ export const GoldRateTrendChart: React.FC<GoldRateTrendChartProps> = ({
               <Area
                 type="monotone"
                 dataKey="value"
-                stroke={meta.color}
+                stroke="#8A6D3B"
                 strokeWidth={2}
                 fillOpacity={1}
                 fill={`url(#rateGrad-${selectedMetal})`}
-                activeDot={{ r: 4, stroke: '#0C0A09', strokeWidth: 2, fill: meta.color }}
+                activeDot={{ r: 4, stroke: '#000000', strokeWidth: 2, fill: '#E5B544' }}
               />
             </AreaChart>
           </ResponsiveContainer>
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center py-10 text-xs text-[#8A7E70] border border-[#2B2317] rounded-xs">
-          <BarChart3 className="w-6 h-6 mb-2 text-[#5E4A28]" />
+        <div className="flex flex-col items-center justify-center py-10 text-xs  border border-[#D2C3AB] rounded-xs">
+          <BarChart3 className="w-6 h-6 mb-2 " />
           <span>No historical rate entries recorded yet.</span>
         </div>
       )}

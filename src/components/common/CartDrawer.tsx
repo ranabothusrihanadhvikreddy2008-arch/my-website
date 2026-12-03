@@ -124,7 +124,7 @@ export const CartDrawer: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-xs animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs animate-in fade-in duration-200"
       role="dialog"
       aria-modal="true"
       aria-labelledby="cart-drawer-title"
@@ -132,18 +132,18 @@ export const CartDrawer: React.FC = () => {
         if (e.target === e.currentTarget) setIsCartOpen(false);
       }}
     >
-      <div className="w-full max-w-md bg-[#120E0B] border-l border-[#5E4A28] h-full flex flex-col shadow-2xl">
+      <div className="w-full max-w-md bg-[#FAF6EE] border-l border-[#B89F72] h-full flex flex-col shadow-2xl">
         {/* Drawer Header */}
-        <div className="p-5 border-b border-[#2D2419] flex items-center justify-between bg-[#16120E]">
+        <div className="p-5 border-b border-[#D2C3AB] flex items-center justify-between bg-[#EFE6D5]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xs bg-[#241B11] border border-[#6E5325] flex items-center justify-center text-[#E5B544]">
+            <div className="w-8 h-8 rounded-xs bg-[#E5D8C3] border border-[#B89F72] flex items-center justify-center ">
               <ShoppingBag className="w-4 h-4" />
             </div>
             <div>
-              <h2 id="cart-drawer-title" className="font-serif text-lg font-bold text-[#FBF7F0]">
+              <h2 id="cart-drawer-title" className="font-serif text-lg font-bold ">
                 Jewellery Bag
               </h2>
-              <p className="text-[11px] text-[#9E9080]">
+              <p className="text-[11px] ">
                 {detailedItems.reduce((s, i) => s + i.quantity, 0)} item(s) • Priced at live bullion rate
               </p>
             </div>
@@ -153,7 +153,7 @@ export const CartDrawer: React.FC = () => {
             type="button"
             onClick={() => setIsCartOpen(false)}
             aria-label="Close cart"
-            className="p-1.5 text-[#A89D8F] hover:text-[#FBF7F0] rounded-xs hover:bg-[#241C14] transition-colors cursor-pointer"
+            className="p-1.5   rounded-xs hover:bg-[#E5D8C3] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -163,24 +163,24 @@ export const CartDrawer: React.FC = () => {
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
           {orderSubmitted ? (
             <div className="py-16 text-center space-y-3">
-              <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto" />
-              <h3 className="font-serif text-xl font-bold text-[#FBF7F0]">
+              <CheckCircle2 className="w-12 h-12  mx-auto" />
+              <h3 className="font-serif text-xl font-bold ">
                 Reservation Confirmed!
               </h3>
-              <p className="text-xs text-[#A89D8F] max-w-xs mx-auto leading-relaxed">
+              <p className="text-xs  max-w-xs mx-auto leading-relaxed">
                 Our Senior Karigar concierge will contact you shortly with hallmark HUID verification and showroom pickup details.
               </p>
             </div>
           ) : detailedItems.length === 0 ? (
             <div className="py-16 text-center space-y-4">
-              <div className="w-14 h-14 mx-auto rounded-full bg-[#1C1610] border border-[#3A2E1F] flex items-center justify-center text-[#8A6D3B]">
+              <div className="w-14 h-14 mx-auto rounded-full bg-[#EFE6D5] border border-[#D2C3AB] flex items-center justify-center ">
                 <ShoppingBag className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h3 className="font-serif text-lg font-semibold text-[#FBF7F0]">
+                <h3 className="font-serif text-lg font-semibold ">
                   Your Jewellery Bag is Empty
                 </h3>
-                <p className="text-xs text-[#8A7E70] max-w-xs mx-auto">
+                <p className="text-xs  max-w-xs mx-auto">
                   Explore BIS 916 hallmarked necklaces, antique kadas, and 24K bullion coins to add them to your cart.
                 </p>
               </div>
@@ -196,12 +196,12 @@ export const CartDrawer: React.FC = () => {
                 {detailedItems.map(({ product, quantity, pricing, lineTotal }) => (
                   <div
                     key={product.id}
-                    className="bg-[#18130E] border border-[#302619] rounded-xs p-3 flex gap-3"
+                    className="bg-[#EFE6D5] border border-[#D2C3AB] rounded-xs p-3 flex gap-3"
                   >
                     <Link
                       to={`/product/${product.id}`}
                       onClick={() => setIsCartOpen(false)}
-                      className="w-20 h-20 rounded-xs overflow-hidden bg-[#100D0A] border border-[#3A2E1F] shrink-0"
+                      className="w-20 h-20 rounded-xs overflow-hidden bg-[#FAF6EE] border border-[#D2C3AB] shrink-0"
                     >
                       <img
                         src={product.images[0]}
@@ -216,11 +216,11 @@ export const CartDrawer: React.FC = () => {
                           <Link
                             to={`/product/${product.id}`}
                             onClick={() => setIsCartOpen(false)}
-                            className="text-sm font-serif font-semibold text-[#FBF7F0] hover:text-[#E5B544] transition-colors line-clamp-1"
+                            className="text-sm font-serif font-semibold   transition-colors line-clamp-1"
                           >
                             {product.name}
                           </Link>
-                          <p className="text-[11px] text-[#9E9080]">
+                          <p className="text-[11px] ">
                             {product.purity} {product.hallmark} • {product.netGoldWeight}g net
                           </p>
                         </div>
@@ -229,41 +229,41 @@ export const CartDrawer: React.FC = () => {
                           type="button"
                           onClick={() => removeFromCart(product.id)}
                           aria-label={`Remove ${product.name}`}
-                          className="text-[#8A7E70] hover:text-rose-400 p-1 transition-colors cursor-pointer"
+                          className="  p-1 transition-colors cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
 
                       <div className="flex items-center justify-between gap-2 pt-2">
-                        <div className="inline-flex items-center border border-[#3A2E1F] rounded-xs bg-[#120F0C]">
+                        <div className="inline-flex items-center border border-[#D2C3AB] rounded-xs bg-[#FAF6EE]">
                           <button
                             type="button"
                             onClick={() => updateCartQuantity(product.id, quantity - 1)}
                             aria-label={`Decrease quantity of ${product.name}`}
-                            className="p-1.5 text-[#A89D8F] hover:text-[#FBF7F0] cursor-pointer"
+                            className="p-1.5   cursor-pointer"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
-                          <span className="px-2.5 text-xs font-mono font-bold text-[#FBF7F0] tabular-nums">
+                          <span className="px-2.5 text-xs font-mono font-bold  tabular-nums">
                             {quantity}
                           </span>
                           <button
                             type="button"
                             onClick={() => updateCartQuantity(product.id, quantity + 1)}
                             aria-label={`Increase quantity of ${product.name}`}
-                            className="p-1.5 text-[#A89D8F] hover:text-[#FBF7F0] cursor-pointer"
+                            className="p-1.5   cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
                         </div>
 
                         <div className="text-right">
-                          <span className="text-xs font-bold text-[#E5B544] font-mono tabular-nums block">
+                          <span className="text-xs font-bold  font-mono tabular-nums block">
                             ₹{lineTotal.toLocaleString('en-IN')}
                           </span>
                           {quantity > 1 && (
-                            <span className="text-[10px] text-[#8A7E70] font-mono tabular-nums">
+                            <span className="text-[10px]  font-mono tabular-nums">
                               ₹{pricing.total.toLocaleString('en-IN')} each
                             </span>
                           )}
@@ -275,34 +275,34 @@ export const CartDrawer: React.FC = () => {
               </div>
 
               {/* Price Totals */}
-              <div className="bg-[#16120E] border border-[#3A2E1F] rounded-xs p-4 space-y-2 text-xs">
-                <div className="flex justify-between text-[#A89D8F]">
+              <div className="bg-[#EFE6D5] border border-[#D2C3AB] rounded-xs p-4 space-y-2 text-xs">
+                <div className="flex justify-between ">
                   <span>Gold & Making Subtotal:</span>
-                  <span className="font-mono text-[#FBF7F0] tabular-nums">
+                  <span className="font-mono  tabular-nums">
                     ₹{totals.subtotal.toLocaleString('en-IN')}
                   </span>
                 </div>
-                <div className="flex justify-between text-[#A89D8F]">
+                <div className="flex justify-between ">
                   <span>Govt. Bullion GST (3%):</span>
-                  <span className="font-mono text-[#FBF7F0] tabular-nums">
+                  <span className="font-mono  tabular-nums">
                     ₹{totals.gst.toLocaleString('en-IN')}
                   </span>
                 </div>
-                <div className="pt-2 border-t border-[#2B2317] flex justify-between items-center text-sm font-bold">
-                  <span className="text-[#E5B544]">Estimated Cart Total:</span>
-                  <span className="text-lg font-serif text-[#E5B544] tabular-nums">
+                <div className="pt-2 border-t border-[#D2C3AB] flex justify-between items-center text-sm font-bold">
+                  <span className="">Estimated Cart Total:</span>
+                  <span className="text-lg font-serif  tabular-nums">
                     ₹{totals.grandTotal.toLocaleString('en-IN')}
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5 text-[10px] text-emerald-400 pt-1">
+                <div className="flex items-center gap-1.5 text-[10px]  pt-1">
                   <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                   <span>BIS 916 HUID Laser Hallmarked • Live Rate Protected</span>
                 </div>
               </div>
 
               {/* Order Reservation Form */}
-              <form onSubmit={handleCheckoutSubmit} className="bg-[#16120E] border border-[#352B1E] rounded-xs p-4 space-y-3">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37] block">
+              <form onSubmit={handleCheckoutSubmit} className="bg-[#EFE6D5] border border-[#D2C3AB] rounded-xs p-4 space-y-3">
+                <span className="text-[11px] font-bold uppercase tracking-wider  block">
                   Reserve Cart Items / Request Invoice
                 </span>
                 <input
@@ -311,7 +311,7 @@ export const CartDrawer: React.FC = () => {
                   placeholder="Full Name *"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full bg-[#100D0A] border border-[#3A2E1F] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                  className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                 />
                 <input
                   type="tel"
@@ -319,14 +319,14 @@ export const CartDrawer: React.FC = () => {
                   placeholder="Mobile Number *"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
-                  className="w-full bg-[#100D0A] border border-[#3A2E1F] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                  className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                 />
                 <input
                   type="email"
                   placeholder="Email (for itemized quote)"
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
-                  className="w-full bg-[#100D0A] border border-[#3A2E1F] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                  className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                 />
                 <select
                   value={showroom}
@@ -337,7 +337,7 @@ export const CartDrawer: React.FC = () => {
                         | 'Bengaluru Flagship (Commercial St)'
                     )
                   }
-                  className="w-full bg-[#100D0A] border border-[#3A2E1F] rounded-xs px-3 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                  className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
                 >
                   <option value="Hyderabad Flagship (Pot Market)">Hyderabad Flagship (Pot Market)</option>
                   <option value="Bengaluru Flagship (Commercial St)">Bengaluru Flagship (Commercial St)</option>
@@ -353,12 +353,12 @@ export const CartDrawer: React.FC = () => {
 
         {/* Footer Actions */}
         {detailedItems.length > 0 && !orderSubmitted && (
-          <div className="p-4 border-t border-[#2D2419] bg-[#16120E] flex items-center gap-2">
+          <div className="p-4 border-t border-[#D2C3AB] bg-[#EFE6D5] flex items-center gap-2">
             <a
               href={`https://wa.me/919542979999?text=${whatsappSummary}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-3 rounded-xs uppercase tracking-wider transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#E3EDE0] hover:bg-emerald-500  text-xs font-bold py-2.5 px-3 rounded-xs uppercase tracking-wider transition-colors"
             >
               <MessageCircle className="w-3.5 h-3.5 fill-current" />
               <span>Order via WhatsApp</span>
@@ -367,7 +367,7 @@ export const CartDrawer: React.FC = () => {
             <button
               type="button"
               onClick={clearCart}
-              className="px-3 py-2.5 text-xs font-semibold text-[#A89D8F] hover:text-rose-300 bg-[#1C1611] border border-[#3A2E1F] rounded-xs transition-colors cursor-pointer"
+              className="px-3 py-2.5 text-xs font-semibold   bg-[#EFE6D5] border border-[#D2C3AB] rounded-xs transition-colors cursor-pointer"
             >
               Clear
             </button>

@@ -32,23 +32,23 @@ export const GoldSchemePublic: React.FC = () => {
   const totalJewelleryValue = deposit11Months + free12thBonus;
 
   return (
-    <div className="min-h-screen bg-[#0C0A09] text-[#FBF7F0] py-12">
+    <div className="min-h-screen bg-[#F5EFE6]  py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         {/* 1. Header Banner */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 border border-[#6E5325] bg-[#16120E] px-4 py-1.5 rounded-full">
-            <Award className="w-4 h-4 text-[#E5B544]" />
-            <span className="text-xs font-bold tracking-[0.2em] text-[#E5B544] uppercase">
+          <div className="inline-flex items-center gap-2 border border-[#B89F72] bg-[#EFE6D5] px-4 py-1.5 rounded-full">
+            <Award className="w-4 h-4 " />
+            <span className="text-xs font-bold tracking-[0.2em]  uppercase">
               SRI GANESH SWARNA SANCHAY YOJANA
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#FBF7F0] leading-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold  leading-tight">
             Pay for 11 Months.<br />
-            <span className="text-[#E5B544]">We Gift the 12th Month Free!</span>
+            <span className="">We Gift the 12th Month Free!</span>
           </h1>
 
-          <p className="text-sm sm:text-base text-[#C5B8A8] leading-relaxed">
+          <p className="text-sm sm:text-base  leading-relaxed">
             South India’s most trusted systematic gold accumulation plan. Steady monthly deposits backed by physical BIS 916 hallmarked reserves, zero making charges on maturity, and a guaranteed 100% bonus month by Sri Ganesh Jewellery.
           </p>
 
@@ -71,25 +71,25 @@ export const GoldSchemePublic: React.FC = () => {
         </div>
 
         {/* 2. Interactive Calculator Section */}
-        <div className="bg-[#16120E] border border-[#5E4A28] rounded-sm p-6 sm:p-10 lg:p-12 shadow-2xl">
+        <div className="bg-[#EFE6D5] border border-[#B89F72] rounded-sm p-6 sm:p-10 lg:p-12 shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Controls */}
             <div className="lg:col-span-6 space-y-6">
               <div>
-                <span className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-[0.2em] block mb-1">
+                <span className="text-[10px] font-bold  uppercase tracking-[0.2em] block mb-1">
                   CUSTOMIZE YOUR ACCUMULATION
                 </span>
-                <h3 className="font-serif text-2xl font-bold text-[#FBF7F0]">
+                <h3 className="font-serif text-2xl font-bold ">
                   Calculate Your Swarna Sanchay Returns
                 </h3>
-                <p className="text-xs text-[#9E9080] mt-1">
+                <p className="text-xs  mt-1">
                   Choose your convenient monthly installment between ₹2,000 and ₹50,000.
                 </p>
               </div>
 
               {/* Amount Selector Pills */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#C4B5A5] mb-2">
+                <label className="block text-xs font-semibold uppercase tracking-wider  mb-2">
                   Select Monthly Installment
                 </label>
                 <div className="grid grid-cols-5 gap-2 mb-3">
@@ -99,8 +99,8 @@ export const GoldSchemePublic: React.FC = () => {
                       onClick={() => setMonthlyAmount(amt)}
                       className={`py-2 text-xs font-semibold rounded-xs border transition-colors ${
                         monthlyAmount === amt
-                          ? 'border-[#E5B544] bg-[#291F13] text-[#E5B544]'
-                          : 'border-[#302619] bg-[#14100C] text-[#A89D8F] hover:border-[#6E5325]'
+                          ? 'border-[#E5B544] bg-[#E5D8C3] '
+                          : 'border-[#D2C3AB] bg-[#FAF6EE]  hover:border-[#B89F72]'
                       }`}
                     >
                       ₹{(amt / 1000).toFixed(0)}k
@@ -114,7 +114,7 @@ export const GoldSchemePublic: React.FC = () => {
                   step="1000"
                   value={monthlyAmount}
                   onChange={(e) => setMonthlyAmount(Number(e.target.value))}
-                  className="w-full accent-[#E5B544] bg-[#2A2117] h-1.5 rounded-full cursor-pointer"
+                  className="w-full accent-[#E5B544] bg-[#E5D8C3] h-1.5 rounded-full cursor-pointer"
                 />
               </div>
 
@@ -126,8 +126,8 @@ export const GoldSchemePublic: React.FC = () => {
                   'Zero making charges (up to 18% VA) waived upon maturity',
                   'Redeem against any 22K hallmarked necklace, kada, choker, or bangle'
                 ].map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-2 text-xs text-[#B3A696]">
-                    <CheckCircle className="w-3.5 h-3.5 text-[#E5B544] shrink-0" />
+                  <div key={idx} className="flex items-center gap-2 text-xs ">
+                    <CheckCircle className="w-3.5 h-3.5  shrink-0" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -135,49 +135,49 @@ export const GoldSchemePublic: React.FC = () => {
             </div>
 
             {/* Right Summary Card */}
-            <div className="lg:col-span-6 bg-[#120F0D] border border-[#3E301F] rounded-xs p-6 sm:p-8 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#261E15]">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#C4B5A5]">
+            <div className="lg:col-span-6 bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs p-6 sm:p-8 space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[#DDD0BC]">
+                <h4 className="text-xs font-bold uppercase tracking-wider ">
                   Maturity Benefit Statement
                 </h4>
-                <span className="text-[10px] text-emerald-400 font-bold bg-emerald-950/80 px-2 py-0.5 rounded-xs border border-emerald-800">
+                <span className="text-[10px]  font-bold bg-[#E3EDE0] px-2 py-0.5 rounded-xs border border-emerald-800">
                   11 + 1 Sri Ganesh Plan
                 </span>
               </div>
 
-              <div className="space-y-3 text-xs text-[#A89D8F]">
+              <div className="space-y-3 text-xs ">
                 <div className="flex justify-between py-1">
                   <span>Your 11 Month Deposit ({monthlyAmount.toLocaleString('en-IN')} × 11):</span>
-                  <strong className="text-[#FBF7F0] font-semibold text-sm">
+                  <strong className=" font-semibold text-sm">
                     ₹{deposit11Months.toLocaleString('en-IN')}
                   </strong>
                 </div>
 
-                <div className="flex justify-between py-1 border-t border-[#211A12]">
+                <div className="flex justify-between py-1 border-t border-[#DDD0BC]">
                   <span className="flex items-center gap-1.5">
-                    <Gift className="w-3.5 h-3.5 text-[#E5B544]" />
+                    <Gift className="w-3.5 h-3.5 " />
                     <span>12th Month Bonus from Sri Ganesh:</span>
                   </span>
-                  <strong className="text-[#E5B544] font-semibold text-sm">
+                  <strong className=" font-semibold text-sm">
                     + ₹{free12thBonus.toLocaleString('en-IN')}
                   </strong>
                 </div>
 
-                <div className="flex justify-between py-1 border-t border-[#211A12]">
+                <div className="flex justify-between py-1 border-t border-[#DDD0BC]">
                   <span className="flex items-center gap-1.5">
-                    <Percent className="w-3.5 h-3.5 text-emerald-400" />
+                    <Percent className="w-3.5 h-3.5 " />
                     <span>Making Charges Waived (up to 18%):</span>
                   </span>
-                  <strong className="text-emerald-400 font-semibold text-sm">
+                  <strong className=" font-semibold text-sm">
                     ~ ₹{makingChargesSaved.toLocaleString('en-IN')} SAVED
                   </strong>
                 </div>
 
-                <div className="pt-4 border-t border-[#2E2417] flex justify-between items-baseline">
-                  <span className="text-xs uppercase tracking-wider text-[#C5B8A8] font-bold">
+                <div className="pt-4 border-t border-[#D2C3AB] flex justify-between items-baseline">
+                  <span className="text-xs uppercase tracking-wider  font-bold">
                     Total Redeemable Jewellery Value:
                   </span>
-                  <span className="text-2xl sm:text-3xl font-serif font-bold text-[#E5B544]">
+                  <span className="text-2xl sm:text-3xl font-serif font-bold ">
                     ₹{totalJewelleryValue.toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -204,38 +204,38 @@ export const GoldSchemePublic: React.FC = () => {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#16120E] border border-[#352B1E] p-6 rounded-sm space-y-3 relative">
-              <span className="text-xs font-bold text-[#E5B544] uppercase tracking-wider block">
+            <div className="bg-[#EFE6D5] border border-[#D2C3AB] p-6 rounded-sm space-y-3 relative">
+              <span className="text-xs font-bold  uppercase tracking-wider block">
                 STEP 01
               </span>
-              <h3 className="font-serif text-lg font-bold text-[#FBF7F0]">
+              <h3 className="font-serif text-lg font-bold ">
                 Choose Amount & Enroll
               </h3>
-              <p className="text-xs text-[#9E9080] leading-relaxed">
+              <p className="text-xs  leading-relaxed">
                 Enroll with basic KYC (Aadhaar/PAN) online or at our Pot Market or Commercial Street sanctums. Choose your monthly deposit from ₹2,000 to ₹50,000.
               </p>
             </div>
 
-            <div className="bg-[#16120E] border border-[#352B1E] p-6 rounded-sm space-y-3 relative">
-              <span className="text-xs font-bold text-[#E5B544] uppercase tracking-wider block">
+            <div className="bg-[#EFE6D5] border border-[#D2C3AB] p-6 rounded-sm space-y-3 relative">
+              <span className="text-xs font-bold  uppercase tracking-wider block">
                 STEP 02
               </span>
-              <h3 className="font-serif text-lg font-bold text-[#FBF7F0]">
+              <h3 className="font-serif text-lg font-bold ">
                 Pay 11 Easy Instalments
               </h3>
-              <p className="text-xs text-[#9E9080] leading-relaxed">
+              <p className="text-xs  leading-relaxed">
                 Pay every month through UPI (GPay, PhonePe, Paytm), Net Banking, Card, or in cash at the store. Instant digital receipts generated with live passbook sync.
               </p>
             </div>
 
-            <div className="bg-[#16120E] border border-[#352B1E] p-6 rounded-sm space-y-3 relative">
-              <span className="text-xs font-bold text-[#E5B544] uppercase tracking-wider block">
+            <div className="bg-[#EFE6D5] border border-[#D2C3AB] p-6 rounded-sm space-y-3 relative">
+              <span className="text-xs font-bold  uppercase tracking-wider block">
                 STEP 03
               </span>
-              <h3 className="font-serif text-lg font-bold text-[#FBF7F0]">
+              <h3 className="font-serif text-lg font-bold ">
                 12th Month Gift & Redeem
               </h3>
-              <p className="text-xs text-[#9E9080] leading-relaxed">
+              <p className="text-xs  leading-relaxed">
                 Sri Ganesh adds the complete 12th installment as your loyalty gift. Walk into our showrooms and redeem pure 916 gold jewellery with zero making charges!
               </p>
             </div>
@@ -246,7 +246,7 @@ export const GoldSchemePublic: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* FAQ Accordion (7 cols) */}
           <div className="lg:col-span-7 space-y-4">
-            <h3 className="font-serif text-2xl font-bold text-[#FBF7F0] mb-4">
+            <h3 className="font-serif text-2xl font-bold  mb-4">
               Frequently Asked Questions
             </h3>
 
@@ -256,21 +256,21 @@ export const GoldSchemePublic: React.FC = () => {
                 return (
                   <div
                     key={idx}
-                    className="bg-[#14100C] border border-[#2D2419] rounded-xs overflow-hidden"
+                    className="bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs overflow-hidden"
                   >
                     <button
                       onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                      className="w-full text-left p-4 flex items-center justify-between gap-3 text-xs font-semibold text-[#FBF7F0] hover:text-[#E5B544] transition-colors"
+                      className="w-full text-left p-4 flex items-center justify-between gap-3 text-xs font-semibold   transition-colors"
                     >
                       <span>{faq.q}</span>
                       <ChevronDown
-                        className={`w-4 h-4 text-[#8A7E70] transition-transform duration-200 shrink-0 ${
-                          isOpen ? 'rotate-180 text-[#E5B544]' : ''
+                        className={`w-4 h-4  transition-transform duration-200 shrink-0 ${
+                          isOpen ? 'rotate-180 ' : ''
                         }`}
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-4 pb-4 pt-1 text-xs text-[#9E9080] leading-relaxed border-t border-[#211A12]">
+                      <div className="px-4 pb-4 pt-1 text-xs  leading-relaxed border-t border-[#DDD0BC]">
                         {faq.a}
                       </div>
                     )}
@@ -282,16 +282,16 @@ export const GoldSchemePublic: React.FC = () => {
 
           {/* Terms & Conditions Accordion (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
-            <h3 className="font-serif text-2xl font-bold text-[#FBF7F0] mb-4">
+            <h3 className="font-serif text-2xl font-bold  mb-4">
               Rules & Regulations
             </h3>
 
-            <div className="bg-[#14100C] border border-[#2D2419] rounded-xs p-5 space-y-3 text-xs text-[#9E9080]">
-              <div className="flex items-center gap-2 text-[#E5B544] font-bold pb-2 border-b border-[#211A12]">
+            <div className="bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs p-5 space-y-3 text-xs ">
+              <div className="flex items-center gap-2  font-bold pb-2 border-b border-[#DDD0BC]">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Swarna Sanchay Scheme Charter</span>
               </div>
-              <ul className="space-y-2.5 list-disc list-inside leading-relaxed text-[#A89D8F]">
+              <ul className="space-y-2.5 list-disc list-inside leading-relaxed ">
                 <li>Duration of the scheme is strictly 11 calendar months plus 1 bonus month.</li>
                 <li>Monthly installments must be credited between the 1st and 10th of every month.</li>
                 <li>The subscriber is entitled to redeem jewellery immediately upon completion of 12 months.</li>

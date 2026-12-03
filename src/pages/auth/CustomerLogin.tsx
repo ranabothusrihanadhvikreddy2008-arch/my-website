@@ -83,8 +83,8 @@ export const CustomerLogin: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0C0A09] text-[#FBF7F0] flex items-center justify-center p-4 py-12">
-      <div className="w-full max-w-md bg-gradient-to-b from-[#18130E] to-[#100D0A] border-2 border-[#6E5325] rounded-sm p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
+    <div className="min-h-screen bg-[#F5EFE6] text-black flex items-center justify-center p-4 py-12">
+      <div className="w-full max-w-md bg-gradient-to-b from-[#FAF6EE] to-[#EFE6D5] border-2 border-[#B89F72] rounded-sm p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
         {/* Subtle decorative gold corner notches */}
         <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-[#D4AF37]" />
         <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-[#D4AF37]" />
@@ -93,46 +93,46 @@ export const CustomerLogin: React.FC = () => {
 
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#201811] border border-[#E5B544] text-[#E5B544] mb-1 shadow-gold-glow">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#E5D8C3] border border-[#E5B544]  mb-1 shadow-gold-glow">
             <Crown className="w-6 h-6" />
           </div>
           <div>
-            <span className="text-[10px] font-bold tracking-[0.25em] text-[#E5B544] uppercase block">
+            <span className="text-[10px] font-bold tracking-[0.25em]  uppercase block">
               USER PORTAL
             </span>
-            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#FBF7F0]">
+            <h1 className="text-2xl sm:text-3xl font-serif font-bold ">
               Passbook Login
             </h1>
           </div>
-          <p className="text-xs text-[#9E9080]">
+          <p className="text-xs ">
             Swarna Sanchay Digital Passbook & Monthly Accumulation Sanctum.
           </p>
         </div>
 
         {/* Security badge */}
-        <div className="flex items-center justify-between bg-[#140F0B] border border-[#3A2E1F] p-2.5 rounded-xs text-[11px] text-[#C4B5A5]">
+        <div className="flex items-center justify-between bg-[#FAF6EE] border border-[#D2C3AB] p-2.5 rounded-xs text-[11px] ">
           <div className="flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <ShieldCheck className="w-4 h-4 " />
             <span>256-Bit SSL Encrypted Vault</span>
           </div>
-          <span className="text-[#E5B544] font-semibold">BIS 916 Compliant</span>
+          <span className=" font-semibold">BIS 916 Compliant</span>
         </div>
 
         {/* Customer Credentials Note */}
-        <div className="bg-[#1A140F] border border-[#523F23] rounded-xs p-3.5 space-y-2">
-          <div className="flex items-center justify-between text-xs font-bold text-[#E5B544]">
+        <div className="bg-[#EFE6D5] border border-[#B89F72] rounded-xs p-3.5 space-y-2">
+          <div className="flex items-center justify-between text-xs font-bold ">
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>User Portal Sign In</span>
             </span>
-            <span className="text-[10px] text-[#A89D8F] font-mono">Manual Entry</span>
+            <span className="text-[10px]  font-mono">Manual Entry</span>
           </div>
 
-          <p className="text-[11px] text-[#A89D8F]">
+          <p className="text-[11px] ">
             Please enter your registered credentials below to access your passbook.
           </p>
 
-          <div className="text-[10px] font-mono text-[#D4AF37] bg-[#120F0D] p-2 rounded-xs border border-[#3A2E1F] flex flex-wrap gap-x-3 gap-y-1">
+          <div className="text-[10px] font-mono  bg-[#FAF6EE] p-2 rounded-xs border border-[#D2C3AB] flex flex-wrap gap-x-3 gap-y-1">
             <span>Email: <strong>srihan@example.com</strong></span>
             <span>Mobile: <strong>+91 95429 79999</strong></span>
             <span>Password: <strong>customer123</strong> (OTP: <strong>123456</strong>)</span>
@@ -140,7 +140,7 @@ export const CustomerLogin: React.FC = () => {
         </div>
 
         {errorMsg && (
-          <div className="p-3 bg-red-950/60 border border-red-800 text-red-300 text-xs rounded-xs">
+          <div className="p-3 bg-[#F3DFDD] border border-red-800  text-xs rounded-xs">
             {errorMsg}
           </div>
         )}
@@ -149,11 +149,11 @@ export const CustomerLogin: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C4B5A5]">
+              <label className="text-xs font-semibold uppercase tracking-wider ">
                 Registered Mobile Number or Email
               </label>
-              <span className="text-[10px] text-[#A89D8F] flex items-center gap-1">
-                <Search className="w-3 h-3 text-[#E5B544]" />
+              <span className="text-[10px]  flex items-center gap-1">
+                <Search className="w-3 h-3 " />
                 <span>Live Verification</span>
               </span>
             </div>
@@ -164,15 +164,15 @@ export const CustomerLogin: React.FC = () => {
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 placeholder="Enter registered mobile (+91 95429 79999) or email"
-                className={`w-full bg-[#120F0D] border rounded-xs pl-9 pr-3.5 py-2.5 text-xs text-[#FBF7F0] focus:outline-none transition-colors ${
+                className={`w-full bg-[#FAF6EE] border rounded-xs pl-9 pr-3.5 py-2.5 text-xs  focus:outline-none transition-colors ${
                   emailCheck.checked
                     ? emailCheck.exists
                       ? 'border-emerald-600 focus:border-emerald-500'
                       : 'border-rose-600 focus:border-rose-500'
-                    : 'border-[#3A2E1F] focus:border-[#E5B544]'
+                    : 'border-[#D2C3AB] focus:border-[#E5B544]'
                 }`}
               />
-              <Phone className="w-4 h-4 text-[#8A7E70] absolute left-3 top-3" />
+              <Phone className="w-4 h-4  absolute left-3 top-3" />
             </div>
 
             {/* Email Existence Live Status Badge */}
@@ -180,15 +180,15 @@ export const CustomerLogin: React.FC = () => {
               <div
                 className={`mt-1.5 p-2 rounded-xs text-[11px] flex items-center justify-between gap-2 border ${
                   emailCheck.exists
-                    ? 'bg-emerald-950/40 border-emerald-800 text-emerald-300'
-                    : 'bg-rose-950/40 border-rose-800 text-rose-300'
+                    ? 'bg-[#E3EDE0] border-emerald-800 '
+                    : 'bg-[#F3DFDD] border-rose-800 '
                 }`}
               >
                 <div className="flex items-center gap-1.5 truncate">
                   {emailCheck.exists ? (
-                    <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <CheckCircle className="w-3.5 h-3.5  shrink-0" />
                   ) : (
-                    <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                    <XCircle className="w-3.5 h-3.5  shrink-0" />
                   )}
                   <span className="truncate">
                     {emailCheck.exists
@@ -200,7 +200,7 @@ export const CustomerLogin: React.FC = () => {
                 {!emailCheck.exists && (
                   <Link
                     to="/login"
-                    className="text-[10px] bg-rose-900/60 hover:bg-rose-800 text-white font-bold px-2 py-0.5 rounded-xs shrink-0"
+                    className="text-[10px] bg-[#F3DFDD] hover:bg-[#F3DFDD]  font-bold px-2 py-0.5 rounded-xs shrink-0"
                   >
                     Register
                   </Link>
@@ -212,10 +212,10 @@ export const CustomerLogin: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-1">
               <div className="flex items-center gap-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#C4B5A5]">
+                <label className="text-xs font-semibold uppercase tracking-wider ">
                   {useOtp ? 'Mock OTP (123456)' : 'Account Password'}
                 </label>
-                <span className="text-[10px] text-emerald-400 font-mono font-bold bg-emerald-950/60 border border-emerald-800/60 px-1.5 py-0.2 rounded-xs">
+                <span className="text-[10px]  font-mono font-bold bg-[#E3EDE0] border border-emerald-800/60 px-1.5 py-0.2 rounded-xs">
                   {showPassword ? 'Password Visible' : 'Password Hidden'}
                 </span>
               </div>
@@ -225,7 +225,7 @@ export const CustomerLogin: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-[11px] text-[#E5B544] hover:text-[#F3C658] flex items-center gap-1 cursor-pointer font-medium"
+                  className="text-[11px]   flex items-center gap-1 cursor-pointer font-medium"
                 >
                   {showPassword ? (
                     <>
@@ -246,7 +246,7 @@ export const CustomerLogin: React.FC = () => {
                     setUseOtp(!useOtp);
                     setSecret('');
                   }}
-                  className="text-[11px] text-[#A89D8F] hover:text-[#FBF7F0] hover:underline cursor-pointer"
+                  className="text-[11px]   hover:underline cursor-pointer"
                 >
                   {useOtp ? 'Use Password' : 'Login with OTP (123456)'}
                 </button>
@@ -260,29 +260,29 @@ export const CustomerLogin: React.FC = () => {
                 placeholder={useOtp ? 'Enter 6-digit OTP (e.g. 123456)' : 'Enter password (e.g. customer123)'}
                 value={secret}
                 onChange={(e) => setSecret(e.target.value)}
-                className="w-full bg-[#120F0D] border border-[#3A2E1F] rounded-xs pl-9 pr-24 py-2.5 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544] font-mono tracking-wider"
+                className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs pl-9 pr-24 py-2.5 text-xs  focus:outline-none focus:border-[#E5B544] font-mono tracking-wider"
               />
-              <KeyRound className="w-4 h-4 text-[#8A7E70] absolute left-3 top-3" />
+              <KeyRound className="w-4 h-4  absolute left-3 top-3" />
 
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-2.5 top-2 px-2 py-1 bg-[#1A140F] hover:bg-[#281F16] border border-[#5E4A28] rounded-xs text-[#E5B544] flex items-center gap-1 text-[10px] font-bold uppercase transition-colors cursor-pointer"
+                className="absolute right-2.5 top-2 px-2 py-1 bg-[#EFE6D5] hover:bg-[#E5D8C3] border border-[#B89F72] rounded-xs  flex items-center gap-1 text-[10px] font-bold uppercase transition-colors cursor-pointer"
               >
                 {showPassword ? (
                   <>
-                    <EyeOff className="w-3 h-3 text-[#E5B544]" />
+                    <EyeOff className="w-3 h-3 " />
                     <span>Shown</span>
                   </>
                 ) : (
                   <>
-                    <Eye className="w-3 h-3 text-[#8A7E70]" />
-                    <span className="text-[#A89D8F]">Hidden</span>
+                    <Eye className="w-3 h-3 " />
+                    <span className="">Hidden</span>
                   </>
                 )}
               </button>
             </div>
-            <div className="text-[10px] text-[#7A6E60] mt-1">
+            <div className="text-[10px]  mt-1">
               Hint: customer123 (or OTP 123456) • Plain text visible by default
             </div>
           </div>
@@ -299,17 +299,17 @@ export const CustomerLogin: React.FC = () => {
         </form>
 
         {/* Portal Switch & Footer */}
-        <div className="space-y-3 pt-3 border-t border-[#261E15] text-center text-xs">
-          <div className="flex items-center justify-center gap-1 text-[#8A7E70]">
+        <div className="space-y-3 pt-3 border-t border-[#DDD0BC] text-center text-xs">
+          <div className="flex items-center justify-center gap-1 ">
             <span>Store Administrator or Goldsmith?</span>
-            <Link to="/admin/login" className="text-[#E5B544] hover:underline font-semibold flex items-center gap-1">
+            <Link to="/admin/login" className=" hover:underline font-semibold flex items-center gap-1">
               <Lock className="w-3 h-3" />
               <span>Admin Portal Login</span>
             </Link>
           </div>
 
           <div>
-            <Link to="/home" className="text-[#A89D8F] hover:text-[#FBF7F0] text-[11px] hover:underline">
+            <Link to="/home" className="  text-[11px] hover:underline">
               ← Return to Sri Ganesh Storefront
             </Link>
           </div>

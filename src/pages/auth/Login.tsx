@@ -173,8 +173,8 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0C0A09] text-[#FBF7F0] flex items-center justify-center p-4 py-12">
-      <div className="w-full max-w-md bg-gradient-to-b from-[#18130E] to-[#100D0A] border-2 border-[#6E5325] rounded-sm p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
+    <div className="min-h-screen bg-[#F5EFE6] text-black flex items-center justify-center p-4 py-12">
+      <div className="w-full max-w-md bg-gradient-to-b from-[#FAF6EE] to-[#EFE6D5] border-2 border-[#B89F72] rounded-sm p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
         {/* Subtle decorative gold corner notches */}
         <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-[#D4AF37]" />
         <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-[#D4AF37]" />
@@ -184,44 +184,44 @@ export const Login: React.FC = () => {
         {/* Header */}
         <div className="text-center space-y-2">
           <Link to="/home" className="inline-block group">
-            <span className="text-[10px] font-bold tracking-[0.25em] text-[#E5B544] uppercase block group-hover:text-[#F3C658] transition-colors">
+            <span className="text-[10px] font-bold tracking-[0.25em]  uppercase block  transition-colors">
               SRI GANESH JEWELLERY • ESTD 1978
             </span>
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#FBF7F0]">
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold ">
             Portal Authentication
           </h1>
-          <p className="text-xs text-[#9E9080]">
+          <p className="text-xs ">
             Verified database login for User Portal & Admin Portal.
           </p>
         </div>
 
         {/* Active Session Notice if already logged in */}
         {user && (
-          <div className="p-3 bg-[#1C150E] border border-[#A68038]/60 rounded-xs space-y-2">
+          <div className="p-3 bg-[#EFE6D5] border border-[#B89F72]/60 rounded-xs space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-[#E5B544] font-bold flex items-center gap-1.5">
-                <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
+              <span className=" font-bold flex items-center gap-1.5">
+                <CheckCircle className="w-3.5 h-3.5 " />
                 <span>Active Session: Srihan</span>
               </span>
-              <span className="text-[10px] uppercase font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-1.5 py-0.5 rounded-xs">
+              <span className="text-[10px] uppercase font-bold  bg-[#E3EDE0] border border-emerald-800/60 px-1.5 py-0.5 rounded-xs">
                 {user.role === 'admin' ? 'Admin Portal' : 'User Member'}
               </span>
             </div>
-            <p className="text-xs text-[#FBF7F0]">
+            <p className="text-xs ">
               Logged in as <strong>{user.name || 'Member'}</strong> ({user.email})
             </p>
             <div className="flex items-center gap-2 pt-1">
               <Link
                 to={user.role === 'admin' ? '/admin' : '/portal'}
-                className="flex-1 py-1.5 px-3 bg-[#E5B544] hover:bg-[#F3C658] text-[#0C0A09] text-xs font-bold uppercase tracking-wider rounded-xs text-center transition-colors shadow-sm"
+                className="flex-1 py-1.5 px-3 bg-[#E5B544] hover:bg-[#F3C658]  text-xs font-bold uppercase tracking-wider rounded-xs text-center transition-colors shadow-sm"
               >
                 Go to {user.role === 'admin' ? 'Admin Portal' : 'User Portal'} →
               </Link>
               <button
                 type="button"
                 onClick={() => logout()}
-                className="py-1.5 px-3 bg-[#261D12] hover:bg-rose-950/40 text-[#A89D8F] hover:text-rose-300 border border-[#423320] text-xs font-semibold rounded-xs transition-colors cursor-pointer"
+                className="py-1.5 px-3 bg-[#E5D8C3] hover:bg-[#F3DFDD]   border border-[#D2C3AB] text-xs font-semibold rounded-xs transition-colors cursor-pointer"
               >
                 Sign Out
               </button>
@@ -230,14 +230,14 @@ export const Login: React.FC = () => {
         )}
 
         {/* Portal Switcher Tabs: Customer, Admin, Register */}
-        <div className="grid grid-cols-3 p-1 bg-[#120F0D] border border-[#3A2E1F] rounded-xs gap-1">
+        <div className="grid grid-cols-3 p-1 bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs gap-1">
           <button
             type="button"
             onClick={() => handleTabSwitch('customer')}
             className={`py-2 px-1 text-[11px] font-bold uppercase tracking-wider rounded-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === 'customer'
-                ? 'bg-[#E5B544] text-[#0C0A09] shadow-sm'
-                : 'text-[#A89D8F] hover:text-[#FBF7F0] hover:bg-[#1A1510]'
+                ? 'bg-[#E5B544]  shadow-sm'
+                : '  hover:bg-[#EFE6D5]'
             }`}
           >
             <User className="w-3 h-3" />
@@ -249,8 +249,8 @@ export const Login: React.FC = () => {
             onClick={() => handleTabSwitch('admin')}
             className={`py-2 px-1 text-[11px] font-bold uppercase tracking-wider rounded-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === 'admin'
-                ? 'bg-[#E5B544] text-[#0C0A09] shadow-sm'
-                : 'text-[#A89D8F] hover:text-[#FBF7F0] hover:bg-[#1A1510]'
+                ? 'bg-[#E5B544]  shadow-sm'
+                : '  hover:bg-[#EFE6D5]'
             }`}
           >
             <Lock className="w-3 h-3" />
@@ -262,8 +262,8 @@ export const Login: React.FC = () => {
             onClick={() => handleTabSwitch('register')}
             className={`py-2 px-1 text-[11px] font-bold uppercase tracking-wider rounded-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === 'register'
-                ? 'bg-[#E5B544] text-[#0C0A09] shadow-sm'
-                : 'text-[#A89D8F] hover:text-[#FBF7F0] hover:bg-[#1A1510]'
+                ? 'bg-[#E5B544]  shadow-sm'
+                : '  hover:bg-[#EFE6D5]'
             }`}
           >
             <UserPlus className="w-3 h-3" />
@@ -273,20 +273,20 @@ export const Login: React.FC = () => {
 
         {/* Test Credentials Reference Note (User must manually enter email and password) */}
         {activeTab !== 'register' && (
-          <div className="bg-[#1A140F] border border-[#523F23] rounded-xs p-3 space-y-1.5 text-xs">
-            <div className="flex items-center justify-between font-semibold text-[#E5B544]">
+          <div className="bg-[#EFE6D5] border border-[#B89F72] rounded-xs p-3 space-y-1.5 text-xs">
+            <div className="flex items-center justify-between font-semibold ">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>{activeTab === 'customer' ? 'User Portal Sign In' : 'Admin Portal Sign In'}</span>
               </span>
-              <span className="text-[10px] text-[#A89D8F]">Enter Credentials Below</span>
+              <span className="text-[10px] ">Enter Credentials Below</span>
             </div>
 
-            <p className="text-[11px] text-[#A89D8F]">
+            <p className="text-[11px] ">
               Please enter your registered credentials to sign in:
             </p>
 
-            <div className="text-[10px] font-mono text-[#D4AF37] bg-[#120F0D] p-2 rounded-xs border border-[#3A2E1F] flex flex-wrap gap-x-3 gap-y-1">
+            <div className="text-[10px] font-mono  bg-[#FAF6EE] p-2 rounded-xs border border-[#D2C3AB] flex flex-wrap gap-x-3 gap-y-1">
               {activeTab === 'customer' ? (
                 <>
                   <span>Email: <strong>srihan@example.com</strong></span>
@@ -305,15 +305,15 @@ export const Login: React.FC = () => {
 
         {/* Global Notifications: Error or Success */}
         {errorMsg && (
-          <div className="p-3 bg-red-950/60 border border-red-800 text-red-300 text-xs rounded-xs flex items-start gap-2">
-            <XCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+          <div className="p-3 bg-[#F3DFDD] border border-red-800  text-xs rounded-xs flex items-start gap-2">
+            <XCircle className="w-4 h-4 shrink-0 mt-0.5 " />
             <div className="flex-1 leading-relaxed">{errorMsg}</div>
           </div>
         )}
 
         {successMsg && (
-          <div className="p-3 bg-emerald-950/60 border border-emerald-800 text-emerald-300 text-xs rounded-xs flex items-start gap-2">
-            <CheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
+          <div className="p-3 bg-[#E3EDE0] border border-emerald-800  text-xs rounded-xs flex items-start gap-2">
+            <CheckCircle className="w-4 h-4 shrink-0 mt-0.5 " />
             <div className="flex-1 leading-relaxed">{successMsg}</div>
           </div>
         )}
@@ -323,7 +323,7 @@ export const Login: React.FC = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#C4B5A5]">
+                <label className="text-xs font-semibold uppercase tracking-wider ">
                   {activeTab === 'customer' ? 'User Email or Mobile' : 'Admin Portal Email'}
                 </label>
 
@@ -331,7 +331,7 @@ export const Login: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleManualVerify}
-                  className="text-[11px] text-[#E5B544] hover:underline flex items-center gap-1 cursor-pointer font-medium"
+                  className="text-[11px]  hover:underline flex items-center gap-1 cursor-pointer font-medium"
                   title="Verify whether this email exists in our records"
                 >
                   <Search className="w-3 h-3" />
@@ -346,18 +346,18 @@ export const Login: React.FC = () => {
                   placeholder={activeTab === 'admin' ? 'Enter admin email (admin@sgbw.com)' : 'Enter email or mobile (+91 95429 79999)'}
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
-                  className={`w-full bg-[#120F0D] border rounded-xs pl-9 pr-3.5 py-2.5 text-xs text-[#FBF7F0] focus:outline-none transition-colors ${
+                  className={`w-full bg-[#FAF6EE] border rounded-xs pl-9 pr-3.5 py-2.5 text-xs  focus:outline-none transition-colors ${
                     emailCheckState.checked
                       ? emailCheckState.exists
                         ? 'border-emerald-600 focus:border-emerald-500'
                         : 'border-rose-600 focus:border-rose-500'
-                      : 'border-[#3A2E1F] focus:border-[#E5B544]'
+                      : 'border-[#D2C3AB] focus:border-[#E5B544]'
                   }`}
                 />
                 {activeTab === 'customer' ? (
-                  <Phone className="w-4 h-4 text-[#8A7E70] absolute left-3 top-3" />
+                  <Phone className="w-4 h-4  absolute left-3 top-3" />
                 ) : (
-                  <Mail className="w-4 h-4 text-[#8A7E70] absolute left-3 top-3" />
+                  <Mail className="w-4 h-4  absolute left-3 top-3" />
                 )}
               </div>
 
@@ -366,15 +366,15 @@ export const Login: React.FC = () => {
                 <div
                   className={`mt-1.5 p-2 rounded-xs text-[11px] flex items-center justify-between gap-2 border ${
                     emailCheckState.exists
-                      ? 'bg-emerald-950/40 border-emerald-800 text-emerald-300'
-                      : 'bg-rose-950/40 border-rose-800 text-rose-300'
+                      ? 'bg-[#E3EDE0] border-emerald-800 '
+                      : 'bg-[#F3DFDD] border-rose-800 '
                   }`}
                 >
                   <div className="flex items-center gap-1.5 truncate">
                     {emailCheckState.exists ? (
-                      <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <CheckCircle className="w-3.5 h-3.5  shrink-0" />
                     ) : (
-                      <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                      <XCircle className="w-3.5 h-3.5  shrink-0" />
                     )}
                     <span className="truncate">
                       {emailCheckState.exists
@@ -390,7 +390,7 @@ export const Login: React.FC = () => {
                         setRegEmail(identifier);
                         setActiveTab('register');
                       }}
-                      className="text-[10px] bg-rose-900/60 hover:bg-rose-800 text-white font-bold px-2 py-0.5 rounded-xs shrink-0 cursor-pointer"
+                      className="text-[10px] bg-[#F3DFDD] hover:bg-[#F3DFDD]  font-bold px-2 py-0.5 rounded-xs shrink-0 cursor-pointer"
                     >
                       Register Now
                     </button>
@@ -403,10 +403,10 @@ export const Login: React.FC = () => {
             <div>
               <div className="flex items-center justify-between mb-1">
                 <div className="flex items-center gap-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-[#C4B5A5]">
+                  <label className="text-xs font-semibold uppercase tracking-wider ">
                     {activeTab === 'customer' && useOtp ? 'Mock OTP (123456)' : 'Security Password'}
                   </label>
-                  <span className="text-[10px] text-emerald-400 font-mono font-bold bg-emerald-950/60 border border-emerald-800/60 px-1.5 py-0.2 rounded-xs">
+                  <span className="text-[10px]  font-mono font-bold bg-[#E3EDE0] border border-emerald-800/60 px-1.5 py-0.2 rounded-xs">
                     {showPassword ? 'Password Visible' : 'Password Hidden'}
                   </span>
                 </div>
@@ -416,7 +416,7 @@ export const Login: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="text-[11px] text-[#E5B544] hover:text-[#F3C658] flex items-center gap-1 cursor-pointer font-medium"
+                    className="text-[11px]   flex items-center gap-1 cursor-pointer font-medium"
                     title={showPassword ? 'Hide password characters' : 'Show password characters'}
                   >
                     {showPassword ? (
@@ -439,7 +439,7 @@ export const Login: React.FC = () => {
                         setUseOtp(!useOtp);
                         setSecret('');
                       }}
-                      className="text-[11px] text-[#A89D8F] hover:text-[#FBF7F0] hover:underline cursor-pointer"
+                      className="text-[11px]   hover:underline cursor-pointer"
                     >
                       {useOtp ? 'Use Password' : 'Use OTP (123456)'}
                     </button>
@@ -454,33 +454,33 @@ export const Login: React.FC = () => {
                   placeholder={useOtp ? 'Enter 6-digit OTP' : 'Enter password'}
                   value={secret}
                   onChange={(e) => setSecret(e.target.value)}
-                  className="w-full bg-[#120F0D] border border-[#3A2E1F] rounded-xs pl-9 pr-24 py-2.5 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544] font-mono tracking-wider"
+                  className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs pl-9 pr-24 py-2.5 text-xs  focus:outline-none focus:border-[#E5B544] font-mono tracking-wider"
                 />
-                <KeyRound className="w-4 h-4 text-[#8A7E70] absolute left-3 top-3" />
+                <KeyRound className="w-4 h-4  absolute left-3 top-3" />
 
                 {/* Right button inside input for immediate visibility indicator */}
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-2.5 top-2 px-2 py-1 bg-[#1A140F] hover:bg-[#281F16] border border-[#5E4A28] rounded-xs text-[#E5B544] flex items-center gap-1 text-[10px] font-bold uppercase transition-colors cursor-pointer"
+                  className="absolute right-2.5 top-2 px-2 py-1 bg-[#EFE6D5] hover:bg-[#E5D8C3] border border-[#B89F72] rounded-xs  flex items-center gap-1 text-[10px] font-bold uppercase transition-colors cursor-pointer"
                 >
                   {showPassword ? (
                     <>
-                      <EyeOff className="w-3 h-3 text-[#E5B544]" />
+                      <EyeOff className="w-3 h-3 " />
                       <span>Shown</span>
                     </>
                   ) : (
                     <>
-                      <Eye className="w-3 h-3 text-[#8A7E70]" />
-                      <span className="text-[#A89D8F]">Hidden</span>
+                      <Eye className="w-3 h-3 " />
+                      <span className="">Hidden</span>
                     </>
                   )}
                 </button>
               </div>
 
-              <div className="flex items-center justify-between text-[10px] text-[#7A6E60] mt-1">
+              <div className="flex items-center justify-between text-[10px]  mt-1">
                 <span>Demo key: {activeTab === 'admin' ? 'admin123' : 'customer123 (or OTP 123456)'}</span>
-                <span className="text-emerald-400 font-mono">Plain text visible by default</span>
+                <span className=" font-mono">Plain text visible by default</span>
               </div>
             </div>
 
@@ -499,12 +499,12 @@ export const Login: React.FC = () => {
         ) : (
           /* TAB 3: REGISTRATION FORM */
           <form onSubmit={handleRegisterSubmit} className="space-y-3.5 animate-in fade-in duration-200">
-            <div className="p-2.5 bg-[#1C1610] border border-[#6E5325] rounded-xs text-[11px] text-[#C4B5A5]">
+            <div className="p-2.5 bg-[#EFE6D5] border border-[#B89F72] rounded-xs text-[11px] ">
               Register your email with Sri Ganesh Jewellery to activate your digital gold passbook and start tracking Swarna Sanchay schemes.
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#C4B5A5] mb-1">
+              <label className="block text-xs font-semibold uppercase tracking-wider  mb-1">
                 Full Legal Name
               </label>
               <input
@@ -513,12 +513,12 @@ export const Login: React.FC = () => {
                 placeholder="Srihan"
                 value={regName}
                 onChange={(e) => setRegName(e.target.value)}
-                className="w-full bg-[#120F0D] border border-[#3A2E1F] rounded-xs px-3.5 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3.5 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#C4B5A5] mb-1">
+              <label className="block text-xs font-semibold uppercase tracking-wider  mb-1">
                 Email Address
               </label>
               <input
@@ -527,12 +527,12 @@ export const Login: React.FC = () => {
                 placeholder="srihan@example.com"
                 value={regEmail}
                 onChange={(e) => setRegEmail(e.target.value)}
-                className="w-full bg-[#120F0D] border border-[#3A2E1F] rounded-xs px-3.5 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3.5 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#C4B5A5] mb-1">
+              <label className="block text-xs font-semibold uppercase tracking-wider  mb-1">
                 Mobile Number
               </label>
               <input
@@ -541,7 +541,7 @@ export const Login: React.FC = () => {
                 placeholder="+91 95429 79999"
                 value={regPhone}
                 onChange={(e) => setRegPhone(e.target.value)}
-                className="w-full bg-[#120F0D] border border-[#3A2E1F] rounded-xs px-3.5 py-2 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544]"
+                className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs px-3.5 py-2 text-xs  focus:outline-none focus:border-[#E5B544]"
               />
             </div>
 
@@ -558,22 +558,22 @@ export const Login: React.FC = () => {
         )}
 
         {/* REGISTERED EMAILS DIRECTORY ACCORDION */}
-        <div className="border border-[#2D2317] rounded-xs overflow-hidden bg-[#120E0A]">
+        <div className="border border-[#D2C3AB] rounded-xs overflow-hidden bg-[#FAF6EE]">
           <button
             type="button"
             onClick={() => setShowDirectory(!showDirectory)}
-            className="w-full p-2.5 text-xs text-[#C4B5A5] hover:text-[#E5B544] flex items-center justify-between transition-colors cursor-pointer"
+            className="w-full p-2.5 text-xs   flex items-center justify-between transition-colors cursor-pointer"
           >
             <span className="flex items-center gap-1.5 font-semibold">
-              <HelpCircle className="w-3.5 h-3.5 text-[#E5B544]" />
+              <HelpCircle className="w-3.5 h-3.5 " />
               <span>Registered Accounts Database ({registeredUsers.length} total)</span>
             </span>
             {showDirectory ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
 
           {showDirectory && (
-            <div className="p-3 border-t border-[#261E15] space-y-2 text-xs max-h-48 overflow-y-auto">
-              <p className="text-[11px] text-[#8A7E70]">
+            <div className="p-3 border-t border-[#DDD0BC] space-y-2 text-xs max-h-48 overflow-y-auto">
+              <p className="text-[11px] ">
                 Click any account to autofill and verify:
               </p>
               <div className="space-y-1.5">
@@ -585,17 +585,17 @@ export const Login: React.FC = () => {
                       setIdentifier(regUser.email);
                       setSecret(regUser.role === 'admin' ? 'admin123' : 'customer123');
                     }}
-                    className="p-1.5 bg-[#1A140F] hover:bg-[#251D14] border border-[#3D3020] rounded-xs flex items-center justify-between cursor-pointer transition-colors"
+                    className="p-1.5 bg-[#EFE6D5] hover:bg-[#E5D8C3] border border-[#D2C3AB] rounded-xs flex items-center justify-between cursor-pointer transition-colors"
                   >
                     <div>
-                      <span className="font-semibold text-[#FBF7F0] block leading-tight">
+                      <span className="font-semibold  block leading-tight">
                         {regUser.email}
                       </span>
-                      <span className="text-[10px] text-[#A89D8F]">
+                      <span className="text-[10px] ">
                         {regUser.name} • {regUser.role === 'admin' ? 'Admin Master' : 'Customer'}
                       </span>
                     </div>
-                    <span className="text-[10px] text-emerald-400 font-bold bg-emerald-950/60 border border-emerald-800/60 px-1.5 py-0.5 rounded-xs">
+                    <span className="text-[10px]  font-bold bg-[#E3EDE0] border border-emerald-800/60 px-1.5 py-0.5 rounded-xs">
                       Existing
                     </span>
                   </div>
@@ -606,17 +606,17 @@ export const Login: React.FC = () => {
         </div>
 
         {/* Guest Access to Storefront */}
-        <div className="pt-2 border-t border-[#261E15] space-y-2">
+        <div className="pt-2 border-t border-[#DDD0BC] space-y-2">
           <Link
             to="/home"
-            className="w-full py-2.5 px-3 bg-[#16120E] hover:bg-[#221A13] text-[#E5B544] hover:text-[#F3C658] border border-[#5E4A28] text-xs font-semibold rounded-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm"
+            className="w-full py-2.5 px-3 bg-[#EFE6D5] hover:bg-[#E5D8C3]   border border-[#B89F72] text-xs font-semibold rounded-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <Sparkles className="w-3.5 h-3.5 " />
             <span>Explore 22K Masterpiece Showroom as Guest →</span>
           </Link>
 
-          <div className="text-center text-xs text-[#8A7E70] pt-1">
-            <Link to="/home" className="text-[#A89D8F] hover:text-[#FBF7F0] hover:underline text-[11px]">
+          <div className="text-center text-xs  pt-1">
+            <Link to="/home" className="  hover:underline text-[11px]">
               ← Return to Sri Ganesh Storefront Home
             </Link>
           </div>

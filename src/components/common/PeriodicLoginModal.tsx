@@ -127,8 +127,8 @@ export const PeriodicLoginModal: React.FC = () => {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-300">
-      <div className="relative w-full max-w-md bg-[#120E0B] border-2 border-[#8A6D3B] rounded-sm p-6 sm:p-7 shadow-[0_25px_60px_rgba(0,0,0,0.95)] overflow-hidden space-y-5">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-md animate-in fade-in duration-300">
+      <div className="relative w-full max-w-md bg-[#FAF6EE] border-2 border-[#B89F72] rounded-sm p-6 sm:p-7 shadow-[0_25px_60px_rgba(0,0,0,0.95)] overflow-hidden space-y-5">
         {/* Gold Corner Accents */}
         <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-[#E5B544] pointer-events-none" />
         <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-[#E5B544] pointer-events-none" />
@@ -138,7 +138,7 @@ export const PeriodicLoginModal: React.FC = () => {
         {/* Close Button */}
         <button
           onClick={handleDismiss}
-          className="absolute top-4 right-4 text-[#A89D8F] hover:text-[#FBF7F0] bg-[#1C1611] hover:bg-[#2A1F16] border border-[#423320] p-1.5 rounded-xs transition-colors cursor-pointer"
+          className="absolute top-4 right-4   bg-[#EFE6D5] hover:bg-[#E5D8C3] border border-[#D2C3AB] p-1.5 rounded-xs transition-colors cursor-pointer"
           title="Remind me in 10 minutes"
           aria-label="Close"
         >
@@ -147,30 +147,30 @@ export const PeriodicLoginModal: React.FC = () => {
 
         {/* Header Icon & Brand Crest */}
         <div className="text-center space-y-2 pt-1">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-[#2E2214] to-[#120E0B] border border-[#E5B544] text-[#E5B544] shadow-gold-glow">
-            <Mail className="w-6 h-6 text-[#E5B544]" />
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-[#FAF6EE] to-[#EFE6D5] border border-[#E5B544]  shadow-gold-glow">
+            <Mail className="w-6 h-6 " />
           </div>
 
           <div>
-            <span className="text-[10px] font-bold tracking-[0.25em] text-[#E5B544] uppercase block">
+            <span className="text-[10px] font-bold tracking-[0.25em]  uppercase block">
               SRI GANESH JEWELLERY • DIRECT MAIL ALERTS
             </span>
-            <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#FBF7F0] mt-1">
+            <h2 className="text-xl sm:text-2xl font-serif font-bold  mt-1">
               Sign In to Receive Order Updates
             </h2>
           </div>
         </div>
 
         {/* Core Value Notice: Direct Email for Orders */}
-        <div className="bg-[#1C150D] border border-[#6E5325] p-3.5 rounded-xs space-y-2 text-xs">
-          <div className="flex items-center gap-1.5 text-[#E5B544] font-semibold">
+        <div className="bg-[#EFE6D5] border border-[#B89F72] p-3.5 rounded-xs space-y-2 text-xs">
+          <div className="flex items-center gap-1.5  font-semibold">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Why login is important for your orders:</span>
           </div>
-          <p className="text-[#C4B5A5] leading-relaxed text-[11px]">
+          <p className=" leading-relaxed text-[11px]">
             When you purchase gold, book bridal consultations, or pay scheme instalments, signing in guarantees that official <strong>BIS 916 Hallmark invoices</strong>, booking confirmations, and <strong>dispatch tracking receipts are delivered directly to your verified email address</strong>.
           </p>
-          <div className="flex items-center gap-2 text-[10px] text-emerald-400 font-medium pt-0.5">
+          <div className="flex items-center gap-2 text-[10px]  font-medium pt-0.5">
             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
             <span>Instant Digital Invoices • Zero Missed Deliveries</span>
           </div>
@@ -178,7 +178,7 @@ export const PeriodicLoginModal: React.FC = () => {
 
         {/* Error notification if login fails */}
         {errorMsg && (
-          <div className="p-3 bg-rose-950/60 border border-rose-800 text-rose-300 text-xs rounded-xs flex items-start gap-2 animate-in fade-in">
+          <div className="p-3 bg-[#F3DFDD] border border-rose-800  text-xs rounded-xs flex items-start gap-2 animate-in fade-in">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
           </div>
@@ -187,7 +187,7 @@ export const PeriodicLoginModal: React.FC = () => {
         {/* Quick In-Modal Login Form */}
         <form onSubmit={handleLoginSubmit} className="space-y-3.5">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#C4B5A5] mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider  mb-1">
               Registered Email or Mobile
             </label>
             <div className="relative">
@@ -197,21 +197,21 @@ export const PeriodicLoginModal: React.FC = () => {
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 placeholder="Enter email or mobile (+91 95429 79999)"
-                className="w-full bg-[#16110D] border border-[#3A2E1F] focus:border-[#E5B544] rounded-xs pl-9 pr-3.5 py-2.5 text-xs text-[#FBF7F0] focus:outline-none transition-colors"
+                className="w-full bg-[#EFE6D5] border border-[#D2C3AB] focus:border-[#E5B544] rounded-xs pl-9 pr-3.5 py-2.5 text-xs  focus:outline-none transition-colors"
               />
-              <Mail className="w-4 h-4 text-[#8A7E70] absolute left-3 top-3" />
+              <Mail className="w-4 h-4  absolute left-3 top-3" />
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C4B5A5]">
+              <label className="text-xs font-semibold uppercase tracking-wider ">
                 Password / OTP
               </label>
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="text-[11px] text-[#E5B544] hover:text-[#F3C658] flex items-center gap-1 cursor-pointer"
+                className="text-[11px]   flex items-center gap-1 cursor-pointer"
               >
                 {showPassword ? (
                   <>
@@ -233,9 +233,9 @@ export const PeriodicLoginModal: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full bg-[#16110D] border border-[#3A2E1F] focus:border-[#E5B544] rounded-xs pl-9 pr-3.5 py-2.5 text-xs text-[#FBF7F0] focus:outline-none font-mono tracking-wider transition-colors"
+                className="w-full bg-[#EFE6D5] border border-[#D2C3AB] focus:border-[#E5B544] rounded-xs pl-9 pr-3.5 py-2.5 text-xs  focus:outline-none font-mono tracking-wider transition-colors"
               />
-              <Lock className="w-4 h-4 text-[#8A7E70] absolute left-3 top-3" />
+              <Lock className="w-4 h-4  absolute left-3 top-3" />
             </div>
           </div>
 
@@ -251,13 +251,13 @@ export const PeriodicLoginModal: React.FC = () => {
         </form>
 
         {/* Modal Footer Controls */}
-        <div className="pt-2 border-t border-[#261E15] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-[#A89D8F]">
+        <div className="pt-2 border-t border-[#DDD0BC] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs ">
           <button
             type="button"
             onClick={handleDismiss}
-            className="w-full sm:w-auto text-[11px] hover:text-[#E5B544] flex items-center justify-center gap-1.5 transition-colors py-1 cursor-pointer"
+            className="w-full sm:w-auto text-[11px]  flex items-center justify-center gap-1.5 transition-colors py-1 cursor-pointer"
           >
-            <Clock className="w-3.5 h-3.5 text-[#E5B544]" />
+            <Clock className="w-3.5 h-3.5 " />
             <span>Remind me in 10 minutes</span>
           </button>
 
@@ -265,7 +265,7 @@ export const PeriodicLoginModal: React.FC = () => {
             <Link
               to="/login"
               onClick={() => setIsOpen(false)}
-              className="text-[#E5B544] hover:underline font-semibold"
+              className=" hover:underline font-semibold"
             >
               Full Login Page
             </Link>
@@ -273,7 +273,7 @@ export const PeriodicLoginModal: React.FC = () => {
             <Link
               to="/login?tab=register"
               onClick={() => setIsOpen(false)}
-              className="hover:text-[#FBF7F0] hover:underline"
+              className=" hover:underline"
             >
               New Register
             </Link>
@@ -281,7 +281,7 @@ export const PeriodicLoginModal: React.FC = () => {
         </div>
 
         {/* Test Credential Quick Hint */}
-        <div className="text-[10px] font-mono text-[#736352] text-center pt-1">
+        <div className="text-[10px] font-mono  text-center pt-1">
           Test Customer: srihan@example.com • customer123 (or OTP: 123456)
         </div>
       </div>

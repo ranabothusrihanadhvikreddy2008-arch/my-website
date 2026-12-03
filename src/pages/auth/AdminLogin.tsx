@@ -82,8 +82,8 @@ export const AdminLogin: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#080706] text-[#FBF7F0] flex items-center justify-center p-4 py-12">
-      <div className="w-full max-w-md bg-gradient-to-b from-[#16120D] to-[#0D0A08] border-2 border-[#8A6D3B] rounded-sm p-6 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.95)] space-y-6 relative overflow-hidden">
+    <div className="min-h-screen bg-[#F5EFE6] text-black flex items-center justify-center p-4 py-12">
+      <div className="w-full max-w-md bg-gradient-to-b from-[#FAF6EE] to-[#EFE6D5] border-2 border-[#B89F72] rounded-sm p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
         {/* Subtle security mesh corners */}
         <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-[#E5B544]" />
         <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-[#E5B544]" />
@@ -92,53 +92,53 @@ export const AdminLogin: React.FC = () => {
 
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#1C150E] border border-[#8A6D3B] text-[#E5B544] mb-1 shadow-gold-glow">
-            <Lock className="w-6 h-6 text-[#E5B544]" />
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#EFE6D5] border border-[#B89F72]  mb-1 shadow-gold-glow">
+            <Lock className="w-6 h-6 " />
           </div>
           <div>
-            <span className="text-[10px] font-bold tracking-[0.25em] text-[#E5B544] uppercase block">
+            <span className="text-[10px] font-bold tracking-[0.25em]  uppercase block">
               ADMIN PORTAL
             </span>
-            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#FBF7F0]">
+            <h1 className="text-2xl sm:text-3xl font-serif font-bold ">
               Staff & Vault Login
             </h1>
           </div>
-          <p className="text-xs text-[#9E9080]">
+          <p className="text-xs ">
             Authorized Goldsmith & Bullion Controller Terminal.
           </p>
         </div>
 
         {/* Security badge */}
-        <div className="flex items-center justify-between bg-[#110D09] border border-[#3A2A16] p-2.5 rounded-xs text-[11px] text-[#A89D8F]">
+        <div className="flex items-center justify-between bg-[#FAF6EE] border border-[#D2C3AB] p-2.5 rounded-xs text-[11px] ">
           <div className="flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <ShieldCheck className="w-4 h-4 " />
             <span>Restricted Access Terminal</span>
           </div>
-          <span className="text-emerald-400 font-mono font-semibold">IBJA Gateway</span>
+          <span className=" font-mono font-semibold">IBJA Gateway</span>
         </div>
 
         {/* Admin Credentials Note */}
-        <div className="bg-[#1C150D] border border-[#5A4320] rounded-xs p-3.5 space-y-2">
-          <div className="flex items-center justify-between text-xs font-bold text-[#E5B544]">
+        <div className="bg-[#EFE6D5] border border-[#B89F72] rounded-xs p-3.5 space-y-2">
+          <div className="flex items-center justify-between text-xs font-bold ">
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Admin Portal Access</span>
             </span>
-            <span className="text-[10px] text-[#A89D8F] font-mono">Manual Entry</span>
+            <span className="text-[10px]  font-mono">Manual Entry</span>
           </div>
 
-          <p className="text-[11px] text-[#A89D8F]">
+          <p className="text-[11px] ">
             Please enter your administrator terminal credentials below:
           </p>
 
-          <div className="text-[10px] font-mono text-[#E5B544] bg-[#100D0A] p-2 rounded-xs border border-[#3A2E1F] flex flex-wrap gap-x-3 gap-y-1">
+          <div className="text-[10px] font-mono  bg-[#FAF6EE] p-2 rounded-xs border border-[#D2C3AB] flex flex-wrap gap-x-3 gap-y-1">
             <span>Email: <strong>admin@sgbw.com</strong></span>
             <span>Password: <strong>admin123</strong></span>
           </div>
         </div>
 
         {errorMsg && (
-          <div className="p-3 bg-red-950/60 border border-red-800 text-red-300 text-xs rounded-xs">
+          <div className="p-3 bg-[#F3DFDD] border border-red-800  text-xs rounded-xs">
             {errorMsg}
           </div>
         )}
@@ -147,11 +147,11 @@ export const AdminLogin: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#C4B5A5]">
+              <label className="text-xs font-semibold uppercase tracking-wider ">
                 Admin Terminal Email
               </label>
-              <span className="text-[10px] text-[#A89D8F] flex items-center gap-1">
-                <Search className="w-3 h-3 text-[#E5B544]" />
+              <span className="text-[10px]  flex items-center gap-1">
+                <Search className="w-3 h-3 " />
                 <span>Bullion Master Check</span>
               </span>
             </div>
@@ -162,15 +162,15 @@ export const AdminLogin: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter administrator email (admin@sgbw.com)"
-                className={`w-full bg-[#100D0A] border rounded-xs pl-9 pr-3.5 py-2.5 text-xs text-[#FBF7F0] focus:outline-none transition-colors ${
+                className={`w-full bg-[#FAF6EE] border rounded-xs pl-9 pr-3.5 py-2.5 text-xs  focus:outline-none transition-colors ${
                   emailCheck.checked
                     ? emailCheck.exists
                       ? 'border-emerald-600 focus:border-emerald-500'
                       : 'border-rose-600 focus:border-rose-500'
-                    : 'border-[#3A2E1F] focus:border-[#E5B544]'
+                    : 'border-[#D2C3AB] focus:border-[#E5B544]'
                 }`}
               />
-              <Mail className="w-4 h-4 text-[#8A7E70] absolute left-3 top-3" />
+              <Mail className="w-4 h-4  absolute left-3 top-3" />
             </div>
 
             {/* Email Existence Live Status Badge */}
@@ -178,15 +178,15 @@ export const AdminLogin: React.FC = () => {
               <div
                 className={`mt-1.5 p-2 rounded-xs text-[11px] flex items-center justify-between gap-2 border ${
                   emailCheck.exists
-                    ? 'bg-emerald-950/40 border-emerald-800 text-emerald-300'
-                    : 'bg-rose-950/40 border-rose-800 text-rose-300'
+                    ? 'bg-[#E3EDE0] border-emerald-800 '
+                    : 'bg-[#F3DFDD] border-rose-800 '
                 }`}
               >
                 <div className="flex items-center gap-1.5 truncate">
                   {emailCheck.exists ? (
-                    <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <CheckCircle className="w-3.5 h-3.5  shrink-0" />
                   ) : (
-                    <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                    <XCircle className="w-3.5 h-3.5  shrink-0" />
                   )}
                   <span className="truncate">
                     {emailCheck.exists
@@ -201,10 +201,10 @@ export const AdminLogin: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-1">
               <div className="flex items-center gap-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#C4B5A5]">
+                <label className="text-xs font-semibold uppercase tracking-wider ">
                   Staff Security Key / Password
                 </label>
-                <span className="text-[10px] text-emerald-400 font-mono font-bold bg-emerald-950/60 border border-emerald-800/60 px-1.5 py-0.2 rounded-xs">
+                <span className="text-[10px]  font-mono font-bold bg-[#E3EDE0] border border-emerald-800/60 px-1.5 py-0.2 rounded-xs">
                   {showPassword ? 'Password Visible' : 'Password Hidden'}
                 </span>
               </div>
@@ -213,7 +213,7 @@ export const AdminLogin: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="text-[11px] text-[#E5B544] hover:text-[#F3C658] flex items-center gap-1 cursor-pointer font-medium"
+                className="text-[11px]   flex items-center gap-1 cursor-pointer font-medium"
               >
                 {showPassword ? (
                   <>
@@ -236,32 +236,32 @@ export const AdminLogin: React.FC = () => {
                 placeholder="Enter security password (admin123)"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-[#100D0A] border border-[#3A2E1F] rounded-xs pl-9 pr-24 py-2.5 text-xs text-[#FBF7F0] focus:outline-none focus:border-[#E5B544] font-mono tracking-wider"
+                className="w-full bg-[#FAF6EE] border border-[#D2C3AB] rounded-xs pl-9 pr-24 py-2.5 text-xs  focus:outline-none focus:border-[#E5B544] font-mono tracking-wider"
               />
-              <KeyRound className="w-4 h-4 text-[#8A7E70] absolute left-3 top-3" />
+              <KeyRound className="w-4 h-4  absolute left-3 top-3" />
 
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-2.5 top-2 px-2 py-1 bg-[#1A140F] hover:bg-[#281F16] border border-[#5E4A28] rounded-xs text-[#E5B544] flex items-center gap-1 text-[10px] font-bold uppercase transition-colors cursor-pointer"
+                className="absolute right-2.5 top-2 px-2 py-1 bg-[#EFE6D5] hover:bg-[#E5D8C3] border border-[#B89F72] rounded-xs  flex items-center gap-1 text-[10px] font-bold uppercase transition-colors cursor-pointer"
               >
                 {showPassword ? (
                   <>
-                    <EyeOff className="w-3 h-3 text-[#E5B544]" />
+                    <EyeOff className="w-3 h-3 " />
                     <span>Shown</span>
                   </>
                 ) : (
                   <>
-                    <Eye className="w-3 h-3 text-[#8A7E70]" />
-                    <span className="text-[#A89D8F]">Hidden</span>
+                    <Eye className="w-3 h-3 " />
+                    <span className="">Hidden</span>
                   </>
                 )}
               </button>
             </div>
 
-            <div className="flex items-center justify-between text-[10px] text-[#7A6E60] mt-1">
+            <div className="flex items-center justify-between text-[10px]  mt-1">
               <span>Security Key: admin123</span>
-              <span className="text-emerald-400 font-mono">Plain text visible by default</span>
+              <span className=" font-mono">Plain text visible by default</span>
             </div>
           </div>
 
@@ -277,16 +277,16 @@ export const AdminLogin: React.FC = () => {
         </form>
 
         {/* Links */}
-        <div className="space-y-3 pt-3 border-t border-[#261E15] text-center text-xs">
-          <div className="flex items-center justify-center gap-1 text-[#8A7E70]">
+        <div className="space-y-3 pt-3 border-t border-[#DDD0BC] text-center text-xs">
+          <div className="flex items-center justify-center gap-1 ">
             <span>Looking for Scheme Passbook?</span>
-            <Link to="/portal/login" className="text-[#E5B544] hover:underline font-semibold">
+            <Link to="/portal/login" className=" hover:underline font-semibold">
               User Portal Login
             </Link>
           </div>
 
           <div>
-            <Link to="/home" className="text-[#A89D8F] hover:text-[#FBF7F0] text-[11px] hover:underline">
+            <Link to="/home" className="  text-[11px] hover:underline">
               ← Return to Sri Ganesh Storefront
             </Link>
           </div>

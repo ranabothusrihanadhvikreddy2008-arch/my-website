@@ -10,7 +10,7 @@ export const FloatingActions: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
-        className="group flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3.5 sm:px-4 sm:py-3 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 border-2 border-white/20"
+        className="group flex items-center gap-2 bg-[#E3EDE0] hover:bg-[#E3EDE0]  p-3.5 sm:px-4 sm:py-3 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 border-2 border-[#B89F72]"
         title="Chat on WhatsApp"
       >
         <MessageCircle className="w-6 h-6 fill-current" />
@@ -23,7 +23,7 @@ export const FloatingActions: React.FC = () => {
       <a
         href="tel:+919542979999"
         aria-label="Call Store Sanctum"
-        className="sm:hidden flex items-center justify-center bg-[#E5B544] text-[#0C0A09] w-12 h-12 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 border-2 border-[#ECC870]"
+        className="sm:hidden flex items-center justify-center bg-[#E5B544]  w-12 h-12 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 border-2 border-[#ECC870]"
         title="Call Store Sanctum"
       >
         <Phone className="w-5 h-5 fill-current" />

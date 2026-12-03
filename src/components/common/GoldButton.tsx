@@ -24,15 +24,15 @@ export const GoldButton: React.FC<GoldButtonProps> = ({
 
   const variantClasses = {
     primary:
-      'bg-[#E5B544] hover:bg-[#F3C658] text-[#0C0A09] shadow-sm hover:shadow-gold-glow transition-all duration-200 border border-[#ECC870] active:scale-[0.98]',
+      'bg-[#E5B544] hover:bg-[#F3C658] text-black shadow-sm hover:shadow-gold-glow transition-all duration-200 border border-[#B89F72] active:scale-[0.98]',
     outline:
-      'bg-transparent hover:bg-[#1A1612] text-[#FBF7F0] border border-[#6E5325] hover:border-[#D4AF37] transition-all duration-200 active:scale-[0.98]',
+      'bg-[#FAF6EE] hover:bg-[#E5D8C3] text-black border border-[#B89F72] hover:border-[#B89F72] transition-all duration-200 active:scale-[0.98]',
     whatsapp:
-      'bg-[#E5B544] hover:bg-[#F3C658] text-[#0C0A09] font-semibold border border-[#E5B544] transition-all duration-200 flex items-center justify-center gap-2 active:scale-[0.98]',
+      'bg-[#E5B544] hover:bg-[#F3C658] text-black font-semibold border border-[#B89F72] transition-all duration-200 flex items-center justify-center gap-2 active:scale-[0.98]',
     dark:
-      'bg-[#1A1612] hover:bg-[#251F19] text-[#D4AF37] border border-[#4A3B24] hover:border-[#D4AF37] transition-all duration-200 active:scale-[0.98]',
+      'bg-[#EFE6D5] hover:bg-[#E5D8C3] text-black border border-[#B89F72] hover:border-[#B89F72] transition-all duration-200 active:scale-[0.98]',
     ghost:
-      'bg-transparent hover:bg-[#1C1813] text-[#D4AF37] hover:text-[#F3C658] transition-all duration-200'
+      'bg-transparent hover:bg-[#EFE6D5] text-black transition-all duration-200'
   };
 
   return (

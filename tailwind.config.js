@@ -21,12 +21,12 @@ export default {
           950: '#261805',
         },
         obsidian: {
-          950: '#0C0A09', // Main Dark Canvas
-          900: '#14110E', // Surface
-          850: '#1A1612', // Card Surface
-          800: '#231D17', // Hover Surface
-          750: '#2D251E', // Borders
-          700: '#3D3228', // Distinct Borders
+          950: '#F5EFE6', // Main Beige Canvas
+          900: '#FAF6EE', // Surface
+          850: '#EFE6D5', // Card Surface
+          800: '#E5D8C3', // Hover Surface
+          750: '#DDD0BC', // Borders
+          700: '#D2C3AB', // Distinct Borders
         }
       },
       fontFamily: {
@@ -38,14 +38,14 @@ export default {
         eyebrow: '0.22em',
       },
       boxShadow: {
-        'gold-glow': '0 0 20px rgba(212, 175, 55, 0.25)',
-        'gold-glow-lg': '0 0 35px rgba(229, 181, 68, 0.4)',
-        'luxury-card': '0 10px 30px -10px rgba(0, 0, 0, 0.8), 0 0 1px 1px rgba(212, 175, 55, 0.1)',
+        'gold-glow': '0 0 20px rgba(138, 109, 59, 0.2)',
+        'gold-glow-lg': '0 0 30px rgba(138, 109, 59, 0.3)',
+        'luxury-card': '0 10px 28px -10px rgba(60, 44, 22, 0.14), 0 0 1px 1px rgba(138, 109, 59, 0.2)',
       },
       backgroundImage: {
-        'gold-metallic': 'linear-gradient(135deg, #F5D37C 0%, #D4AF37 50%, #A87A1E 100%)',
-        'gold-sheen': 'linear-gradient(90deg, #D4AF37 0%, #FFF2CC 50%, #D4AF37 100%)',
-        'card-gradient': 'linear-gradient(180deg, rgba(26, 22, 18, 0.95) 0%, rgba(18, 15, 12, 0.98) 100%)',
+        'gold-metallic': 'linear-gradient(135deg, #F5E6C8 0%, #E5C88D 50%, #D4AF37 100%)',
+        'gold-sheen': 'linear-gradient(90deg, #E5D8C3 0%, #FAF6EE 50%, #E5D8C3 100%)',
+        'card-gradient': 'linear-gradient(180deg, rgba(250, 246, 238, 0.98) 0%, rgba(239, 230, 213, 0.98) 100%)',
       }
     },
   },
